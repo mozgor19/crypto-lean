@@ -1,6 +1,6 @@
 # COMP 443 formalizasyon ilerlemesi
 
-Son doğrulamada 60 Lean modülü, 60 bağımsız Türkçe ispat PDF’si ve toplu rapor derlendi. 90 envanter satırı ispatları, alt sonuçları, varsayımları ve eksik kaynakları içerir. Toplu rapor doğrulanabilen çalışma kapsamını belgeliyor.
+Son doğrulamada 60 Lean modülü, 120 bağımsız TR/EN ispat PDF’si ve iki toplu rapor derlendi. 90 envanter satırı ispatları, alt sonuçları, varsayımları ve eksik kaynakları içerir. Toplu rapor doğrulanabilen çalışma kapsamını belgeliyor.
 
 ## Kaynaklar ve çalışma ortamı
 
@@ -14,7 +14,7 @@ Son doğrulamada 60 Lean modülü, 60 bağımsız Türkçe ispat PDF’si ve top
 
 ## Formalizasyon ve doğrulama
 
-[İndeks](docs/Indeks.md) ve [aksiyom kayıtları](docs/Dogrulama.md), `python3 scripts/verify.py` başarılı olduğunda üretilir. Her satır ispat klasöründeki `Proof.lean`, `Report.tex` ve `Report.pdf` dosyalarına bağlanır. Her `Report.tex` kendi klasöründen pdfLaTeX ile bağımsız olarak derlenebilir. Raporlar, ispatlanan kapsamı ve ilgili envanter satırının açık kalan kısımlarını belirtir. Toplu PDF [TopluRapor.pdf](docs/TopluRapor.pdf).
+[İndeks](docs/Indeks.md) ve [aksiyom kayıtları](docs/Dogrulama.md), `python3 scripts/verify.py` başarılı olduğunda üretilir. Her satır ispat klasöründeki `Proof_tr.lean`, `Proof_en.lean` ve iki dildeki LaTeX/PDF raporlarını gösterir. Her LaTeX raporu kendi klasöründen pdfLaTeX ile derlenebilir. Toplu raporlar [Türkçe](docs/TopluRapor.pdf) ve [İngilizce](docs/CollectedReport_en.pdf) olarak mevcut.
 
 Doğrulama, kütüphanenin `lake build` ile derlenmesini, her modülün ayrıca Lean ile kontrolünü ve her teoremin aksiyomlarının gözden geçirilmesini kapsar. Ortak aksiyomlar Lean'in `propext`, `Classical.choice` ve `Quot.sound` temelleriyle sınırlı tutulur. Her kriptografik zorluk iddiası ilgili güvenlik modelinin bir varsayımıdır.
 
@@ -41,3 +41,7 @@ Doğrulama, kütüphanenin `lake build` ile derlenmesini, her modülün ayrıca 
 | Lecture 09 | L09.01–02, L09.04–07, L09.09–11 için doğrulanan cebir/simülasyon sonuçları var. L09.03, L09.08, L09.12–13 ve kapsamı kısmi satırlardaki tam güvenlik sonuçları açık. |
 | Lecture 13 | L13.01, L13.03, L13.05 için alt sonuçlar var. L13.02, L13.04, L13.06–07 ve tam tembel örnekleme/ROM indirgemeleri açık. |
 | İleri konular | W13.01, W13.04–05 ve W14.02 için alt sonuçlar var. W13.02–03, W14.01 ve diğer satırların kalan kapsamı açık. |
+
+## Yerel web kütüphanesi
+
+TR/EN site 60 ispat sayfasını ve 90 envanter kaydını içerir. Lean 4.19.0 hedef çıktısı 56 modülde adım görünümünü besler. Terim ispatları için kaynak kodu bulunur. Site yerelde çalışır. Başlatma ve derleme bilgileri [site/README.md](site/README.md) içinde.

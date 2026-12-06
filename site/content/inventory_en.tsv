@@ -1,0 +1,90 @@
+L01.01	Shift and Caesar decryption invert encryption
+L01.02	Correctness of the inverse permutation in a substitution cipher
+L01.03	Reversibility of position-dependent Vigenère shifts
+L01.04	Substitution preserves character equality and relabeled frequencies
+L01.05	Bayes’ rule and the union bound
+L01.06	Birthday collision probability and two-sided bounds
+L01.07	Unique plaintext under a known Caesar key and 26 candidate shifts
+L01.08	Linearity of expectation, Markov and Chebyshev inequalities, and bounds on majority error
+L01.09	Entropy, min-entropy, and mutual information
+L02.01	Equivalence of posterior and reverse-conditional identities under positive conditioning
+L02.02	Perfect secrecy for every prior iff all messages yield the same ciphertext distribution
+L02.03	Identical ciphertext distributions iff unbounded EAV distinguishers have half success
+L02.04	OTP correctness, unique matching key, and perfect secrecy
+L02.05	Perfect secrecy requires a key space at least as large as the message space
+L02.06	Shannon characterization for equal-sized spaces
+L02.07	Reusing an OTP key exposes the XOR of the plaintexts
+L02.08	The two-letter Vigenère example is distinguishable
+L02.09	Uniform generation coins and absorption of encryption randomness into the key
+L02.10	OTP examples with predetermined, biased, or reused keys
+L03.01	Negligible functions are closed under addition and polynomial multiplication
+L03.02	Equivalences among EAV indistinguishability, guessing advantage, and semantic security
+L03.03	PRG masking with XOR gives single-message EAV security
+L03.04	Single-message EAV does not imply multi-message EAV; deterministic correct encryption fails for multiple messages
+L03.05	CPA implies EAV; deterministic correct encryption fails CPA
+L03.06	Equivalence of single- and multi-ciphertext CPA
+L03.07	PRP-to-PRF switching under the birthday bound
+L03.08	PRF masking at a random input gives CPA security
+L03.09	ECB preserves patterns; CPA security of CBC, randomized CTR, and OFB
+L03.10	Bit modification in the CCA game for PRF masking and related mode effects
+L03.11	Weak encryption examples and encrypting a key under itself
+L03.12	EAV reductions between two- and three-message examples for small message spaces
+L04.01	A secure deterministic MAC with canonical verification is strongly secure
+L04.02	A PRF yields a fixed-length MAC
+L04.03	Counterexamples for naive block composition and a secure variable-length MAC construction
+L04.04	CBC-MAC security for fixed-length and prefix-free inputs, and the extension counterexample
+L04.05	Collision resistance implies second-preimage resistance for the same random-target experiment; conditions for preimage resistance
+L04.06	Merkle–Damgård collision reduction with length encoding
+L04.07	Collision resistance and a MAC yield a variable-length hash-then-authenticate MAC
+L04.08	CCA and integrity characterization; encrypt-then-authenticate from CPA security and a strong MAC
+L04.09	Counterexamples for universal security of the two alternative compositions
+L04.10	Generic collision and preimage bounds for compression and iterative collision lemmas
+L04.11	XOR-based two-block MAC and improper key sharing examples
+L04.12	Optional one-time MAC and universal hashing results
+L06.01	Independent-input extension of one-wayness and the Goldreich–Levin hard-core bit
+L06.02	A one-way permutation and hard-core bit yield a one-bit-stretch PRG
+L06.03	One-bit PRG stretch extends to polynomial stretch
+L06.04	A PRG yields a PRF via GGM
+L06.05	Feistel invertibility; three-round PRP and four-round strong PRP from PRFs
+L06.06	One-way functions yield PRGs via HILL and enable symmetric authentication and encryption
+L06.07	A PRG yields an OWF; sufficiently expanding EAV encryption also yields an OWF
+L06.08	A secure MAC yields an OWF
+L06.09	Computational indistinguishability under efficient transformations and multiple samples; hybrid chains
+L06.10	Reductions and counterexamples for exam PRG and PRF variants
+L07.01	Division algorithm, Bézout, Euclid’s lemmas, and modular invertibility iff coprime
+L07.02	Uniqueness of the group identity and inverse, and right cancellation
+L07.03	Lagrange’s theorem, exponent reduction, coprime power permutations, and Euler’s theorem
+L07.04	Units group, totient formula, and the Chinese remainder theorem
+L07.05	Repeated reduction through divisors and modular arithmetic examples
+L08.01	Element order and exponent congruence; prime-order cyclicity and units modulo a prime
+L08.02	Inverse RSA exponents and the relationship between RSA inversion and factoring
+L08.03	Miller–Rabin and witness counts
+L08.04	Relationships among DLog, CDH and DDH; prime-order subgroups and DLog-based hashing
+L08.05	Factoring, RSA, DLog, CDH, and DDH hardness assumptions
+L09.01	Diffie–Hellman correctness, passive security under DDH, and the active-security distinction
+L09.02	Public-key EAV to CPA, deterministic insecurity, multi-message security and length extension
+L09.03	Hybrid KEM/DEM security under the respective CPA and CCA assumptions
+L09.04	Textbook RSA correctness, deterministic confidentiality failure, and number-theoretic counterexamples
+L09.05	Multiplication by a fixed group element preserves the uniform law
+L09.06	ElGamal correctness and CPA security under DDH
+L09.07	A trapdoor permutation and hard-core bit yield one-bit public-key encryption
+L09.08	Textbook RSA signature correctness and existential forgeability
+L09.09	Hash-and-sign with collision-resistant hashing
+L09.10	Lamport one-time signatures and stateful/stateless extensions
+L09.11	XOR key exchange correctness and passive secrecy failure
+L09.12	RSA-PKCS security remarks and conditional OAEP results in the random-oracle model
+L09.13	RSA rerandomization and PRF/hash counterexamples in the sample final
+L13.01	Lazy sampling and eager uniform tables yield the same transcript distribution on finite inputs
+L13.02	One-wayness, collision resistance, and secret-prefix PRFs in the random-oracle model
+L13.03	RSA-based KEM/encryption in the random-oracle model and the oracle-query reduction
+L13.04	Hashed ElGamal under CDH and gap-CDH in the random-oracle model
+L13.05	RSA-FDH EUF-CMA security under the RSA assumption in the random-oracle model
+L13.06	Random-oracle security does not transfer generally to concrete hash instantiations
+L13.07	ROM/PRF and collision/preimage resistance substitutions
+W13.01	Paillier isomorphism, correctness, homomorphism, and secrecy under DCR
+W13.02	Polynomial root bounds, interpolation, threshold correctness and secrecy for Shamir sharing
+W13.03	Square roots modulo primes and composites; Legendre and Jacobi symbol multiplicativity
+W13.04	Goldwasser–Micali correctness, XOR homomorphism, and QR reduction
+W13.05	Rabin square-root factoring reduction, Blum uniqueness, trapdoor, and CPA security
+W14.01	Elliptic curve group operation, addition and doubling, and the Hasse bound
+W14.02	Bilinear map properties and applications

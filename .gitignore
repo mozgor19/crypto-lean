@@ -2,3 +2,5 @@
 /.lake/
 /build/
 /.tools/
+/site/node_modules/
+/scripts/__pycache__/
