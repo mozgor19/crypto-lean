@@ -1,0 +1,13 @@
+\ProofSection{L08.04}{Ayrık log, CDH ve DDH arasında problem ilişkileri}
+\Source{Week7-8.pdf, PDF s. 1–3. Week9.pdf, s. 1. KL §9.3, DLog ve Diffie--Hellman problemleri. Ayrı Lecture 08 slaytı bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(g^a\)'nın ayrık logunu döndüren bir alt yordam ve \(g^b\) verilirse \((g^b)^{\log_g(g^a)}=g^{ab}\). CDH çıktısı hesaplanabiliyorsa bir \(z\)'nin doğru çıktı olmasına eşitlik testi karar verir.
+\paragraph{Sezgi ve ispat.} Bir ayrık log temsilcisi \(a'\) için \(g^{a'}=g^a\). Bu eşitliğin iki yanını \(b\)'ninci kuvvete yükseltelim. Üs çarpımı ile sonuç \(g^{ab}\)'dir. Doğru CDH değerini \(z\) ile karşılaştırma sonraki problemin tanımıdır.
+\paragraph{Lean.} \lean{discrete_log_solves_cdh} grup üs kurallarını ve \lean{Nat.mul_comm} kullanır. \lean{cdh_solves_ddh} hesaplanan gruptaki eşitliği bir Boole sonuca çevirir. Bağımlılık \lean{Common.Group}. Alt yordamların varlığı veya çalışma süresi hipotezlerden çıkarılmaz.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{discrete_log_solves_cdh} — aksiyom yok
+\item \lean{cdh_solves_ddh} — \lean{propext}
+\end{itemize}

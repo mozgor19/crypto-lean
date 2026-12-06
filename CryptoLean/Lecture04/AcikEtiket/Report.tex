@@ -1,0 +1,14 @@
+\ProofSection{L04.09}{Encrypt-and-authenticate bileşiminde açık mesaj biti}
+\Source{COMP443-4mac-screen.pdf, PDF s. 24–26 / slayt 16–17. Week5.pdf, s. 1. KL §5.3.1.}
+\paragraph{İfade ve varsayımlar.} Bir MAC etiketi \(T(m)\)'ye açık bir \(b(m)\) biti eklensin ve doğrulayıcı bu biti \(m\)'den yeniden hesaplasın. Yeni doğrulanmış etiketin ilk bileşeni temel MAC'te geçerlidir. Encrypt-and-authenticate çıktısı \((E(m),(T(m),b(m)))\) bu biti açıkça verir.
+\paragraph{Sezgi ve ispat.} Meşru etikete eklenen bit zaten doğrudur. Yeni doğrulama hem temel doğrulamayı hem bit eşitliğini ister. Böylece yeni doğrulamanın kabulü temel doğrulamanın kabulünü gerektirir. Gizlilik oyununda farklı \(b(m)\) değerine sahip mesajlar için bu açık bileşen seçimi ayırt eder.
+\paragraph{Lean.} \lean{auxiliary_message_bit_preserves_validity} ek testin doğru olduğunu sadeleştirir. \lean{auxiliary_message_bit_forgery_projection} kabul bağlacının ilk koşulunu alır. \lean{encrypt_and_authenticate_exposes_bit} çıktı projeksiyonunu hesaplar. Bağımlılık \lean{Std}. Alternatif authenticate-then-encrypt karşı örneği ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{auxiliary_message_bit_preserves_validity} — \lean{propext}
+\item \lean{auxiliary_message_bit_forgery_projection} — \lean{propext}
+\item \lean{encrypt_and_authenticate_exposes_bit} — aksiyom yok
+\end{itemize}

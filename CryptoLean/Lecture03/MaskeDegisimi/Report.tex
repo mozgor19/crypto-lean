@@ -1,0 +1,13 @@
+\ProofSection{L03.10}{XOR maskeli şifrede değişiklik aktarımı}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 43 / slayt 28. Week4.pdf, s. 2 soru 8–10. KL §5.1 ve Bölüm 3 alıştırma 3.29.}
+\paragraph{İfade ve varsayımlar.} \(c=m\oplus k\) ise \(c\oplus\delta\)'nın aynı maskeyle çözümü \(m\oplus\delta\)'dır. \(\delta\)'da en az bir bir biti varsa değiştirilmiş şifreli bileşen özgün bileşenden farklıdır.
+\paragraph{Sezgi ve ispat.} Maskenin iki kopyası XOR altında birbirini götürür ve fark açık metne taşınır. Bir bit konumunda \(\delta_i=1\) ise \(c_i\) tümleyenine dönüşür, dolayısıyla bütün dizi eşit kalamaz.
+\paragraph{Lean.} \lean{mask_ciphertext_delta} her konumdaki sekiz Boole durumunu kontrol eder. \lean{mask_ciphertext_changes} dizi eşitliği varsayımını değişen konuma \lean{congrFun} ile indirir. Bağımlılık \lean{Common.BitStrings}. Genel CCA oyunu bu cebir sonucunun kullanım bağlamıdır.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{mask_ciphertext_delta} — \lean{Quot.sound}
+\item \lean{mask_ciphertext_changes} — \lean{propext}
+\end{itemize}

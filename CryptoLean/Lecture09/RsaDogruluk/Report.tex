@@ -1,0 +1,21 @@
+\ProofSection{L09.04}{Modüler RSA çözme özdeşliği}
+\Source{COMP443-9publickey-screen.pdf, PDF s. 16–17 / slayt 11. Week10.pdf, s. 1. KL §9.2, Sonuç 9.22 ve §12.5.1.}
+\paragraph{İfade ve varsayımlar.} \(N>1,\ 0\le m<N,\ m^t\bmod N=1\) ve \(ed=1+qt\) ise \(((m^e\bmod N)^d)\bmod N=m\).
+Ayrıca \(N=pq\) ve \(p,q\) aralarında asalken, pozitif \(e,d\) için
+\(ed=1+k(p-1)(q-1)\) ve iki modüldeki sıfır olmayan sınıflar için Fermat
+hipotezleri tüm \(m\) sınıflarının doğru çözüldüğünü verir.
+\paragraph{Sezgi ve ispat.} Üs alma, tabanın kongrüans sınıfını korur. İç mod alınmadan aynı son kalan elde edilir. \(m^{ed}=m(m^t)^q\); varsayım ikinci çarpanı mod \(N\)'de bir yapar ve \(m\) kendi kalanıdır. Tüm sınıflarda önce
+mod \(p\) ve mod \(q\) ayrı ayrı düşünülür. Yerel kalan sıfırsa pozitif
+üsler sıfırı korur. Diğer durumda Fermat dönem verir. İki kalan eşitliği
+Çin kalan teoremi ile mod \(pq\)'da birleştirilir.
+\paragraph{Lean.} \lean{modular_power_congr} üste tümevarım ve \lean{Nat.mul_mod} kullanır. \lean{rsa_modular_correct} \lean{Nat.pow_mul} ve dönem varsayımıyla iç içe üsleri birleştirir. \lean{rsa_all_residues_crt}, \lean{rsa_local_remainder} ile iki yerel denklemi ispatlar, ardından \lean{crt_same_remainder} ile birleştirir. Bağımlılıklar \lean{Std} ve Lecture 07 Çin Kalan. Asallıktan Fermat hipotezine geçiş ve somut anahtar üretimi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{modular_power_congr} — \lean{propext}
+\item \lean{rsa_modular_correct} — \lean{propext}
+\item \lean{rsa_local_remainder} — \lean{propext}, \lean{Quot.sound}
+\item \lean{rsa_all_residues_crt} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

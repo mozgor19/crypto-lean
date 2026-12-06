@@ -121,10 +121,67 @@ theorem birthday_exact_counts [DecidableEq α] (alphabet : List α)
   rw [List.countP_eq_length_filter]
   omega
 
+def pairCount : Nat → Nat
+  | 0 => 0
+  | q + 1 => pairCount q + q
+
+theorem falling_product_succ_right (size q : Nat) :
+    fallingProduct size (q + 1) = fallingProduct size q * (size - q) := by
+  induction q generalizing size with
+  | zero => simp [fallingProduct]
+  | succ q ih =>
+    cases size with
+    | zero => simp [fallingProduct]
+    | succ size =>
+      change (size + 1) * fallingProduct (size + 1 - 1) (q + 1) =
+        ((size + 1) * fallingProduct (size + 1 - 1) q) * (size + 1 - (q + 1))
+      simp only [Nat.add_sub_cancel, Nat.succ_sub_succ_eq_sub, Nat.sub_zero]
+      rw [ih size, Nat.mul_assoc]
+
+theorem falling_product_le_power (size q : Nat) :
+    fallingProduct size q ≤ size ^ q := by
+  induction q with
+  | zero => exact Nat.le_refl _
+  | succ q ih =>
+    rw [falling_product_succ_right, Nat.pow_succ]
+    exact Nat.mul_le_mul ih (Nat.sub_le _ _)
+
+theorem birthday_union_bound (size q : Nat) :
+    size * (size ^ q - fallingProduct size q) ≤ pairCount q * size ^ q := by
+  induction q with
+  | zero => simp [fallingProduct, pairCount]
+  | succ q ih =>
+    rw [Nat.pow_succ, falling_product_succ_right, pairCount]
+    let total := size ^ q
+    let good := fallingProduct size q
+    change size * (total * size - good * (size - q)) ≤ (pairCount q + q) * (total * size)
+    have good_le : good ≤ total := falling_product_le_power size q
+    by_cases h : q ≤ size
+    · have hg : good * (size - q) + good * q = good * size := by
+        rw [← Nat.mul_add, Nat.sub_add_cancel h]
+      have ht : (total - good) * size + good * size = total * size := by
+        rw [← Nat.add_mul, Nat.sub_add_cancel good_le]
+      have diff : total * size - good * (size - q) = (total - good) * size + good * q := by
+        omega
+      rw [diff, Nat.mul_add, Nat.add_mul, ← Nat.mul_assoc]
+      have b₁ : size * (total - good) * size ≤ pairCount q * (total * size) := by
+        rw [← Nat.mul_assoc]
+        exact Nat.mul_le_mul_right size ih
+      have b₂ : size * (good * q) ≤ q * (total * size) := by
+        calc
+          _ = q * (good * size) := by ac_rfl
+          _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ good_le)
+      omega
+    · exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
+        (Nat.mul_le_mul_right _ (by omega))
+
 #print axioms all_draws_length
 #print axioms distinct_draws_length
 #print axioms distinct_draws_filter
 #print axioms birthday_exact_counts
+#print axioms falling_product_succ_right
+#print axioms falling_product_le_power
+#print axioms birthday_union_bound
 
 #print axioms flatMap_length_constant
 #print axioms flatMap_agrees_on_members

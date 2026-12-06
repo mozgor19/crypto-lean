@@ -1,0 +1,13 @@
+\ProofSection{L06.01}{Kusursuz Goldreich--Levin tahmininden tersleme}
+\Source{COMP443-6owf-screen.pdf, PDF s. 7 / slayt 6. KL §8.3.1, Önerme 8.12.}
+\paragraph{İfade ve varsayımlar.} Eğer \(\operatorname{predict}(f(x),r)=\langle x,r\rangle\bmod2\) her \(x,r\) için geçerliyse \(f\)'nin sol tersi vardır.
+\paragraph{Sezgi ve ispat.} \(r\) yalnızca \(i\)'nci konumda bir olan birim maskesi seçilirse iç çarpım \(x_i\)'dir. Her konum için tahminciyi birim maskeyle çağırmak bütün \(x\)'i oluşturur.
+\paragraph{Lean.} \lean{inner_unit_mask} tekil listelenmiş konumların paritesini sayar. \lean{perfect_inner_predictor_inverts} ters fonksiyonu noktasal tanımlar ve \lean{funext} ile doğrular. Bağımlılıklar \lean{Common.BitStrings} ve \lean{Common.FiniteExperiment}. Yanlı ve hatalı tahminciye dayanan tam Goldreich–Levin sonucu ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{inner_unit_mask} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{perfect_inner_predictor_inverts} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

@@ -1,0 +1,14 @@
+\ProofSection{L03.09}{CBC ve CTR doğruluğu, ECB blok örüntüsü}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 38–40 / slayt 24–26. Week4.pdf, s. 1–2. KL §3.6.}
+\paragraph{İfade ve varsayımlar.} Bir blok şifresinin çözmesi şifrelemenin sol tersi olsun. CBC, aynı ilk vektörle çözülürse mesaj blok dizisi elde edilir. CTR'de aynı sayaç maskesinin iki kez uygulanması diziyi geri verir. ECB'de şifreli blok eşitliği açık blok eşitliğine denk gelir.
+\paragraph{Sezgi ve ispat.} CBC'de blok çözme \(m\oplus c_{\mathrm{önceki}}\) verir. Önceki şifreli blokla ikinci XOR mesajı geri verir. İlk adımın çıktısı her iki yönde de sonraki adımın vektörüdür. CTR'de sayaç aynı sırada ilerlediği için her konum aynı maskeyi iki kez görür. ECB eşitliğine blok çözme uygulamak açık blok eşitliğini verir.
+\paragraph{Lean.} \lean{cbc_correct} ve \lean{ctr_correct} blok listesinde tümevarım yapar ve \lean{xorBits_cancel_right} kullanır. \lean{ecb_block_patterns}, iki yönde fonksiyon eşitliği kullanır. Bağımlılık \lean{Common.BitStrings}. CBC, OFB ve CTR'nin CPA güvenliği ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{cbc_correct} — \lean{propext}, \lean{Quot.sound}
+\item \lean{ctr_correct} — \lean{propext}, \lean{Quot.sound}
+\item \lean{ecb_block_patterns} — aksiyom yok
+\end{itemize}

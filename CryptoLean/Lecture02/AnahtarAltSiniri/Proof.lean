@@ -47,7 +47,44 @@ theorem perfect_secrecy_key_space_lower_bound [DecidableEq K] [DecidableEq C]
   obtain ⟨k, hk, he⟩ := List.mem_map.mp (List.count_pos_iff.mp hpos)
   exact ⟨k, drawInSpace k hk, he⟩
 
+/-- Correctness with extra encryption randomness gives the same key-space
+bound. The selection of one key per message discards the coin witness. -/
+theorem randomized_perfect_secrecy_key_space_lower_bound [DecidableEq K] [DecidableEq C]
+    (messages : List M) (keys : List K) (draws : List (K × R))
+    (m₀ : M) (exampleDraw : K × R) (enc : K → M → R → C) (dec : K → C → M)
+    (distinctMessages : messages.Nodup)
+    (drawInSpace : ∀ kr ∈ draws, kr.1 ∈ keys) (positive : exampleDraw ∈ draws)
+    (correct : ∀ k m r, dec k (enc k m r) = m)
+    (secret : ∀ m m' c, outcomeCount (draws.map (fun kr => enc kr.1 m kr.2)) c =
+      outcomeCount (draws.map (fun kr => enc kr.1 m' kr.2)) c) :
+    messages.length ≤ keys.length := by
+  classical
+  let c := enc exampleDraw.1 m₀ exampleDraw.2
+  have hc : c ∈ draws.map (fun kr => enc kr.1 m₀ kr.2) :=
+    List.mem_map.mpr ⟨exampleDraw, positive, rfl⟩
+  have hit (m : M) : ∃ kr ∈ draws, enc kr.1 m kr.2 = c := by
+    have hm : 0 < outcomeCount (draws.map (fun kr => enc kr.1 m kr.2)) c := by
+      rw [secret m m₀ c]
+      exact List.count_pos_iff.mpr hc
+    exact List.mem_map.mp (List.count_pos_iff.mp hm)
+  let pick (m : M) : K × R := Classical.choose (hit m)
+  have spec (m : M) : pick m ∈ draws ∧ enc (pick m).1 m (pick m).2 = c :=
+    Classical.choose_spec (hit m)
+  have read (m : M) : dec (pick m).1 c = m := by
+    have h := congrArg (dec (pick m).1) (spec m).2
+    rw [correct] at h
+    exact h.symm
+  have injective (m m' : M) (same : (pick m).1 = (pick m').1) : m = m' := by
+    rw [← read m, ← read m', same]
+  have subset : ∀ k ∈ messages.map (fun m => (pick m).1), k ∈ keys := by
+    intro k hk
+    obtain ⟨m, _, rfl⟩ := List.mem_map.mp hk
+    exact drawInSpace _ (spec m).1
+  simpa only [List.length_map] using nodup_subset_length
+    (nodup_map_of_injective distinctMessages (fun m => (pick m).1) injective) subset
+
 #print axioms key_space_lower_bound
 #print axioms perfect_secrecy_key_space_lower_bound
+#print axioms randomized_perfect_secrecy_key_space_lower_bound
 
 end CryptoLean

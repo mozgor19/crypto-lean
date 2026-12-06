@@ -1,0 +1,12 @@
+\ProofSection{W13.05}{Rabin eşitliklerinde aritmetik çarpan adımı}
+\Source{Week13.pdf, PDF s. 1–2. KL §15.5, Lemma 15.35. Bu konuya ait ayrı slayt bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(p,q>1\), \(p\mid d\) ve \(q\nmid d\) ise \(F=\gcd(pq,d)\) için \(1<F<pq\) ve \(F\mid pq\). Rabin durumunda \(d\) iki kökün farkının mutlak değeridir.
+\paragraph{Sezgi ve ispat.} \(p\) her iki girdiyi böldüğü için EBOB'u da böler. EBOB pozitif olduğundan en az \(p\)'dir. EBOB bütün \(pq\)'ya eşit olsaydı \(q\) da \(d\)'yi bölerdi. EBOB \(pq\)'yu böldüğü için pozitif ve küçük bir çarpan bulunur.
+\paragraph{Lean.} \lean{rabin_difference_factor}, \lean{Nat.dvd_gcd}, \lean{Nat.gcd_dvd_left} ve \lean{Nat.gcd_dvd_right} kullanır. Bağımlılık \lean{Std}. İki ayrı karekökten verilen yerel bölünebilirlik koşullarına geçiş ve faktörleme güvenlik indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{rabin_difference_factor} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

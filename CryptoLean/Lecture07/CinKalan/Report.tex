@@ -1,12 +1,14 @@
-\ProofSection{L07.04}{Çin kalan teoreminde temsilcinin varlığı}
+\ProofSection{L07.04}{Çin kalan teoremi}
 \Source{Week7-8.pdf, PDF s. 1–2. KL §9.1.5, Teorem 9.24. Ayrı Lecture 07 slaytı bulunamadı.}
-\paragraph{İfade ve varsayımlar.} Doğal \(p,q\) aralarında asal olsun. Her tamsayı \(x,y\) için \(z\equiv x\pmod p\), \(z\equiv y\pmod q\) sağlayan tamsayı \(z\) vardır.
-\paragraph{Sezgi ve ispat.} Bézout katsayıları \(ap+bq=1\) versin. \(z=x(bq)+y(ap)\) seçilir. İlk modülde \(z-x=(y-x)ap\), ikinci modülde \(z-y=(x-y)bq\). Dolayısıyla istenen iki kalan eşitliği sağlanır.
-\paragraph{Lean.} \lean{crt_representative} \lean{bezout_nat} ile katsayıları alır ve modüler eşitlikleri \lean{Int.add_mul_emod_self} ile doğrular. Bağımlılık Lecture 07 Öklid Bölmesi. Teoremin bu modülü varlığı kapsar. Mod \(pq\)'da teklik ve halka izomorfizmi ayrıca bekliyor.
+\paragraph{İfade ve varsayımlar.} Doğal \(p,q\) aralarında asal olsun. Her tamsayı \(x,y\) için \(z\equiv x\pmod p\), \(z\equiv y\pmod q\) sağlayan tamsayı \(z\) vardır. Bu sınıf mod \(pq\) tektir.
+\paragraph{Sezgi ve ispat.} Bézout katsayıları \(ap+bq=1\) versin. \(z=x(bq)+y(ap)\) seçilir. İlk modülde \(z-x=(y-x)ap\), ikinci modülde \(z-y=(x-y)bq\). Dolayısıyla istenen iki kalan eşitliği sağlanır. İki çözüm arasındaki fark \(\delta\) hem \(p\) hem \(q\) ile bölünür. \(\delta=(ap+bq)\delta\) yazılırsa her terim \(pq\) ile bölünür. Tersine \(pq\) ile bölünen fark her iki modda da aynı kalanı verir.
+\paragraph{Lean.} \lean{crt_representative} \lean{bezout_nat} ile katsayıları alır ve modüler eşitlikleri \lean{Int.add_mul_emod_self} ile doğrular. \lean{coprime_product_dvd} Bézout açılımına bölünebilirlik tanıklarını yerleştirir, \lean{crt_same_remainder} teklik için kalan eşitliklerini bölünebilirliğe çevirir. Bağımlılık Lecture 07 Öklid Bölmesi ve Mod İndirgeme. Halka yapısını koruyan eşleme ayrıca bekliyor.
 
 % BEGIN GENERATED VERIFICATION
 \paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
-Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{crt_representative} — \lean{propext}, \lean{Quot.sound}
+\item \lean{coprime_product_dvd} — \lean{propext}, \lean{Quot.sound}
+\item \lean{crt_same_remainder} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}

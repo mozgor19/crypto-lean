@@ -1,0 +1,13 @@
+\ProofSection{L06.07}{PRG tersleyicisinin ayırt etme testi}
+\Source{COMP443-6owf-screen.pdf, PDF s. 17–18 / slayt 13–14. KL Önerme 8.27.}
+\paragraph{İfade ve varsayımlar.} \(G:S\to Y\), \(A:Y\to S\) ve \(D(y)=[G(A(y))=y]\) olsun. \(G(s)\) deneyinde kabul olayı tam tersleme başarısıdır. Sonlu \(Y\)'de düzgün örneklemede kabul olasılığı en çok \(|S|/|Y|\)'dir.
+\paragraph{Sezgi ve ispat.} Eğer iki kabul edilmiş \(y,y'\) aynı tohuma eşlenirse \(G(A(y))=G(A(y'))\) ve kabul koşulu \(y=y'\) verir. Böylece kabul kümesi tohum uzayına enjeksiyonla gömülür. Sayım sınırı düzgün deneyin payına uygulanır.
+\paragraph{Lean.} \lean{output_test_eq_inversion} görüntü listesindeki kabulü tohum listesine taşır. \lean{uniform_output_test_bound}, \lean{List.pairwise_iff_getElem} ve \lean{nodup_subset_length} ile sayım sınırını kurar. Bağımlılık \lean{Common.FiniteExperiment}. Asimptotik ihmal edilebilirlik ve PPT birleştirmesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{output_test_eq_inversion} — \lean{propext}
+\item \lean{uniform_output_test_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

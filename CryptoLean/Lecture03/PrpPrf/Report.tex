@@ -1,0 +1,13 @@
+\ProofSection{L03.07}{Bağımsız ve çakışmasız çıktıların olasılık farkı}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 22–25, 37 / slayt 12–14, 23. KL Önerme 3.26 ve Ek A.16.}
+\paragraph{İfade ve varsayımlar.} \(N\) sembolden bağımsız \(q\) çıktı alınsın ve çakışmasız durumun olasılığı pozitif olsun. Sabit \(q\) farklı sorgudaki çıktılarda herhangi bir karar testinin, bağımsız seçim ile çakışmasız koşullu seçim arasındaki olasılık farkı en çok çakışma olasılığıdır.
+\paragraph{Sezgi ve ispat.} Çakışmasız \(G\), çakışmalı \(B\) toplam konum ve kabul sayıları \(g,b\) olsun. Ortak paydayla iki olasılığın farkının payı \(Gb-Bg\)'dir. \(0\le g\le G\), \(0\le b\le B\) olduğundan mutlak farkın payı \(GB\)'yi aşmaz.
+\paragraph{Lean.} \lean{conditioning_advantage_count} filtre ve tümleyen sayımlarını ayırır ve iki çarpım eşitsizliğini kurar. \lean{independent_vs_distinct_draws} Lecture 01 Doğum Günü sayımlarını uygular. Teorem sabit sayıda farklı sorgu için kombinatörel sınırı verir. Uyarlamalı oracle ve PPT sonucu ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{conditioning_advantage_count} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{independent_vs_distinct_draws} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

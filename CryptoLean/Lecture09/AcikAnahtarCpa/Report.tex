@@ -1,0 +1,12 @@
+\ProofSection{L09.02}{Açık anahtarla şifreleme sorgusunun simülasyonu}
+\Source{COMP443-9publickey-screen.pdf, PDF s. 11–13 / slayt 7–9. Week10.pdf, s. 2 soru 1. KL Önerme 12.3.}
+\paragraph{İfade ve varsayımlar.} Bir açık anahtar şemasının \(E_{pk}\) fonksiyonu ve sorgu numarasına göre indekslenmiş bir rastgelelik dizisi verilsin. İki aşamalı CPA stratejisine doğrudan \(E_{pk}\)'yi sağlamakla, aynı fonksiyonu açık anahtardan yeniden üretmek aynı seçimi ve tahmini verir.
+\paragraph{Sezgi ve ispat.} Açık anahtar, şifreleme algoritmasının çalışması için gereken anahtardır. Aynı sorgu yürütmesi kullanıldığında saldırganın her iki aşamada gördüğü yanıtlar aynıdır. Meydan okuma çıktısı iki yürütmede de aynı bit ve ayrı meydan okuma örneğinden gelir.
+\paragraph{Lean.} \lean{simulatePublicOracle} seçim ve tahmin fonksiyonlarına doğrudan açık anahtar şifrelemesini bağlar. \lean{public_oracle_simulation} deney eşitliğini tanımları açarak doğrular. Bağımlılık Lecture 03 CPA–EAV. Sorgu numaralarının kullanımını denetleyen durum modeli, rastgelelik dizisinin örnekleme yasası ve çoklu mesaj indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{public_oracle_simulation} — aksiyom yok
+\end{itemize}

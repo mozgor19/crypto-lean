@@ -1,0 +1,13 @@
+\ProofSection{L09.06}{ElGamal DDH hibritinin sonlu oyun eşitlikleri}
+\Source{COMP443-9publickey-screen.pdf, PDF s. 25–26 / slayt 14–15. Week10.pdf, s. 2 soru 8. KL Teorem 12.18.}
+\paragraph{İfade ve varsayımlar.} Ayırt ediciye \(g^a,g^r,z\) verilsin. \(z=(g^a)^r\) ise \((g^r,m_bz)\) gerçek şifrelemedir. \(z\) sabit \(g^a,g^r\)'den bağımsız düzgün grup elemanı ise \(b\)'yi tahmin etme başarısı \(1/2\)'dir.
+\paragraph{Sezgi ve ispat.} İlk eşitlik şifreleme tanımından gelir. İkinci durumda mesajla çarpım her iki mesaj için de tablonun permütasyonudur. Sabit ilk şifreli metin bileşeninde ikinci bileşenin dağılımı çarpılan mesaja bağlı olmaz.
+\paragraph{Lean.} \lean{elgamal_real_game} tanım eşitliğidir. \lean{elgamal_ideal_half} grup çarpımının nokta sayımlarını ve sonlu yarı başarı eşdeğerliğini uygular. Bağımlılıklar Lecture 09 ElGamal, Grup Çarpımı ve Lecture 02 Ayırt Edilemezlik. Genel anahtar üretimi ve PPT avantaj aktarımı ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{elgamal_real_game} — aksiyom yok
+\item \lean{elgamal_ideal_half} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

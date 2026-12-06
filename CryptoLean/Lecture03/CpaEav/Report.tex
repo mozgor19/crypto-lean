@@ -1,0 +1,12 @@
+\ProofSection{L03.05}{EAV stratejisinin CPA oyununa gömülmesi}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 32–34 / slayt 19–20. Week4.pdf, s. 1–2. KL §3.4.2.}
+\paragraph{İfade ve varsayımlar.} Sorgu fonksiyonunu hiç kullanmayan CPA stratejisi, aynı mesaj çifti ve karar fonksiyonuna sahip EAV adversary ile aynı denemelerde başarılı olur.
+\paragraph{Sezgi ve ispat.} İki strateji aynı mesaj çiftini verir. Meydan okuma biti aynı mesajı seçer. CPA stratejisi aynı şifreli metni aynı karar fonksiyonuna gönderir. Bu yüzden bütün denemelerde kazanan gösterge aynıdır.
+\paragraph{Lean.} \lean{eavAsCpa}, seçim ve karar aşamalarında oracle argümanını kullanmaz. \lean{eav_embedding_count} başarı göstergelerinin tanım gereği aynı olduğunu verir. Bağımlılık \lean{Common.FiniteExperiment}. Bu gömme oracle'ın rastgeleliğini kullanmadığı için herhangi bir yürütme planında geçerlidir.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{eav_embedding_count} — aksiyom yok
+\end{itemize}

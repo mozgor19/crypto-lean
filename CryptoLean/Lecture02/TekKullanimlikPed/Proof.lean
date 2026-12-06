@@ -1,5 +1,5 @@
 import CryptoLean.Common.BitStrings
-import CryptoLean.Common.FiniteExperiment
+import CryptoLean.Common.BitEnumeration
 
 namespace CryptoLean
 
@@ -44,11 +44,19 @@ theorem otp_ciphertext_count [DecidableEq (Bits n)] (keys : List (Bits n))
     (xorBits_solve m c)]
   exact count_eq_one_of_nodup nodup (complete _)
 
+/-- The exact probability is represented as one favorable draw out of
+the total number of equally likely keys, including at length zero. -/
+theorem otp_perfect_secrecy [DecidableEq (Bits n)] (m c : Bits n) :
+    outcomeCount ((allBits n).map (xorBits m)) c = 1 ∧ (allBits n).length = 2 ^ n :=
+  ⟨otp_ciphertext_count (allBits n) (all_bits_nodup n) (all_bits_complete n) m c,
+    all_bits_length n⟩
+
 #print axioms otp_correct
 #print axioms otp_unique_key
 #print axioms otp_reindex_ciphertext
 #print axioms otp_reindex_inverse
 #print axioms otp_uniform_key_coupling
 #print axioms otp_ciphertext_count
+#print axioms otp_perfect_secrecy
 
 end CryptoLean
