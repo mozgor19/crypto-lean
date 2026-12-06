@@ -38,7 +38,7 @@ Kaynak eşlemesi [Kaynaklar.md](Kaynaklar.md) dosyasındadır. PDF numarası fiz
 | Kimlik | Matematiksel sonuç | Kaynak ve ispat |
 | --- | --- | --- |
 | L03.01 | İhmal edilebilir fonksiyonların toplamı ve polinomla çarpımı | PDF 3–9 / slayt 3–4; KL Önerme 3.6, K |
-| L03.02 | EAV ayırt ediciliği, tahmin avantajı ve semantik güvenlik eşdeğerlikleri | PDF 12–18 / slayt 6–10; KL Teorem 3.10, 3.11, 3.13, K |
+| L03.02 | EAV ayırt ediciliği, tahmin avantajı ve semantik güvenlik eşdeğerlikleri | PDF 12–18 / slayt 7–9; KL Teorem 3.10, 3.11, 3.13, K |
 | L03.03 | PRG + XOR ⇒ tek şifreli metin için EAV güvenliği | PDF 26–27 / slayt 15–16; KL Teorem 3.16, K |
 | L03.04 | Tek mesaj EAV çok mesajı gerektirmez; deterministik doğru şifreleme çok mesajda gizlilik sağlamaz | PDF 28–30 / slayt 17; Week3 s. 2 soru 4; KL Önerme 3.19, Teorem 3.20, K |
 | L03.05 | CPA ⇒ EAV; deterministik doğru şifreleme CPA sağlamaz | PDF 32–34 / slayt 19–20; Week4 s. 2 soru 2; KL §3.4.2, K |
@@ -146,3 +146,19 @@ Week10 ve Week11 için yukarıdaki Lecture 09 satırları geçerlidir. Dönemsel
 | W13.05 | Rabin kareköklerinin faktörlemeye indirgenmesi, Blum tekillik, trapdoor ve CPA sonucu | Week13 s. 1–2; KL 15.35–15.38, 15.40, K; faktörleme A |
 | W14.01 | Eliptik eğri grup işlemi, çiftleme/toplama formülü, Hasse sınırı | Week14 s. 1; KL §9.3.4, 9.70 ve 9.72, formül Ö, Hasse Y |
 | W14.02 | Bilineer eşleme özellikleri ve uygulamaları | Week14 s. 1 MC §5.1–5.5, yerel kitap yok; detaylı kanıt kapsamı doğrulanmadı |
+
+
+## Yerel ispatı bulunmayan veya yalnız dışarıya atıf yapılan sonuçlar
+
+| Kimlik | Dersteki durum |
+| --- | --- |
+| L02.03, L02.09 | KL 2.6 ve 2.1–2.2 sonuçları alıştırma olarak bırakır. Lean raporlarındaki ispatlar bu proje kapsamında yazıldı. |
+| L03.06 | Çoklu CPA yönü KL Teorem 3.23 olarak verilir ve ispatı alıştırmaya bırakılır. |
+| L03.09 | CBC ve CTR için KL 3.32–3.33 kullanılır. OFB için kaynak güvenliği belirtir ve ispat vermez. |
+| L06.06, L06.08 | Genel OWF'den PRG'ye HILL sonucu kitaptaki ispat kapsamının dışındadır. Güvenli MAC'ten OWF yapımı yerel ders kaynaklarında alıştırma düzeyindedir. |
+| L08.01, L08.03 | Asal modun çarpımsal grubunun döngüselliği ve asal sayı dağılımı için KL dış sonuca başvurur. |
+| L09.12 | Slayttaki genel RSA-PKCS CPA yorumu güvenlik inancıdır. OAEP sonucu ilgili ROM ve şema koşullarına tabidir. |
+| L13.02, L13.06 | ROM primitiflerinin tamamı için ayrıntılı tam ispat verilmez. ROM örnekleme karşı örneği dış literatüre atıftır. |
+| W14.01, W14.02 | Hasse sınırının ispatı yerel KL kapsamında yoktur. Bilineer eşlemeler için atanan MC kitabı elde değildir. |
+
+\`H\` ve \`Y\` etiketleri kaynak durumudur. Yeni bir Lean ispatı eklenirse kaynak etiketinin anlamı değişmez. \`A\` etiketli zorluk iddiaları ve DDH, PRG, PRF, RSA, DCR gibi güvenlik hipotezleri tanındıkları oyunda koşul olarak kalır.

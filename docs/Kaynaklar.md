@@ -42,3 +42,15 @@ KL = Jonathan Katz ve Yehuda Lindell, *Introduction to Modern Cryptography*, ü�
 - [Dersin kamuya açık ana sayfasında](https://sites.google.com/a/ku.edu.tr/comp443/) güncel döneme özgü bir AI hükmü veya erişilebilir tam izlence bulunamadı. [Kaynak sayfası](https://sites.google.com/a/ku.edu.tr/comp443/resources) video klasörünün erişimini üniversite öğrencileriyle sınırlıyor. Bu yüzden dönemsel AI izni doğrulanamadı.
 - [Koç Üniversitesi öğrenci AI rehberi](https://it-test.ku.edu.tr/en/use-of-generative-ai/students/) ders izlencesi aksini belirlemedikçe geçerli olduğunu belirtiyor. Öğrenme desteğine izin veriyor, AI çıktısının doğrudan kopyalanmasını yasaklıyor ve kullanımın açıklanmasını istiyor. [Üniversitenin örnek kullanım rehberi](https://help.ku.edu.tr/ithelp/example-ai-use-scenarios-at-koc-university) öğrenci kullanımını öğretim elemanı kurallarına bağlıyor. [Kurumsal araç politikası](https://help.ku.edu.tr/ithelp/use-of-software-or-services-with-ai-features) genel amaçlı ChatGPT kullanımının kurumsal veri paylaşımını kapsamadığını belirtiyor.
 - Bu depo, AI desteğiyle oluşturulan bağımsız formalizasyon ve kaynak incelemesidir. Ders teslimi statüsü yoktur. Raporlar ve Lean kodu hazırlanırken OpenAI Codex kullanıldı.
+
+## Örnek sınavların izleri
+
+| Çözüm sayfaları (PDF) | Envanter |
+| --- | --- |
+| Sample-Midterm-sol s. 2–3, soru 1; Sample-Midterm-sol-1d s. 1 | L03.03, L03.08, L06.10 |
+| Sample-Midterm-sol s. 4, soru 2 | L03.02, L03.12 |
+| Sample-Midterm-sol s. 5–7, soru 3–4 | L03.11 |
+| Sample-Final-sol s. 2–3, soru 1 | L07.01–L07.04 |
+| Sample-Final-sol s. 4, soru 2 | L02.05, L03.09, L09.13 |
+| Sample-Final-sol s. 5, soru 3 | L09.07, L13.05 |
+| Sample-Final-sol s. 6, soru 4 | L09.13 |

@@ -1,5 +1,7 @@
 # COMP 443 formalizasyon ilerlemesi
 
+Son doğrulamada 60 Lean modülü ve aynı sayıda Türkçe ispat raporu derlendi. 90 envanter satırı ispatları, alt sonuçları, varsayımları ve eksik kaynakları içerir. Toplu rapor doğrulanabilen çalışma kapsamını belgeliyor.
+
 ## Kaynaklar ve çalışma ortamı
 
 - İlk kaynak taraması ve doğrulanabilen adayların sıralı dökümü [Envanter](docs/Envanter.md) içinde. Satırlarda matematiksel iddia, kaynak yeri ve kaynakta bulunan ispatın niteliği var.
@@ -19,7 +21,23 @@ Doğrulama, kütüphanenin `lake build` ile derlenmesini, her modülün ayrıca 
 ## Açık işler
 
 - Envanterde tarama tamamlanabilen kaynakların kapsamı var. Eksik slaytlar, Week14'ün MC kitabı ve erişim gerektiren dönemsel izlence kaynak kapsamını sınırlıyor.
-- Lecture 01–02 için kaynaklar, klasik doğruluk, sonlu olasılık, kusursuz gizlilik eşdeğerlikleri, OTP ve Shannon'ın deterministik karakterizasyonu üzerinde çalışıldı. Doğum günü analitik sınırları, Ek A'nın diğer eşitsizlikleri ve envanterdeki ek örneklerin tüm formalizasyonu bekliyor.
+- Lecture 01–02 için kaynaklar, klasik doğruluk, sonlu olasılık, kusursuz gizlilik eşdeğerlikleri, OTP ve Shannon'ın deterministik karakterizasyonu üzerinde çalışıldı. Doğum günü alt sınırı, Ek A'nın diğer eşitsizlikleri ve envanterdeki ek örneklerin tüm formalizasyonu bekliyor.
 - Lecture 03–06 için sonlu deney, güvenlik ispatı adımı ve cebir lemmaları mevcut. Durumlu oracle, rastgele PPT ve güvenlik parametreli oyunun maliyet modeli ile henüz formalize edilmemiş PRG, PRF, CPA, CCA ve OWF/PRP indirgemeleri açık.
 - Sayı teorisi, Lecture 09 açık anahtar ve Lecture 13 ROM sonuçlarında doğrulanan cebir ve transkript adımları indekste. Envanterin geri kalan sayı teorisi sonuçları ve tam açık anahtar/ROM indirgemeleri açık.
-- Week13–14 ileri konularında envanterdeki tüm sonuçların Lean ile ispatı açık. Bilineer eşlemelerin özgün okuma kapsamı kaynak eksikliği nedeniyle doğrulanamadı.
+- Week13–14 ileri konularında Paillier ve Goldwasser–Micali homomorfizma hesapları, Rabin'in EBOB adımı ve bilineer üs özdeşliği doğrulandı. Bu inşaların tam doğruluk, güvenlik ve somut grup iddialarının kalan kısmı açık. Bilineer eşlemelerin özgün okuma kapsamı kaynak eksikliği nedeniyle doğrulanamadı.
+
+## Envanterle eşleme
+
+İndeksteki eşleşme, ilgili envanter kaydında en az bir Lean sonucu olduğunu gösterir. Bir satır birden çok iddia içerdiğinde raporun ifade ve varsayımlar bölümü hangisinin kapsandığını belirtir.
+
+| Alan | Doğrulanan ve açık kalan kapsam |
+| --- | --- |
+| Lecture 01 | L01.01–L01.08 içinde kaydırma, karakter şifreleri, Bayes, birleşim, doğum günü sayımı/üst sınırı ve sonlu beklenti sonuçları var. L01.06 alt sınır, L01.08 kalan yoğunlaşma sonuçları, L01.09 ve Week1'in ek hesaplamaları açık. |
+| Lecture 02 | L02.01–L02.07 ve L02.09 için sonlu deney ispatları var. L02.08 ve L02.10 açık. |
+| Lecture 03 | L03.01, L03.03–05, L03.07, L03.09–10 için doğrulanan teoremler var. L03.02, L03.06, L03.08, L03.11–12 ve kapsamı kısmi satırlardaki oracle/PPT adımları açık. |
+| Lecture 04 | L04.01, L04.03, L04.05–06, L04.08–09 ve L04.11 için cebir/olay teoremleri var. L04.02, L04.04, L04.07, L04.10, L04.12 ve kapsamı kısmi satırlardaki güvenlik indirgemeleri açık. |
+| Lecture 06 | L06.01, L06.05, L06.07, L06.09 için ispatlanan alt sonuçlar var. L06.02–04, L06.06, L06.08, L06.10 ile tam Goldreich–Levin, PRP ve çok örnekli güvenlik ispatları açık. |
+| Lecture 07–08 | L07.01–L07.05, L08.02 ve L08.04 için alt sonuçlar var. Abel olmayan gruplar için genel mertebe teoremi, totient, döngüsel gruplar ve Miller–Rabin başta olmak üzere kalan sayı teorisi açık. |
+| Lecture 09 | L09.01–02, L09.04–07, L09.09–11 için doğrulanan cebir/simülasyon sonuçları var. L09.03, L09.08, L09.12–13 ve kapsamı kısmi satırlardaki tam güvenlik sonuçları açık. |
+| Lecture 13 | L13.01, L13.03, L13.05 için alt sonuçlar var. L13.02, L13.04, L13.06–07 ve tam tembel örnekleme/ROM indirgemeleri açık. |
+| İleri konular | W13.01, W13.04–05 ve W14.02 için alt sonuçlar var. W13.02–03, W14.01 ve diğer satırların kalan kapsamı açık. |

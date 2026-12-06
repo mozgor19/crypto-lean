@@ -56,7 +56,7 @@ def verify_module(path, environment):
 def audit_report(results):
     lines = [
         r"\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.",
-        r"Modül \lean{lake build} ve bağımsız modül denetiminden geçti.",
+        r"Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.",
         r"\begin{itemize}",
     ]
     for theorem, axioms in results.items():
