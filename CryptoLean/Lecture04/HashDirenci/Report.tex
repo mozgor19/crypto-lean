@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L04.05}{İkinci ön-imge ve çakışma olaylarının eşliği}
 \Source{COMP443-4mac-screen.pdf, PDF s. 15–19 / slayt 10–12. Week5.pdf, s. 1–2. KL §6.1.}
 \paragraph{İfade ve varsayımlar.} \(H\) bir hash fonksiyonu, \(A\) aday döndüren fonksiyon ve \(x\) hedef olsun. \(A(x)\)'in ikinci ön-imge olması tam olarak \((A(x),x)\)'in çakışma olmasıdır. Bu tanık kaynağındaki aynı hedef örneklemesiyle taşınır.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{second_preimage_collision_event} — aksiyom yok
 \item \lean{no_collision_no_second_preimage} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

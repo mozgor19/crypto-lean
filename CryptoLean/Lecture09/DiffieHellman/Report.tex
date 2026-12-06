@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.01}{Diffie--Hellman anahtar uyuşması}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 7–10 / slayt 4–6. Week9.pdf, s. 1–2. KL §11.3 ve Teorem 11.3 bağlamı.}
 \paragraph{İfade ve varsayımlar.} \(G\) bir grup, \(g\in G\) ve \(a,b\in\mathbb N\) olsun. \((g^a)^b=(g^b)^a\).
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{diffie_hellman_agreement} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

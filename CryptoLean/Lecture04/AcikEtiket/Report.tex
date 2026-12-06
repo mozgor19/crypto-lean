@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L04.09}{Encrypt-and-authenticate bileşiminde açık mesaj biti}
 \Source{COMP443-4mac-screen.pdf, PDF s. 24–26 / slayt 16–17. Week5.pdf, s. 1. KL §5.3.1.}
 \paragraph{İfade ve varsayımlar.} Bir MAC etiketi \(T(m)\)'ye açık bir \(b(m)\) biti eklensin ve doğrulayıcı bu biti \(m\)'den yeniden hesaplasın. Yeni doğrulanmış etiketin ilk bileşeni temel MAC'te geçerlidir. Encrypt-and-authenticate çıktısı \((E(m),(T(m),b(m)))\) bu biti açıkça verir.
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{auxiliary_message_bit_forgery_projection} — \lean{propext}
 \item \lean{encrypt_and_authenticate_exposes_bit} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

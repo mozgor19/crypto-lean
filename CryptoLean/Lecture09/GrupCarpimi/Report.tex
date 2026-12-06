@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.05}{Düzgün grup elemanına sabit çarpan}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 24 / slayt 13. KL Lemma 12.15.}
 \paragraph{İfade ve varsayımlar.} Sonlu \(G\) grubundan \(g\) düzgün seçilsin ve \(m\) sabit olsun. Her \(c\in G\) için \(\Pr[mg=c]=1/|G|\).
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{group_left_translation} — aksiyom yok
 \item \lean{group_left_translation_count} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

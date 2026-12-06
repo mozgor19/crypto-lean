@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L03.05}{EAV stratejisinin CPA oyununa gömülmesi}
 \Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 32–34 / slayt 19–20. Week4.pdf, s. 1–2. KL §3.4.2.}
 \paragraph{İfade ve varsayımlar.} Sorgu fonksiyonunu hiç kullanmayan CPA stratejisi, aynı mesaj çifti ve karar fonksiyonuna sahip EAV adversary ile aynı denemelerde başarılı olur.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{eav_embedding_count} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

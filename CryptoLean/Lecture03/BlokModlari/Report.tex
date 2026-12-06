@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L03.09}{CBC ve CTR doğruluğu, ECB blok örüntüsü}
 \Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 38–40 / slayt 24–26. Week4.pdf, s. 1–2. KL §3.6.}
 \paragraph{İfade ve varsayımlar.} Bir blok şifresinin çözmesi şifrelemenin sol tersi olsun. CBC, aynı ilk vektörle çözülürse mesaj blok dizisi elde edilir. CTR'de aynı sayaç maskesinin iki kez uygulanması diziyi geri verir. ECB'de şifreli blok eşitliği açık blok eşitliğine denk gelir.
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{ctr_correct} — \lean{propext}, \lean{Quot.sound}
 \item \lean{ecb_block_patterns} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

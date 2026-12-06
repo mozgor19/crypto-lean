@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.09}{Rastgelelik kaynaklarını etkin anahtara taşıma}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 3 / slayt 3. KL Bölüm 2, alıştırmalar 2.1–2.2.}
 \paragraph{İfade ve varsayımlar.} \(\mathrm{Gen}\) tohum listesi \(S\), şifreleme para listesi \(R\) üzerinden çalışıyor ve konumlar bağımsız düzgün seçiliyor. Etkin anahtar \((s,r)\) seçmek, sabit mesaj için \(\mathrm{Enc}(\mathrm{Gen}(s),m,r)\) sonuç listesine aynı çokluğu verir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{absorb_coins_distribution} — \lean{propext}, \lean{Quot.sound}
 \item \lean{absorb_coins_correct} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

@@ -1,6 +1,6 @@
 # COMP 443 formalizasyon ilerlemesi
 
-Son doğrulamada 60 Lean modülü ve aynı sayıda Türkçe ispat raporu derlendi. 90 envanter satırı ispatları, alt sonuçları, varsayımları ve eksik kaynakları içerir. Toplu rapor doğrulanabilen çalışma kapsamını belgeliyor.
+Son doğrulamada 60 Lean modülü, 60 bağımsız Türkçe ispat PDF’si ve toplu rapor derlendi. 90 envanter satırı ispatları, alt sonuçları, varsayımları ve eksik kaynakları içerir. Toplu rapor doğrulanabilen çalışma kapsamını belgeliyor.
 
 ## Kaynaklar ve çalışma ortamı
 
@@ -14,7 +14,7 @@ Son doğrulamada 60 Lean modülü ve aynı sayıda Türkçe ispat raporu derlend
 
 ## Formalizasyon ve doğrulama
 
-[İndeks](docs/Indeks.md) ve [aksiyom kayıtları](docs/Dogrulama.md), `python3 scripts/verify.py` başarılı olduğunda üretilir. Her satır karşılık gelen `Proof.lean` ile Türkçe `Report.tex` dosyasına bağlanır. Raporlar, ispatlanan kapsamı ve ilgili envanter satırının açık kalan kısımlarını belirtir. Toplu PDF [TopluRapor.pdf](docs/TopluRapor.pdf).
+[İndeks](docs/Indeks.md) ve [aksiyom kayıtları](docs/Dogrulama.md), `python3 scripts/verify.py` başarılı olduğunda üretilir. Her satır ispat klasöründeki `Proof.lean`, `Report.tex` ve `Report.pdf` dosyalarına bağlanır. Her `Report.tex` kendi klasöründen pdfLaTeX ile bağımsız olarak derlenebilir. Raporlar, ispatlanan kapsamı ve ilgili envanter satırının açık kalan kısımlarını belirtir. Toplu PDF [TopluRapor.pdf](docs/TopluRapor.pdf).
 
 Doğrulama, kütüphanenin `lake build` ile derlenmesini, her modülün ayrıca Lean ile kontrolünü ve her teoremin aksiyomlarının gözden geçirilmesini kapsar. Ortak aksiyomlar Lean'in `propext`, `Classical.choice` ve `Quot.sound` temelleriyle sınırlı tutulur. Her kriptografik zorluk iddiası ilgili güvenlik modelinin bir varsayımıdır.
 

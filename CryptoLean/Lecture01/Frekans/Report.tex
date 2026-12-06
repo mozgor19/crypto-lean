@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L01.04}{Yerine koymada harf frekansı}
 \Source{COMP443-1intro-screen.pdf, PDF s. 18–25 / slayt 7–8. KL §1.3.}
 \paragraph{İfade ve varsayımlar.} Karakter şifrelemesi \(E\)'nin sol tersi olsun. \(a\)'nın açık metindeki sayısı \(E(a)\)'nın şifreli metindeki sayısına eşittir.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{substitution_frequency} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{W13.05}{Rabin eşitliklerinde aritmetik çarpan adımı}
 \Source{Week13.pdf, PDF s. 1–2. KL §15.5, Lemma 15.35. Bu konuya ait ayrı slayt bulunamadı.}
 \paragraph{İfade ve varsayımlar.} \(p,q>1\), \(p\mid d\) ve \(q\nmid d\) ise \(F=\gcd(pq,d)\) için \(1<F<pq\) ve \(F\mid pq\). Rabin durumunda \(d\) iki kökün farkının mutlak değeridir.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{rabin_difference_factor} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

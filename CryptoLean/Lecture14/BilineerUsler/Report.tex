@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{W14.02}{Bilineer eşlemede üs özdeşliği}
 \Source{Week14.pdf, PDF s. 1. Föyde MC §5.1–5.5 öneriliyor, ancak kitap ve ayrı Lecture 14 slaytı yerel arşivde bulunamadı.}
 \paragraph{İfade ve varsayımlar.} \(e:G\times H\to T\) iki bileşende de birimi ve çarpımı korusun. Her doğal \(a,b\) için \(e(g^a,h^b)=e(g,h)^{ab}\).
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{bilinear_power} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

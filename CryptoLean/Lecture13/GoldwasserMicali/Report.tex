@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{W13.04}{Goldwasser–Micali XOR homomorfizması}
 \Source{Week13.pdf, PDF s. 1–2. KL §15.4, İnşa 15.28. Bu konuya ait ayrı slayt bulunamadı.}
 \paragraph{İfade ve varsayımlar.} \(E(b;r)=r^2u^b\bmod N\) ve \(b,c\) ikili olsun. İki şifreli metnin modüler çarpımı \(b\oplus c\)'nin \(rs\) veya her iki bit bir ise \(rsu\) rastgeleliğiyle şifrelenmesine eşittir.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{gm_xor_homomorphic} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

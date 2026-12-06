@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.06}{Shannon karakterizasyonu}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 21–22 / slayt 10. KL §2.4, Teorem 2.12.}
 \paragraph{İfade ve varsayımlar.} Sonlu \(M,K,C\) aynı büyüklüktedir ve şifreleme her anahtar altında doğru ve deterministiktir. Boş olmayan anahtar örnek listesi \(K\) üzerinde bir dağılımı temsil eder. Kusursuz gizlilik ancak ve ancak anahtar ağırlıkları eşitse ve her \(m,c\) için \(E_k(m)=c\) sağlayan tam bir \(k\) varsa sağlanır.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{shannon_equal_spaces} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

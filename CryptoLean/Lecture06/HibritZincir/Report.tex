@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L06.09}{Hibrit zincirinde toplam fark sınırı}
 \Source{COMP443-6owf-screen.pdf, PDF s. 11–13, 19–20 / slayt 9, 15–16. KL §8.8, Teorem 8.31.}
 \paragraph{İfade ve varsayımlar.} Ortak paydalı kabul sayımları \(s_0,\ldots,s_n\) için komşu farklar iki yönde \(B\) ile sınırlıysa uçların farkı \(-nB\le s_n-s_0\le nB\).
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{hybrid_chain_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

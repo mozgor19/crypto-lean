@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L07.02}{Grup biriminin ve tersin tekliği}
 \Source{Week7-8.pdf, PDF s. 1–2. Sample-Final-sol.pdf, PDF s. 3 soru 1(c–d). KL Lemma 9.13. Ayrı Lecture 07 slaytı bulunamadı.}
 \paragraph{İfade ve varsayımlar.} Birleşmeli, birimli ve iki yönlü tersleri olan çarpımda sağ birim ve her elemanın sol tersi tektir. \(ac=bc\) eşitliği \(a=b\) verir.
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{group_inverse_unique} — aksiyom yok
 \item \lean{group_cancel_right} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

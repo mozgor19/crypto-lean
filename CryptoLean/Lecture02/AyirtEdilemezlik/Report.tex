@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.03}{Kusursuz adversarial ayırt edilemezlik}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 10–15 / slayt 7. KL Lemma 2.7, alıştırma 2.6.}
 \paragraph{İfade ve varsayımlar.} İki mesajın şifreli metin deneylerini eşit uzunluklu, boş olmayan iki liste temsil eder. Düzgün seçilen eşleştirme bitini tahmin eden her Boole karar fonksiyonu tam \(1/2\) başarıya sahipse ve ancak o zaman iki listede de her şifreli metin aynı sayıda bulunur.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{challenge_half_iff_same_distribution} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

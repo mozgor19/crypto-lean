@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.05}{Kusursuz gizlilikte anahtar uzayı alt sınırı}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 19–20 / slayt 9. KL Teorem 2.11. Sample-Final-sol.pdf, s. 4 soru 2.}
 \paragraph{İfade ve varsayımlar.} Sonlu mesaj uzayı tekrarsız listelenir. Anahtar deneyinden çekilen her anahtar \(K\)'dadır. Doğru şifrelemede tam gizlilik, yani şifreli metin sayılarının mesajdan bağımsızlığı, \(|M|\le |K|\) verir. Çözme deterministiktir. Rastgele şifreleme için çekiliş listesinde anahtar ve şifreleme paraları birlikte örneklenir.
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{perfect_secrecy_key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \item \lean{randomized_perfect_secrecy_key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

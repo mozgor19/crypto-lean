@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L06.01}{Tek yönlü fonksiyona bağımsız girdi ekleme adımı}
 \Source{COMP443-6owf-screen.pdf, PDF s. 7 / slayt 6. Week6.pdf, s. 2 soru 9. KL §8.3.1, Teorem 8.11 çevresi.}
 \paragraph{İfade ve varsayımlar.} \(g(x,r)=(f(x),r)\). Sonlu denemelerde \(g\)'yi tersleyen \(A\)'nın ilk bileşeni, aynı \(r\) ile \(f(x)\)'i terslemeye çalışan aday verir. İlk olayın sayısı ikincininkini aşamaz.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{attach_argument_inversion} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

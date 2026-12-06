@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.07}{OTP anahtar tekrarı}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 23 / slayt 11. KL §2.2.}
 \paragraph{İfade ve varsayımlar.} Aynı \(n\) bitlik \(k\) ile \(c_i=m_i\oplus k\) hesaplanırsa \(c_0\oplus c_1=m_0\oplus m_1\).
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{otp_reuse_xor} — \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L02.04}{Tek kullanımlık ped}
 \Source{COMP443-2shannon-screen.pdf, PDF s. 16–18 / slayt 8. Week2.pdf, s. 2 soru 4. KL §2.2, Teorem 2.10.}
 \paragraph{İfade ve varsayımlar.} \(m,k,c\) eşit uzunlukta bit dizileridir. \(c=m\oplus k\). Aynı anahtar çözmeyi verir ve verilmiş \(m,c\) için tek anahtar \(m\oplus c\)'dir. Tüm anahtarların bağımsız ve düzgün seçildiği tek mesaj deneyinde her \(c\), her \(m\) için \(2^{-n}\) olasılığa sahiptir.
@@ -16,3 +25,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{otp_ciphertext_count} — \lean{propext}, \lean{Quot.sound}
 \item \lean{otp_perfect_secrecy} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

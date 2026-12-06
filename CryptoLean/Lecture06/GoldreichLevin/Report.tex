@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L06.01}{Kusursuz Goldreich--Levin tahmininden tersleme}
 \Source{COMP443-6owf-screen.pdf, PDF s. 7 / slayt 6. KL §8.3.1, Önerme 8.12.}
 \paragraph{İfade ve varsayımlar.} Eğer \(\operatorname{predict}(f(x),r)=\langle x,r\rangle\bmod2\) her \(x,r\) için geçerliyse \(f\)'nin sol tersi vardır.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{inner_unit_mask} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \item \lean{perfect_inner_predictor_inverts} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

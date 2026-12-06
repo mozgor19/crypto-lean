@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L03.03}{PRG maskeli şifrelemede sonlu EAV indirgeme adımı}
 \Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 26–27 / slayt 15–16. Week3.pdf, s. 1. KL Teorem 3.16.}
 \paragraph{İfade ve varsayımlar.} Eşit uzunlukta \(m_0,m_1\) ve Boole karar fonksiyonu \(A\) sabitlensin. Her \(w\) maske için ayırt edici \(D(w,b)=[A(m_b\oplus w)=b]\) çalışır. \(D\)'nin iki \(b\) dalındaki toplam kabul sayısı EAV deneyinin başarı sayısıdır. Düzgün tam maske listesinde başarı olasılığı \(1/2\)'dir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{mask_distinguisher_count} — \lean{propext}, \lean{Quot.sound}
 \item \lean{uniform_mask_success_half} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

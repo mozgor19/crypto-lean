@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L06.07}{PRG tersleyicisinin ayırt etme testi}
 \Source{COMP443-6owf-screen.pdf, PDF s. 17–18 / slayt 13–14. KL Önerme 8.27.}
 \paragraph{İfade ve varsayımlar.} \(G:S\to Y\), \(A:Y\to S\) ve \(D(y)=[G(A(y))=y]\) olsun. \(G(s)\) deneyinde kabul olayı tam tersleme başarısıdır. Sonlu \(Y\)'de düzgün örneklemede kabul olasılığı en çok \(|S|/|Y|\)'dir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{output_test_eq_inversion} — \lean{propext}
 \item \lean{uniform_output_test_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

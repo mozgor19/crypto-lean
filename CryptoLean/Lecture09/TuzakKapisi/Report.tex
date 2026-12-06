@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.07}{Tuzak kapılı tek bit şifresinin doğruluğu}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 29–30 / slayt 17–18. Week10.pdf, s. 2 soru 9–10. KL §15.1, İnşa 15.4.}
 \paragraph{İfade ve varsayımlar.} \(f^{-1}(f(x))=x\) olan tuzak kapılı fonksiyon ve bir Boole fonksiyonu \(h\) verilsin. \((f(x),h(x)\oplus m)\) şifreli metninden çözme biti \(m\) olarak döndürür.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{trapdoor_bit_correct} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

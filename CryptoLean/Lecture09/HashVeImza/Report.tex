@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.09}{Özetle ve imzala indirgemesinin durum ayrımı}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 37 / slayt 22. Week11.pdf, s. 2 soru 4. KL Teorem 13.4.}
 \paragraph{İfade ve varsayımlar.} \(m\) daha önce imzalanmamış olsun. Ya \(H(m)\) daha önce imzalanmış hiçbir özete eşit değildir ya da önceki bir \(m'\ne m\) için \(H(m')=H(m)\).
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{hash_and_sign_cases} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

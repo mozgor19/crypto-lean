@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L03.03}{PRG maskesi için tam avantaj eşitliği}
 \Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 26–27 / slayt 15–16. Week3.pdf, s. 1. KL Teorem 3.16.}
 \paragraph{İfade ve varsayımlar.} Her \(n\) için gerçek ve düzgün maske listelerinin boyutu \(R,U\), gerçek EAV başarı sayısı \(s\) olsun. Maskeyi kullanarak bağımsız bit tahmini deneyini çalıştıran testin gerçek ve ideal kabul olasılıkları arasındaki farkın payı \(U|s-R|\), paydası \(2RU\)'dur. Bu testin avantajı ihmal edilebilirse EAV yarım başarıdan sapması da ihmal edilebilirdir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{eav_mask_gap_exact} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \item \lean{eav_mask_bias_negligible} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

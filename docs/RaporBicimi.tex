@@ -1,0 +1,22 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{ragged2e}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\contentsname}{İçindekiler}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\ProofSection}[2]{%
+  \ifdefined\CryptoLeanCombined
+    \section{#2}%
+  \else
+    \hypersetup{pdftitle={#2}}\section*{#2}%
+  \fi
+  \textbf{Envanter kaydı} #1\par}
+\newcommand{\Source}[1]{\textbf{Kaynaklar.} #1\par}

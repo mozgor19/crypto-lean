@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L07.05}{Bir çarpana göre art arda mod alma}
 \Source{Week7-8.pdf, PDF s. 3 soru 1. KL §9.1.2. Ayrı Lecture 07 slayt dosyası mevcut koleksiyonda bulunamadı.}
 \paragraph{İfade ve varsayımlar.} \(p\mid n\) ise \((x\bmod n)\bmod p=x\bmod p\). Ters sıranın eşitliği genel olarak başarısızdır.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{reduce_through_multiple} — \lean{propext}
 \item \lean{reduce_reverse_counterexample} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

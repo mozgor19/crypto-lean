@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L03.10}{XOR maskeli şifrede değişiklik aktarımı}
 \Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 43 / slayt 28. Week4.pdf, s. 2 soru 8–10. KL §5.1 ve Bölüm 3 alıştırma 3.29.}
 \paragraph{İfade ve varsayımlar.} \(c=m\oplus k\) ise \(c\oplus\delta\)'nın aynı maskeyle çözümü \(m\oplus\delta\)'dır. \(\delta\)'da en az bir bir biti varsa değiştirilmiş şifreli bileşen özgün bileşenden farklıdır.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{mask_ciphertext_delta} — \lean{Quot.sound}
 \item \lean{mask_ciphertext_changes} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{W13.01}{Paillier kuvveti ve toplamsal homomorfizma}
 \Source{Week13.pdf, PDF s. 1–2. KL §15.2, İddia 15.8 ve Paillier inşası. Yerel Lecture 13 slayt dosyası ROM konusundadır.}
 \paragraph{İfade ve varsayımlar.} \(N>1\) ve \(a\ge0\) için \((1+N)^a\equiv 1+aN\pmod{N^2}\). Şifreleme formülünde \(E(m;r)=(1+N)^m r^N\bmod N^2\) olduğundan \(E(m;r)E(m';r')\equiv E(m+m';rr')\pmod{N^2}\).
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{paillier_power_mod_square} — \lean{propext}, \lean{Quot.sound}
 \item \lean{paillier_additive_ciphertexts} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

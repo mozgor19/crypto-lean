@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.10}{Lamport doğruluğu ve taze bit tanığı}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 38–41 / slayt 23–26. KL §14.4, İnşa 14.9 ve Teorem 14.10.}
 \paragraph{İfade ve varsayımlar.} \(i\)'nci konum ve \(b\) için gizli değer \(x_{i,b}\), açık değer \(f(x_{i,b})\) olsun. İmza her konumda \(x_{i,m_i}\)'yi döndürür ve doğrulanır. Tek imzadan sonra farklı geçerli bir mesaj, önceki mesajın açmadığı en az bir konum-değer çiftine bir ön-imge verir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{lamport_correct} — aksiyom yok
 \item \lean{lamport_fresh_bit} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.06}{ElGamal DDH hibritinin sonlu oyun eşitlikleri}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 25–26 / slayt 14–15. Week10.pdf, s. 2 soru 8. KL Teorem 12.18.}
 \paragraph{İfade ve varsayımlar.} Ayırt ediciye \(g^a,g^r,z\) verilsin. \(z=(g^a)^r\) ise \((g^r,m_bz)\) gerçek şifrelemedir. \(z\) sabit \(g^a,g^r\)'den bağımsız düzgün grup elemanı ise \(b\)'yi tahmin etme başarısı \(1/2\)'dir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{elgamal_real_game} — aksiyom yok
 \item \lean{elgamal_ideal_half} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

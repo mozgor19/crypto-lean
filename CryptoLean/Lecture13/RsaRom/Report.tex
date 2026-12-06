@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L13.03–L13.05}{RSA maskesi ve programlanmış FDH doğrulaması}
 \Source{COMP443-13randomoracle-screen.pdf, PDF s. 28–30 / slayt 11–12. Week12.pdf, s. 1–2. KL §12.5.4 ve §13.4.2.}
 \paragraph{İfade ve varsayımlar.} \(F^{-1}(F(r))=r\) ise \((F(r),m\oplus H(r))\) şifreli metni \(m\)'ye çözülür. FDH simülasyonu \(H(m)=F(s)\) atadıysa \(s\) ilgili doğrulama eşitliğini sağlar.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{rsa_rom_pad_correct} — \lean{Quot.sound}
 \item \lean{fdh_programmed_signature_correct} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

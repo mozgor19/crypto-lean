@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L13.01}{Rastgele oracle önbelleğinin transkript değişmezi}
 \Source{COMP443-13randomoracle-screen.pdf, PDF s. 6–16 / slayt 5. Week12.pdf, s. 1–2. KL §6.5.}
 \paragraph{İfade ve varsayımlar.} Tüm oracle yanıtlarını belirleyen sabit tablo verilmiş olsun. Başlangıç önbelleği tablodaki kayıtlarla uyumluysa, önbellekli oracle ve tablodan doğrudan okuyan oracle her sonlu uyarlamalı programda aynı sorgu ve yanıt listesini üretir.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{memo_query_correct} — \lean{propext}
 \item \lean{memo_oracle_transcript} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

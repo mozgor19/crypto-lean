@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L07.01}{Bézout alt sınırı ve modüler ters}
 \Source{Week7-8.pdf, PDF s. 1–3. KL Önermeler 9.2, 9.3 ve 9.7. Ayrı Lecture 07 slaytı bulunamadı.}
 \paragraph{İfade ve varsayımlar.} Her pozitif \(xa+yb\) birleşimi \(\gcd(a,b)\)'den küçük olamaz. \(m>1\) için \(a\)'nın mod \(m\) tersi tam olarak \(\gcd(a,m)=1\) olduğunda vardır. \(\gcd(a,c)=1\) ve \(c\mid ab\) ise \(c\mid b\).
@@ -12,3 +21,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{modular_inverse_iff_coprime} — \lean{propext}, \lean{Quot.sound}
 \item \lean{coprime_divisibility_cancel} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

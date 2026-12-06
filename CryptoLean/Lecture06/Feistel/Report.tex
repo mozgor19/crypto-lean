@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L06.05}{Feistel turunun tersi}
 \Source{COMP443-6owf-screen.pdf, PDF s. 15 / slayt 11. KL §8.6.}
 \paragraph{İfade ve varsayımlar.} Her \(F:\{0,1\}^n\to\{0,1\}^n\) için \(T(L,R)=(R,L\oplus F(R))\) bir permütasyondur. Sol ve sağ tersi \(T^{-1}(U,V)=(V\oplus F(U),U)\).
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{feistel_left_inverse} — \lean{propext}, \lean{Quot.sound}
 \item \lean{feistel_right_inverse} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

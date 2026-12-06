@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L01.06}{Doğum günü çakışmasının sayımı ve üst sınırı}
 \Source{Week1.pdf, PDF s. 1–2 soru 6. KL §A.4 ve Lemma A.15.}
 \paragraph{İfade ve varsayımlar.} \(N>0\) farklı sembolden art arda \(q\) bağımsız düzgün seçim yapılsın. Çakışma olasılığı \(1-(N)_{q}/N^q\)'dir. Burada \((N)_0=1\) ve \(q>0\) için \((N)_q=N(N-1)_{q-1}\), doğal sayı kesmeli çıkarımıyla tanımlanır. Ayrıca \(\Pr[\text{çakışma}]\le \binom{q}{2}/N\).
@@ -19,3 +28,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{flatMap_agrees_on_members} — \lean{propext}
 \item \lean{restrict_draws} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

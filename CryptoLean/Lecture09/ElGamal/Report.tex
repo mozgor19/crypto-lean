@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.06}{ElGamal şifre çözme doğruluğu}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 25–26 / slayt 14–15. Week10.pdf, s. 2 soru 8. KL §12.4.1 ve Teorem 12.18 bağlamı.}
 \paragraph{İfade ve varsayımlar.} \(g,m\) grup elemanı, \(a\) özel üs ve \(r\) şifreleme üssüdür. Açık anahtar \(g^a\) ile şifreli metin \((g^r,m(g^a)^r)\) oluşur. Çözme ikinci bileşeni \(((g^r)^a)^{-1}\) ile sağdan çarpar ve \(m\)'yi verir.
@@ -10,3 +19,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \begin{itemize}
 \item \lean{elgamal_correct} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport

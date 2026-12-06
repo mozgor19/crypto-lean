@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build Lean, audit theorem dependencies, and assemble the Turkish PDF."""
+"""Build Lean, audit theorem dependencies, and build standalone and collected Turkish PDFs."""
 
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import re
@@ -25,13 +26,13 @@ def code(value):
     return f"{TICK}{value}{TICK}"
 
 
-def run(command, environment):
+def run(command, environment, cwd=ROOT):
     done = subprocess.run(
-        command, cwd=ROOT, env=environment, text=True, stdout=subprocess.PIPE,
+        command, cwd=cwd, env=environment, text=True, stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT, errors="replace", check=False,
     )
     if done.returncode:
-        raise SystemExit(done.stdout)
+        raise SystemExit(f"{cwd}: {' '.join(command)}\n{done.stdout}")
     return done.stdout
 
 
@@ -66,12 +67,22 @@ def audit_report(results):
     return lines
 
 
+def build_report_pdf(report, environment):
+    out_dir = BUILD / "reports" / report.parent.relative_to(ROOT / "CryptoLean")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+         f"-outdir={out_dir}", report.name], environment, cwd=report.parent)
+    pdf = out_dir / "Report.pdf"
+    return report.with_suffix(".pdf"), pdf
+
+
 def main():
     environment = os.environ.copy()
     if TOOLCHAIN.is_dir():
         environment["PATH"] = str(TOOLCHAIN) + os.pathsep + environment["PATH"]
     if not shutil.which("lake", path=environment["PATH"]):
         raise SystemExit("Lean 4.19.0 ve Lake bulunamadı.")
+    environment.setdefault("SOURCE_DATE_EPOCH", "0")
     BUILD.mkdir(exist_ok=True)
 
     lean_version = run(["lean", "--version"], environment).strip()
@@ -103,7 +114,7 @@ def main():
     index = ["# Doğrulanmış ispatlar", "",
              "Formel kapsam için her satırdaki rapora bakın. Dersin kalan kapsamı",
              "[envanterde](Envanter.md) ve [ilerleme kaydında](../PROGRESS.md) izlenir.", "",
-             "| Envanter | Konu | Lean | Türkçe rapor |", "| --- | --- | --- | --- |"]
+             "| Envanter | Konu | Lean | Türkçe rapor | PDF |", "| --- | --- | --- | --- | --- |"]
     includes = []
 
     common_paths = sorted((ROOT / "CryptoLean" / "Common").glob("*.lean"))
@@ -123,11 +134,14 @@ def main():
         report = path.with_name("Report.tex")
         report_rel = report.relative_to(ROOT)
         key, title = labels[path]
-        index.append(f"| {key} | {title.replace('--', '–')} | [Proof.lean](../{rel}) | [Report.tex](../{report_rel}) |")
+        index.append(
+            f"| {key} | {title.replace('--', '–')} | [Proof.lean](../{rel}) | "
+            f"[Report.tex](../{report_rel}) | [PDF](../{report_rel.with_suffix('.pdf')}) |"
+        )
         includes.append(r"\input{" + report_rel.as_posix() + "}")
         body = report.read_text().partition(AUDIT_MARKER)[0].rstrip()
         audit = "\n".join(audit_report(results))
-        report_updates[report] = f"{body}\n\n{AUDIT_MARKER}\n{audit}\n"
+        report_updates[report] = f"{body}\n\n{AUDIT_MARKER}\n{audit}\n\n\\FinishProofReport\n"
 
     for report, contents in report_updates.items():
         if report.read_text() != contents:
@@ -140,10 +154,15 @@ def main():
     latex = run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
                  "-outdir=build", "docs/TopluRapor.tex"], environment)
     (BUILD / "latexmk.log").write_text(latex)
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        reports = list(executor.map(lambda report: build_report_pdf(report, environment), report_updates))
+    for destination, pdf in reports:
+        if not destination.exists() or destination.read_bytes() != pdf.read_bytes():
+            shutil.copyfile(pdf, destination)
     shutil.copyfile(BUILD / "TopluRapor.pdf", DOCS / "TopluRapor.pdf")
     (DOCS / "Dogrulama.md").write_text("\n".join(lines))
     (DOCS / "Indeks.md").write_text("\n".join(index) + "\n")
-    print(f"{len(proof_paths)} doğrulanmış ispat modülü, aksiyom kaydı, indeks ve PDF hazır.")
+    print(f"{len(proof_paths)} doğrulanmış ispat modülü, {len(reports)} ayrı PDF ve toplu rapor hazır.")
 
 
 if __name__ == "__main__":

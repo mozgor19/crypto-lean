@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.04}{Modüler RSA çözme özdeşliği}
 \Source{COMP443-9publickey-screen.pdf, PDF s. 16–17 / slayt 11. Week10.pdf, s. 1. KL §9.2, Sonuç 9.22 ve §12.5.1.}
 \paragraph{İfade ve varsayımlar.} \(N>1,\ 0\le m<N,\ m^t\bmod N=1\) ve \(ed=1+qt\) ise \(((m^e\bmod N)^d)\bmod N=m\).
@@ -19,3 +28,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{rsa_local_remainder} — \lean{propext}, \lean{Quot.sound}
 \item \lean{rsa_all_residues_crt} — \lean{propext}, \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

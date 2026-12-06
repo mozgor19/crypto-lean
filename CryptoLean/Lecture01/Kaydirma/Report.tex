@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L01.01}{Kaydırma ve Caesar doğruluğu}
 \Source{COMP443-1intro-screen.pdf, PDF s. 9–17 / slayt 5–6. Week1.pdf, s. 2 soru 4. KL §1.2–1.3.}
 \paragraph{İfade ve varsayımlar.}
@@ -20,3 +29,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{shift_correct} — \lean{propext}
 \item \lean{shift_correct_on_alphabet} — \lean{propext}
 \end{itemize}
+
+\FinishProofReport

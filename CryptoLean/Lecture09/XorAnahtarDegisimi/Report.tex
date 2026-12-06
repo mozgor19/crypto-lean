@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L09.11}{Üç mesajlı XOR değişiminin cebiri}
 \Source{Week9.pdf, PDF s. 2 soru 5. KL §11.3 karşılaştırma bağlamı. İlgili soru için Lecture 09 slayt sayfası saptanmadı.}
 \paragraph{İfade ve varsayımlar.} Eşit uzunluklu bit dizileri \(k,r,t\) için \(s=k\oplus r,\ u=s\oplus t,\ w=u\oplus r\). Alıcı \(w\oplus t=k\) hesaplar. Açık transkript de \(s\oplus u\oplus w=k\) eşitliğini sağlar.
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{xor_exchange_agrees} — \lean{Quot.sound}
 \item \lean{xor_exchange_transcript_recovers} — \lean{Quot.sound}
 \end{itemize}
+
+\FinishProofReport

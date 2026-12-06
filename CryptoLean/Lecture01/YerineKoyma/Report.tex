@@ -1,3 +1,12 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
 \ProofSection{L01.02}{Yerine koyma şifresinde doğruluk}
 \Source{COMP443-1intro-screen.pdf, PDF s. 18–21 / slayt 7. Week1.pdf, s. 2 soru 4. KL §1.2–1.3.}
 \paragraph{İfade ve varsayımlar.} \(D(E(x))=x\) karakter eşitliği her \(x\) için geçerliyse bir listeye \(E\) ve ardından \(D\) uygulanınca mesaj aynen elde edilir. Ayrıca \(E(x)=E(y)\iff x=y\).
@@ -11,3 +20,5 @@ Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
 \item \lean{substitution_correct} — \lean{propext}
 \item \lean{substitution_preserves_equality} — aksiyom yok
 \end{itemize}
+
+\FinishProofReport
