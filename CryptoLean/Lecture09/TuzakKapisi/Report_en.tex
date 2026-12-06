@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.07}{Correctness of trapdoor one-bit encryption}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 29–30 / slide 17–18. Week10.pdf, p. 2 question 9–10. KL §15.1, Construction 15.4.}
+\paragraph{Statement and assumptions.} Let an inverse satisfy \(f^{-1}(f(x))=x\), and let \(h\) be a Boolean function. Decrypting \((f(x),h(x)\oplus m)\) with the trapdoor recovers \(m\).
+\paragraph{Intuition and proof.} 1. Apply the trapdoor inverse to the first component to recover \(x\). 2. Recompute \(h(x)\) and XOR it with the second component. 3. The two copies of the mask cancel.
+\paragraph{Lean.} \lean{trapdoor_bit_correct} rewrites by the left-inverse hypothesis and checks four Boolean cases. Depends on \lean{Std}. CPA security under a hard-core assumption remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{trapdoor_bit_correct} — no axioms
+\end{itemize}
+
+\FinishProofReport

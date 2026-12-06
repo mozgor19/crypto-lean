@@ -1,0 +1,30 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.04}{The one-time pad}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 16–18 / slide 8. Week2.pdf, p. 2 question 4. KL §2.2, Theorem 2.10.}
+\paragraph{Statement and assumptions.} For equally long bit strings \(m,k,c\), encryption is \(c=m\oplus k\). Decryption uses the same key, the unique key for given \(m,c\) is \(m\oplus c\), and with one independent uniform key each ciphertext has probability \(2^{-n}\).
+\paragraph{Intuition and proof.} 1. XOR with the same bit twice restores the input. 2. XOR the message and ciphertext to solve for the key. 3. Exactly one of the \(2^n\) keys is favorable for each pair. Alternatively, the map \(k\mapsto m_1\oplus(m_0\oplus k)\) bijectively couples the ciphertext experiments.
+\paragraph{Lean.} The XOR lemmas work pointwise with \lean{funext}. \lean{otp_uniform_key_coupling} gives forward and inverse maps. \lean{otp_perfect_secrecy} uses the complete duplicate-free bit enumeration and exact length. Depends on \lean{Common.BitStrings}, \lean{Common.BitEnumeration} and \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{otp_correct} — \lean{Quot.sound}
+\item \lean{otp_unique_key} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_reindex_ciphertext} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_reindex_inverse} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_uniform_key_coupling} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_ciphertext_count} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_perfect_secrecy} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

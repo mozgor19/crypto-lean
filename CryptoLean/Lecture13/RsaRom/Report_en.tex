@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L13.03–L13.05}{RSA masking and programmed FDH verification}
+\Source{COMP443-13randomoracle-screen.pdf, PDF p. 28–30 / slide 11–12. Week12.pdf, p. 1–2. KL §12.5.4 and §13.4.2.}
+\paragraph{Statement and assumptions.} If \(F^{-1}(F(r))=r\), the masked ciphertext \((F(r),m\oplus H(r))\) decrypts to \(m\). If an FDH simulation programs \(H(m)=F(s)\), the value \(s\) verifies under that equality.
+\paragraph{Intuition and proof.} 1. Recover \(r\) with the inverse. 2. Apply the same oracle mask again to recover \(m\). 3. In FDH, the verification equation is the programmed equation with sides reversed.
+\paragraph{Lean.} The mask lemma rewrites by the left inverse and XOR cancellation. The FDH lemma returns symmetry of the programmed equality. Depends on \lean{Common.BitStrings}. CPA, CCA and EUF-CMA reductions are outside these algebraic identities.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{rsa_rom_pad_correct} — \lean{Quot.sound}
+\item \lean{fdh_programmed_signature_correct} — no axioms
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.06}{Shannon’s characterization}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 21–22 / slide 10. KL §2.4, Theorem 2.12.}
+\paragraph{Statement and assumptions.} Let finite \(M,K,C\) have the same cardinality and encryption be correct and deterministic conditional on the key. With a nonempty key sample list, perfect secrecy holds precisely when key weights are uniform and every message and ciphertext pair has exactly one matching key.
+\paragraph{Intuition and proof.} 1. Correctness makes encryption under a fixed valid key injective and hence surjective. 2. Secrecy makes every ciphertext possible for every message. 3. For fixed ciphertext, choosing one key per message gives an injection and hence a surjection, forcing singleton fibers. 4. Equal ciphertext counts then force equal key weights. Conversely, equal weights on singleton fibers give equal ciphertext laws.
+\paragraph{Lean.} \lean{shannon_equal_spaces} uses the equal-size subset lemma twice and counts single-element preimages with \lean{count_map_eq_count_preimage}. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{shannon_equal_spaces} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

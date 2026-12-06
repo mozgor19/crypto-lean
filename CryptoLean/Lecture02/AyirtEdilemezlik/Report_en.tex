@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.03}{Perfect adversarial indistinguishability}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 10–15 / slide 7. KL Lemma 2.7, exercise 2.6.}
+\paragraph{Statement and assumptions.} For two nonempty ciphertext lists of equal length and a fair challenge bit, every Boolean decision rule succeeds with probability \(1/2\) if and only if both lists contain every ciphertext with the same multiplicity.
+\paragraph{Intuition and proof.} 1. For a fixed ciphertext \(c\), use the test that outputs one only on \(c\). 2. Half success forces the two counts of \(c\) to agree. 3. Conversely, equal point counts make the two lists permutations, so every predicate has the same count. Positive and negative outcomes then sum to half the joint experiments.
+\paragraph{Lean.} \lean{challenge_half_iff_same_distribution} uses \lean{List.countP} for success and \lean{countP_eq_of_point_counts} for permutation invariance. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{challenge_half_iff_same_distribution} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

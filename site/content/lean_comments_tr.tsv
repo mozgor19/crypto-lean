@@ -1,0 +1,20 @@
+BayesBirlesim	A.8’in sayım biçimi. İki koşullu olasılık aynı ortak olay payına sahiptir; paydaları ilgili pozitif olay sayılarıdır.
+AnahtarAltSiniri	Tüm mesajlarda aynı şifreli metnin mümkün olması, anahtarların uygun bir alt kümesinden mesaj uzayına örten bir çözme eşlemesi verir.	Pozitif ağırlıklı herhangi bir anahtarla ve eşit şifreli metin sayımlarıyla ortak destek noktasını elde et.	Ek şifreleme rastgeleliği altında da aynı anahtar uzayı sınırı geçerlidir. Her mesaj için bir anahtar seçerken para tanığı atılır.
+AyirtEdilemezlik	Başarı olasılığının payı. İki meydan okuma listesi aynı uzunluktaysa payda bu uzunluğun iki katıdır.
+GizlilikEsdegerlikleri	Öncül listedeki her öğenin ve bağımsız para listesinin belirtilen gözlemi kaç yolla üretebildiğini sayar.	Sabit şifreli metin için çapraz çarpımla ardıl ve öncül eşitliği. Sıfır sayımlı olaylar için özdeşlik 0 = 0 olur.
+Rastgelelik	Her iki rastgelelik kaynağını etkin anahtarda birleştir. Özgün çözme fonksiyonu şifreleme paralarını kullanmaz.
+Shannon	Sonlu kusursuz gizlilik, düzgün anahtar dağılımı ve her mesajdan her şifreli metne tek anahtarla ulaşılabilirlik ile karakterize edilir.
+TekKullanimlikPed	Tam düzgün anahtar kümesini bir sabit mesajdan diğerine yeniden indeksle.	Tekrarsız ve tam anahtar listesinde, her sabit şifreli metin tam bir kez ortaya çıkar.	Tam olasılık, sıfır uzunluk dahil, eşit olasılıklı anahtarlar arasında bir başarılı çekiliş olarak temsil edilir.
+CpaEav	Şifreleme oracle’ı kullanan saldırganın bir seçim ve bir karar aşaması vardır. Karar aşaması meydan okuma mesajı seçildikten sonra başlar.
+EavAvantaj	İki maske örnekleyicisinin boyutları farklı olduğunda da paydaları koruyarak açık PRG testinden güvenliği aktar.
+IhmalEdilebilir	Pay ve paydayla temsil edilen rasyonel değerli fonksiyonlarda ters kuvvet testi çapraz çarpımla yazılır.
+PrgEav	PRG ayırt edicisi girdisini şifreleme maskesi olarak kullanır ve bağımsız meydan okuma bitinin doğru tahmin edilip edilmediğini döndürür.
+PrpPrf	Sonlu bir deneyde iyi olaya koşullandırma, her olayın olasılığını en çok kötü olayın olasılığı kadar değiştirir.
+HashDirenci	Aynı girdi dağılımından hedefi örnekleyerek hedefe özgü ikinci ön-imge algoritmasını çakışma deneyine aktar.
+KanonikMac	Kanonik doğrulamada, daha önce sorgulanmış mesajın geçerli çifti oracle’ın önceden döndürdüğü çifttir.
+HibritZincir	Ortak paydalı hibritlerde kabul sayıları teleskopik toplanır. Komşu farklar iki yönde de sınırlıdır.
+CinKalan	Çin kalan teoreminin yapıcı varlık yönü.
+HashVeImza	Taze mesaj ya taze özete gider ya da daha önce imzalanmış bir mesajla çakışma tanığı sağlar.
+RsaDogruluk	RSA yeniden birleştirmesi her iki asal çarpandaki sıfır kalanlarını da kapsar. Sıfır olmayan kalanlar için Fermat açık bir girdidir.
+RsaRom	RSA işlemi tersiyle birlikte bir permütasyon olarak temsil edilir. Doğruluk eşitliği rastgele oracle güvenliği gerektirmez.
+OracleTabloSayimi	Listelenmiş her oracle girdisi bağımsız bir değer alır. Anahtarlar ve değerler tekrarsızsa tablolar tekrarsız listelenir.	Kısmi tablo, atanmış her girdide belirli bir yanıt ister.

@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.01}{Closure properties of negligible functions}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 3–9 / slide 3–4. Week6.pdf, p. 2 question 2. KL Proposition 3.6.}
+\paragraph{Statement and assumptions.} For nonnegative rationals represented with a common positive denominator, the sum of two negligible functions is negligible. If \(q\) is eventually bounded by \(n^p\), multiplying a negligible function by \(q\) preserves negligibility.
+\paragraph{Intuition and proof.} 1. For a target \(n^{-r}\), take both bounds at exponent \(r+1\) on their common tail. 2. For \(n\ge2\), each contributes at most half the target. 3. For multiplication, take the negligible bound at exponent \(r+p\) and use the polynomial growth bound.
+\paragraph{Lean.} \lean{negligible_add} takes a maximum of thresholds and adds cross-multiplied inequalities. \lean{negligible_mul_poly_bounded} uses \lean{Nat.pow_add} and monotonicity. Depends on \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{negligible_add} — \lean{propext}, \lean{Quot.sound}
+\item \lean{negligible_mul_poly_bounded} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.09}{Absorbing randomness into the effective key}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 3 / slide 3. KL Chapter 2, exercises 2.1–2.2.}
+\paragraph{Statement and assumptions.} Let key generation use a finite seed list \(S\), encryption use an independent finite coin list \(R\), and both choose positions uniformly. Choosing the effective key \((s,r)\) yields the same ciphertext multiplicities for every fixed message.
+\paragraph{Intuition and proof.} 1. Enumerate the joint sample space \(S\times R\). 2. Compute \(\mathrm{Enc}(\mathrm{Gen}(s),m,r)\) on each pair. 3. Grouping first by \(s\) and then by \(r\) produces the same list. Decryption can ignore \(r\) and use the original key.
+\paragraph{Lean.} \lean{absorb_coins_distribution} distributes \lean{List.map} over \lean{List.flatMap}. \lean{absorb_coins_correct} applies pointwise correctness. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{absorb_coins_distribution} — \lean{propext}, \lean{Quot.sound}
+\item \lean{absorb_coins_correct} — no axioms
+\end{itemize}
+
+\FinishProofReport

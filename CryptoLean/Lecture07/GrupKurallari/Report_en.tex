@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.02}{Uniqueness of the identity and inverse}
+\Source{Week7-8.pdf, PDF p. 1–2. Sample-Final-sol.pdf, PDF p. 3 question 1(c–d). KL Lemma 9.13. Separate Lecture 07 slides are unavailable.}
+\paragraph{Statement and assumptions.} For an associative multiplication with an identity and two-sided inverses, any right identity equals the identity, any left inverse equals the inverse, and \(ac=bc\) implies \(a=b\).
+\paragraph{Intuition and proof.} 1. Evaluate \(1e\) using the two candidate identity laws. 2. If \(ba=1\), then \(b=b(aa^{-1})=(ba)a^{-1}=a^{-1}\). 3. Right-multiply \(ac=bc\) by \(c^{-1}\).
+\paragraph{Lean.} \lean{GroupLaw} provides the group laws as hypotheses. The lemmas rewrite with associativity and use congruence for cancellation. Depends on \lean{Common.Group}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{group_identity_unique} — no axioms
+\item \lean{group_inverse_unique} — no axioms
+\item \lean{group_cancel_right} — no axioms
+\end{itemize}
+
+\FinishProofReport

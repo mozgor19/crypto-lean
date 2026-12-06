@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.01–L02.02}{Conditional probability and perfect secrecy}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 4–9 / slide 4–6. KL §2.1, Lemma 2.5 and Appendix A.8.}
+\paragraph{Statement and assumptions.} For a fixed ciphertext, let \(h(m)\) be its count over an independent equal-length list of encryption choices. If a prior message list has length \(L\) and contains \(m\) a total of \(a\) times, unchanged posterior is modeled by \(a h(m)L=a\sum_x h(x)\). This holds for every prior exactly when \(h\) is constant.
+\paragraph{Intuition and proof.} 1. Bayes gives the same cross-product constraint in either direction of conditioning. 2. Use the two-element prior \([m,m']\); when the messages differ, the identity says \(2h(m)=h(m)+h(m')\). 3. For constant \(h\), the sum is \(Lh(m)\). Zero-mass cases are handled as the vacuous cross-product identity.
+\paragraph{Lean.} The first theorem commutes the factors of the marginal counts. \lean{posterior_unchanged_iff_constant} evaluates the two-message list and uses induction for the reverse direction. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{equal_conditionals_iff_unchanged_posterior} — no axioms
+\item \lean{posterior_unchanged_iff_constant} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

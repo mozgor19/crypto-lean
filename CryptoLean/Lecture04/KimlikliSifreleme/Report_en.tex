@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.08}{Encrypt-then-authenticate correctness and freshness}
+\Source{COMP443-4mac-screen.pdf, PDF p. 21–26 / slide 14–17. Week5.pdf, p. 2 question 10. KL Construction 5.6, Theorem 5.7.}
+\paragraph{Statement and assumptions.} Fix correct encryption/decryption and a canonical tag function \(T\). A packet \((c,T(c))\) decrypts correctly when \(c\) is a genuine ciphertext, altered tags are rejected, and a fresh valid packet must have a fresh ciphertext component.
+\paragraph{Intuition and proof.} 1. Encryption computes \(c\) then its tag. 2. Verification recomputes the tag and decrypts on equality. 3. A previously issued ciphertext paired with a valid canonical tag would give a previously issued packet.
+\paragraph{Lean.} The correctness and rejection lemmas simplify the decryption conditional. \lean{etm_new_valid_ciphertext} invokes the canonical MAC freshness result. The full CCA reduction for strong MACs remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{etm_correct} — \lean{propext}
+\item \lean{etm_reject_unverified} — \lean{propext}
+\item \lean{etm_new_valid_ciphertext} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

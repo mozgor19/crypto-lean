@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.05}{Reduction through a multiple}
+\Source{Week7-8.pdf, PDF p. 3 question 1. KL §9.1.2. Separate Lecture 07 slides are unavailable in the collection.}
+\paragraph{Statement and assumptions.} If \(p\mid n\), then \((x\bmod n)\bmod p=x\bmod p\). Reversing the order does not give the analogous equality in general.
+\paragraph{Intuition and proof.} 1. The difference between \(x\) and \(x\bmod n\) is a multiple of \(n\) and hence of \(p\). 2. They have the same remainder modulo \(p\). 3. With \(x=p=3,n=6\), reducing through \(p\) to \(n\) yields zero instead of three.
+\paragraph{Lean.} \lean{reduce_through_multiple} uses \lean{Int.emod_emod_of_dvd}. The converse-order counterexample gives explicit witnesses and checks them with \lean{decide}. Depends on \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{reduce_through_multiple} — \lean{propext}
+\item \lean{reduce_reverse_counterexample} — no axioms
+\end{itemize}
+
+\FinishProofReport

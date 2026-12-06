@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L13.01}{Transcript invariant for a memoized oracle}
+\Source{COMP443-13randomoracle-screen.pdf, PDF p. 6–16 / slide 5. Week12.pdf, p. 1–2. KL §6.5.}
+\paragraph{Statement and assumptions.} Given a fixed total oracle table and a compatible initial cache, an adaptive finite program has the same transcript with memoized lookup as with direct lookup.
+\paragraph{Intuition and proof.} 1. A cache hit returns the correct table value by compatibility. 2. A cache miss reads the same value from the table and adds a compatible entry. 3. The continuation receives the same answer in both runs, so induction gives the transcript equality.
+\paragraph{Lean.} \lean{memo_query_correct} checks the two cache cases. \lean{memo_oracle_transcript} inducts on the adaptive \lean{QueryProgram}. Depends on \lean{Std}. Equivalence with fresh probabilistic sampling on misses remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{memo_query_correct} — \lean{propext}
+\item \lean{memo_oracle_transcript} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

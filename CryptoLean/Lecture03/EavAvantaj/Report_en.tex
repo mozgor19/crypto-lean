@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.03}{Exact advantage identity for a PRG mask}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 26–27 / slide 15–16. Week3.pdf, p. 1. KL Theorem 3.16.}
+\paragraph{Statement and assumptions.} For real and ideal mask lists of sizes \(R,U>0\), let \(s\) count real EAV wins across both challenge bits. The corresponding test’s real-to-ideal advantage has numerator \(U|s-R|\) with denominator \(2RU\). Negligibility of this advantage implies negligible bias from half success.
+\paragraph{Intuition and proof.} 1. The real test counts exactly \(s\) wins. 2. An ideal uniform mask gives exactly \(U\). 3. Put the two ratios over a common denominator and factor \(U\). 4. Positivity allows cancellation in each inverse-polynomial bound.
+\paragraph{Lean.} \lean{eav_mask_gap_exact} uses \lean{Int.sub_mul} and \lean{Int.natAbs_mul}. \lean{eav_mask_bias_negligible} cancels the ideal list length. Depends on Lecture 03 PRG–EAV and Negligibility. Cost analysis for the test remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{eav_mask_gap_exact} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{eav_mask_bias_negligible} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

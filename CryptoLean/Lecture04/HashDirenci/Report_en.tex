@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.05}{Second-preimage and collision events}
+\Source{COMP443-4mac-screen.pdf, PDF p. 15–19 / slide 10–12. Week5.pdf, p. 1–2. KL §6.1.}
+\paragraph{Statement and assumptions.} Let \(H\) be a hash function and \(A(x)\) an output proposed for target \(x\). The second-preimage success event is exactly the collision event for \((A(x),x)\) under the same target sampling.
+\paragraph{Intuition and proof.} 1. Second-preimage success requires \(A(x)\ne x\) and \(H(A(x))=H(x)\). 2. The collision test on the ordered pair checks the very same conditions. 3. Thus a second-preimage witness transfers pointwise.
+\paragraph{Lean.} \lean{second_preimage_collision_event} is definitional equivalence and its corollary applies the collision condition to the pair. Depends on \lean{Std}. Domain-dependent implications for preimage resistance and asymptotic games remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{second_preimage_collision_event} — no axioms
+\item \lean{no_collision_no_second_preimage} — no axioms
+\end{itemize}
+
+\FinishProofReport

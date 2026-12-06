@@ -8,6 +8,10 @@ import re
 import shutil
 import subprocess
 
+from localization import (
+    AUDIT_MARKER, LANGUAGES, SECTION, english_report, localize_lean, read_table, write_if_changed,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 DOCS = ROOT / "docs"
@@ -17,9 +21,7 @@ DECLARATION = re.compile(r"^(?:@\[[^\n]+\] )?(?:private )?(?:theorem|lemma) (\w+
 AXIOMS = re.compile(
     r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
 )
-SECTION = re.compile(r"\\ProofSection\{([^}]+)\}\{([^}]+)\}")
 TICK = chr(96)
-AUDIT_MARKER = "% BEGIN GENERATED VERIFICATION"
 
 
 def code(value):
@@ -54,14 +56,19 @@ def verify_module(path, environment):
     return results
 
 
-def audit_report(results):
+def audit_report(results, language):
     lines = [
         r"\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.",
         r"Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.",
         r"\begin{itemize}",
     ]
+    if language == "en":
+        lines[:2] = [
+            r"\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.",
+            r"The module passed \texttt{lake build} and standalone elaboration.",
+        ]
     for theorem, axioms in results.items():
-        dependencies = ", ".join(r"\lean{" + a + "}" for a in axioms) if axioms else "aksiyom yok"
+        dependencies = ", ".join(r"\lean{" + a + "}" for a in axioms) if axioms else ("no axioms" if language == "en" else "aksiyom yok")
         lines.append(r"\item \lean{" + theorem + "} — " + dependencies)
     lines.append(r"\end{itemize}")
     return lines
@@ -72,7 +79,7 @@ def build_report_pdf(report, environment):
     out_dir.mkdir(parents=True, exist_ok=True)
     run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
          f"-outdir={out_dir}", report.name], environment, cwd=report.parent)
-    pdf = out_dir / "Report.pdf"
+    pdf = out_dir / report.with_suffix(".pdf").name
     return report.with_suffix(".pdf"), pdf
 
 
@@ -93,13 +100,13 @@ def main():
     run(["lake", "build"], environment)
 
     proof_paths = list((ROOT / "CryptoLean").glob("Lecture*/*/Proof.lean"))
-    report_paths = set((ROOT / "CryptoLean").glob("Lecture*/*/Report.tex"))
-    if report_paths != {p.with_name("Report.tex") for p in proof_paths}:
-        raise SystemExit("Proof.lean ve Report.tex dosyaları eşleşmiyor.")
+    report_paths = set((ROOT / "CryptoLean").glob("Lecture*/*/Report_tr.tex"))
+    if report_paths != {p.with_name("Report_tr.tex") for p in proof_paths}:
+        raise SystemExit("Proof.lean ve Report_tr.tex dosyaları eşleşmiyor.")
 
     labels = {}
     for proof in proof_paths:
-        report = proof.with_name("Report.tex")
+        report = proof.with_name("Report_tr.tex")
         match = SECTION.search(report.read_text())
         if not match:
             raise SystemExit(f"{report.relative_to(ROOT)} içinde rapor başlığı bulunamadı.")
@@ -114,8 +121,12 @@ def main():
     index = ["# Doğrulanmış ispatlar", "",
              "Formel kapsam için her satırdaki rapora bakın. Dersin kalan kapsamı",
              "[envanterde](Envanter.md) ve [ilerleme kaydında](../PROGRESS.md) izlenir.", "",
-             "| Envanter | Konu | Lean | Türkçe rapor | PDF |", "| --- | --- | --- | --- | --- |"]
-    includes = []
+             "| Envanter | Konu | Lean | LaTeX | PDF |", "| --- | --- | --- | --- | --- |"]
+    includes = {language: [] for language in LANGUAGES}
+    english = read_table("proofs_en.tsv")
+    comments = read_table("lean_comments_tr.tsv")
+    if set(english) != {path.parent.name for path in proof_paths}:
+        raise SystemExit("The English reports and proof modules do not match.")
 
     common_paths = sorted((ROOT / "CryptoLean" / "Common").glob("*.lean"))
     for path in common_paths + proof_paths:
@@ -131,38 +142,44 @@ def main():
         module = ".".join(rel.with_suffix("").parts)
         if f"import {module}\n" not in root_module:
             raise SystemExit(f"{module} ana kütüphane modülünde eksik.")
-        report = path.with_name("Report.tex")
+        report = path.with_name("Report_tr.tex")
         report_rel = report.relative_to(ROOT)
         key, title = labels[path]
+        localize_lean(path, comments.get(path.parent.name, []))
+        turkish = report.read_text().partition(AUDIT_MARKER)[0].rstrip()
+        editions = {"tr": turkish, "en": english_report(turkish, english[path.parent.name])}
         index.append(
-            f"| {key} | {title.replace('--', '–')} | [Proof.lean](../{rel}) | "
-            f"[Report.tex](../{report_rel}) | [PDF](../{report_rel.with_suffix('.pdf')}) |"
+            f"| {key} | {title.replace('--', '–')} | "
+            f"[TR](../{rel.with_name('Proof_tr.lean')}) / [EN](../{rel.with_name('Proof_en.lean')}) | "
+            f"[TR](../{report_rel}) / [EN](../{report_rel.with_name('Report_en.tex')}) | "
+            f"[TR](../{report_rel.with_suffix('.pdf')}) / [EN](../{report_rel.with_name('Report_en.pdf')}) |"
         )
-        includes.append(r"\input{" + report_rel.as_posix() + "}")
-        body = report.read_text().partition(AUDIT_MARKER)[0].rstrip()
-        audit = "\n".join(audit_report(results))
-        report_updates[report] = f"{body}\n\n{AUDIT_MARKER}\n{audit}\n\n\\FinishProofReport\n"
+        for language, body in editions.items():
+            local_report = report.with_name(f"Report_{language}.tex")
+            includes[language].append(r"\input{" + local_report.relative_to(ROOT).as_posix() + "}")
+            audit = "\n".join(audit_report(results, language))
+            report_updates[local_report] = f"{body}\n\n{AUDIT_MARKER}\n{audit}\n\n\\FinishProofReport\n"
 
     for report, contents in report_updates.items():
-        if report.read_text() != contents:
-            report.write_text(contents)
+        write_if_changed(report, contents)
 
-    included = BUILD / "RaporGirdileri.tex"
-    inclusion_contents = "\n".join(includes) + "\n"
-    if not included.exists() or included.read_text() != inclusion_contents:
-        included.write_text(inclusion_contents)
-    latex = run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                 "-outdir=build", "docs/TopluRapor.tex"], environment)
-    (BUILD / "latexmk.log").write_text(latex)
+    for language, master, inputs in (
+        ("tr", "TopluRapor", "RaporGirdileri"),
+        ("en", "CollectedReport_en", "RaporGirdileri_en"),
+    ):
+        write_if_changed(BUILD / f"{inputs}.tex", "\n".join(includes[language]) + "\n")
+        latex = run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                     "-outdir=build", f"docs/{master}.tex"], environment)
+        (BUILD / f"latexmk_{language}.log").write_text(latex)
+        shutil.copyfile(BUILD / f"{master}.pdf", DOCS / f"{master}.pdf")
     with ThreadPoolExecutor(max_workers=4) as executor:
         reports = list(executor.map(lambda report: build_report_pdf(report, environment), report_updates))
     for destination, pdf in reports:
         if not destination.exists() or destination.read_bytes() != pdf.read_bytes():
             shutil.copyfile(pdf, destination)
-    shutil.copyfile(BUILD / "TopluRapor.pdf", DOCS / "TopluRapor.pdf")
     (DOCS / "Dogrulama.md").write_text("\n".join(lines))
     (DOCS / "Indeks.md").write_text("\n".join(index) + "\n")
-    print(f"{len(proof_paths)} doğrulanmış ispat modülü, {len(reports)} ayrı PDF ve toplu rapor hazır.")
+    print(f"{len(proof_paths)} doğrulanmış ispat modülü, {len(reports)} ayrı PDF ve TR/EN toplu raporları hazır.")
 
 
 if __name__ == "__main__":

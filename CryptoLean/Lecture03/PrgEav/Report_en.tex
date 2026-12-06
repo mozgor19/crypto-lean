@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.03}{Finite EAV reduction step for PRG masks}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 26–27 / slide 15–16. Week3.pdf, p. 1. KL Theorem 3.16.}
+\paragraph{Statement and assumptions.} For fixed messages \(m_0,m_1\) and guess function \(A\), define \(D(w,b)=[A(m_b\oplus w)=b]\). The count of accepted mask-and-bit trials is exactly the number of EAV wins, and uniform masks give success probability \(1/2\).
+\paragraph{Intuition and proof.} 1. Couple each pair \((w,b)\) to its challenge ciphertext. 2. The real test and EAV experiment have identical success indicators. 3. For the ideal experiment, the one-time pad gives identical conditional ciphertext counts for both messages.
+\paragraph{Lean.} The first lemma pulls \lean{List.countP} back through the mask mapping. \lean{uniform_mask_success_half} applies the OTP count and perfect indistinguishability theorem. Depends on Lecture 02 OTP and Indistinguishability. General stateful adversaries and PPT cost are outside this finite step.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{mask_distinguisher_count} — \lean{propext}, \lean{Quot.sound}
+\item \lean{uniform_mask_success_half} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

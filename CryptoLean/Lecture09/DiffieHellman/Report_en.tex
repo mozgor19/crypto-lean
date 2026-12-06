@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.01}{Diffie–Hellman key agreement}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 7–10 / slide 4–6. Week9.pdf, p. 1–2. KL §11.3 and Theorem 11.3 for context.}
+\paragraph{Statement and assumptions.} For any group element \(g\) and natural exponents \(a,b\), the computed shared group elements coincide: \((g^a)^b=(g^b)^a\).
+\paragraph{Intuition and proof.} 1. Expand the nested exponentiation to obtain \(g^{ab}\) and \(g^{ba}\). 2. Since \(ab=ba\), the resulting group elements agree.
+\paragraph{Lean.} \lean{power_mul} is proved by induction on the exponent. \lean{diffie_hellman_agreement} applies it twice and rewrites with \lean{Nat.mul_comm}. Depends on \lean{Common.Group}. Passive security under DDH remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{diffie_hellman_agreement} — no axioms
+\end{itemize}
+
+\FinishProofReport

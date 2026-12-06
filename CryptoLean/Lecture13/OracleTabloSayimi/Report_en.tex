@@ -1,0 +1,27 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L13.01}{Counting completions of a random oracle table}
+\Source{COMP443-13randomoracle-screen.pdf, PDF p. 6–16 / slide 5. Week12.pdf, p. 1–2. KL §6.5.}
+\paragraph{Statement and assumptions.} For a finite oracle with \(k\) distinct inputs and \(N\) possible output values, a consistent partial assignment leaving \(f\) inputs free has \(N^f\) completions. Its probability under uniform tables is \(N^{-(k-f)}\).
+\paragraph{Intuition and proof.} 1. There is one empty table. 2. At an assigned input, there is exactly one allowed answer. 3. At an unassigned input, there are \(N\) choices. Multiply these factors over the input list.
+\paragraph{Lean.} \lean{oracle_table_count} counts all tables by induction. \lean{oracle_completion_count} counts branches with \lean{List.countP_flatMap}. Depends on \lean{Common.FiniteExperiment}. The full adaptive lazy-sampling equivalence remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{sum_constant} — \lean{propext}
+\item \lean{sum_weighted_event} — \lean{propext}
+\item \lean{oracle_table_count} — \lean{propext}, \lean{Quot.sound}
+\item \lean{oracle_completion_count} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

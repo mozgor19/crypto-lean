@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.09}{An exposed message bit in encrypt-and-authenticate}
+\Source{COMP443-4mac-screen.pdf, PDF p. 24–26 / slide 16–17. Week5.pdf, p. 1. KL §5.3.1.}
+\paragraph{Statement and assumptions.} Append a plaintext bit \(b(m)\) to the MAC tag \(T(m)\) and check it during verification. Acceptance implies the underlying tag is valid, yet the combined ciphertext \((E(m),(T(m),b(m)))\) exposes the bit directly.
+\paragraph{Intuition and proof.} 1. A legitimate tag has the correct extra bit. 2. Verification checks both the underlying tag and equality of the bit; acceptance implies the former. 3. Choose two messages with different public bits. Reading the added field distinguishes them.
+\paragraph{Lean.} The three lemmas simplify the extra test, project the acceptance conjunction, and read the exposed component. Depends on \lean{Std}. The separate authenticate-then-encrypt counterexample is open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{auxiliary_message_bit_preserves_validity} — \lean{propext}
+\item \lean{auxiliary_message_bit_forgery_projection} — \lean{propext}
+\item \lean{encrypt_and_authenticate_exposes_bit} — no axioms
+\end{itemize}
+
+\FinishProofReport

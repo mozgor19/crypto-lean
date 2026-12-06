@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W14.02}{Exponent identity for a bilinear pairing}
+\Source{Week14.pdf, PDF p. 1. The worksheet recommends MC §5.1–5.5. The book and the separate Lecture 14 slides are unavailable in the local archive.}
+\paragraph{Statement and assumptions.} Let \(e:G\times H\to T\) preserve identity and multiplication in each argument, with all three groups written multiplicatively. Then \(e(g^a,h^b)=e(g,h)^{ab}\) for natural \(a,b\).
+\paragraph{Intuition and proof.} 1. Induct on \(a\) and apply multiplicativity in the first argument. 2. Repeat in the second argument for \(b\). 3. Combining the two applications multiplies the exponents.
+\paragraph{Lean.} \lean{bilinear_power} uses two local inductions and \lean{power_mul}. Depends on \lean{Common.Group}. A concrete pairing and nondegeneracy are separate properties.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{bilinear_power} — no axioms
+\end{itemize}
+
+\FinishProofReport

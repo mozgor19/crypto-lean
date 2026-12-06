@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.04}{Separating one- and two-message secrecy}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 28–30 / slide 17. Week3.pdf, p. 2 question 4. KL Proposition 3.19 and Theorem 3.20.}
+\paragraph{Statement and assumptions.} With a complete uniform OTP key space, one ciphertext has the same distribution for each of two distinct messages \(m_0,m_1\). Reusing the key makes \((m_0,m_0)\) and \((m_0,m_1)\) distinguishable with certainty.
+\paragraph{Intuition and proof.} 1. Each single ciphertext occurs for exactly one key. 2. The first challenge pair produces equal ciphertexts. 3. In the second pair, equality of ciphertexts would give equality of distinct plaintexts on decryption.
+\paragraph{Lean.} \lean{otp_one_vs_two} combines exact OTP point counts with the deterministic encryption equality test. Depends on Lecture 02 OTP and Lecture 03 Deterministic Encryption.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{otp_one_vs_two} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

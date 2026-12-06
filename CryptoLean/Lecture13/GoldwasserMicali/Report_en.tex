@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W13.04}{Goldwasser–Micali XOR homomorphism}
+\Source{Week13.pdf, PDF p. 1–2. KL §15.4, Construction 15.28. No separate slide deck for this topic was located.}
+\paragraph{Statement and assumptions.} For \(E(b;r)=r^2u^b\bmod N\), multiplying ciphertexts for bits \(b,c\) gives a ciphertext for \(b\oplus c\) with coins \(rs\), or \(rsu\) if both bits are one.
+\paragraph{Intuition and proof.} 1. Multiply to obtain \((rs)^2u^{b+c}\). 2. If the sum is zero or one it is the XOR bit. 3. If the sum is two, absorb \(u^2\) into the square of the coins.
+\paragraph{Lean.} \lean{gm_xor_homomorphic} uses modular multiplication and checks all four bit cases. Depends on \lean{Std}. Quadratic-residue classes, decryption, and QR security remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{gm_xor_homomorphic} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

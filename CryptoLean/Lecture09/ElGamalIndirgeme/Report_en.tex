@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.06}{Finite game identities for ElGamal’s DDH hybrid}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 25–26 / slide 14–15. Week10.pdf, p. 2 question 8. KL Theorem 12.18.}
+\paragraph{Statement and assumptions.} Given \(g^a,g^r,z\), the challenge \((g^r,m_bz)\) is genuine when \(z=(g^a)^r\). If \(z\) is an independent uniform group element, success in guessing \(b\) is \(1/2\) for this finite game.
+\paragraph{Intuition and proof.} 1. Substitute the genuine product to recover the encryption definition. 2. In the ideal game, multiplication by either fixed message permutes the group. 3. The first component is fixed and the second is uniform in both cases, so no Boolean decision rule has bias.
+\paragraph{Lean.} The real identity is definitional. \lean{elgamal_ideal_half} combines point counts for group translation with perfect indistinguishability. Depends on ElGamal, Uniform Group Translation and Lecture 02 Indistinguishability. General key distribution and PPT analysis remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{elgamal_real_game} — no axioms
+\item \lean{elgamal_ideal_half} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

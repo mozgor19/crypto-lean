@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.06}{ElGamal decryption correctness}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 25–26 / slide 14–15. Week10.pdf, p. 2 question 8. KL §12.4.1 and Theorem 12.18 for context.}
+\paragraph{Statement and assumptions.} In a group, with secret \(a\) and nonce \(r\), encrypt \(m\) under \(g^a\) as \((g^r,m(g^a)^r)\). Multiplying the second component on the right by \(((g^r)^a)^{-1}\) recovers \(m\).
+\paragraph{Intuition and proof.} 1. By the Diffie–Hellman identity, the encryption and decryption masks agree. 2. Associate the multiplication so that this mask and its inverse are adjacent. 3. Their product is the identity.
+\paragraph{Lean.} \lean{elgamal_correct} unfolds encryption and decryption, applies \lean{diffie_hellman_agreement}, and simplifies with the group laws. Depends on Diffie–Hellman. Full CPA security is separate.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{elgamal_correct} — no axioms
+\end{itemize}
+
+\FinishProofReport

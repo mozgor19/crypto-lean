@@ -1,0 +1,27 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.04}{Modular RSA decryption identities}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 16–17 / slide 11. Week10.pdf, p. 1. KL §9.2, Corollary 9.22 and §12.5.1.}
+\paragraph{Statement and assumptions.} If \(N>1\), \(0\le m<N\), \(m^t\bmod N=1\), and \(ed=1+qt\), then \(((m^e\bmod N)^d)\bmod N=m\). For \(N=pq\) with coprime factors, suitable exponents and explicit Fermat hypotheses give correctness for all residues.
+\paragraph{Intuition and proof.} 1. Modular exponentiation respects congruence, so the inner remainder can be removed. 2. Combine the exponents and use the period. 3. For all residues, split modulo each factor: positive powers preserve zero, while nonzero residues use the Fermat hypothesis. 4. Combine both local equalities by CRT.
+\paragraph{Lean.} \lean{modular_power_congr} inducts on the exponent. \lean{rsa_all_residues_crt} combines two uses of \lean{rsa_local_remainder} using \lean{crt_same_remainder}. Depends on \lean{Std} and CRT. Deriving the Fermat hypotheses and key generation are outside the formalization.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{modular_power_congr} — \lean{propext}
+\item \lean{rsa_modular_correct} — \lean{propext}
+\item \lean{rsa_local_remainder} — \lean{propext}, \lean{Quot.sound}
+\item \lean{rsa_all_residues_crt} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

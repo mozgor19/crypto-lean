@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.09}{Case split in the hash-and-sign reduction}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 37 / slide 22. Week11.pdf, p. 2 question 4. KL Theorem 13.4.}
+\paragraph{Statement and assumptions.} For a fresh message \(m\), either \(H(m)\) is a fresh digest or some earlier signed message \(m'\ne m\) gives \(H(m')=H(m)\).
+\paragraph{Intuition and proof.} 1. Test membership of \(H(m)\) in the digest history. 2. If it is absent, the digest is fresh. 3. If present, take its preimage from the signed-message list. Freshness of \(m\) forces the preimage to be different.
+\paragraph{Lean.} \lean{hash_and_sign_cases} splits on membership and uses \lean{List.mem_map} to extract the collision witness. Depends on \lean{Std}. Simulation and PPT advantage analysis remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{hash_and_sign_cases} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

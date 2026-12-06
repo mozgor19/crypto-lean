@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\CryptoLeanCombined}{}
+\let\FinishProofReport\relax
+\newcommand{\CryptoLeanEnglish}{}
+\input{docs/RaporBicimi.tex}
+\renewcommand{\contentsname}{Contents}
+\title{COMP 443 Lean Formalizations}
+\author{Independent study material prepared with OpenAI Codex}
+\date{}
+\begin{document}
+\maketitle
+\RaggedRight\sloppy
+KL refers to the 2025 EPUB edition of Jonathan Katz and Yehuda Lindell's
+\emph{Introduction to Modern Cryptography}. PDF page numbers start at one.
+Slide numbers refer to the numbers printed on the slides.
+
+This collection documents the parts of COMP 443 formalized in Lean. Each report
+states the assumptions, explains the mathematics, and records its proof dependencies.
+\tableofcontents
+
+\input{build/RaporGirdileri_en.tex}
+\end{document}

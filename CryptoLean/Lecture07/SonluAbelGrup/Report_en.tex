@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.03}{Raising to the size of a finite abelian group}
+\Source{Week7-8.pdf, PDF p. 1–2. KL Theorem 9.14 and Corollary 9.21. Separate Lecture 07 slides are unavailable.}
+\paragraph{Statement and assumptions.} In a finite abelian group \(G\), every element satisfies \(g^{|G|}=1\).
+\paragraph{Intuition and proof.} 1. List all elements once and let \(P\) be their product. 2. Left multiplication by \(g\) permutes the list, so the product stays \(P\). 3. Commutativity lets us collect the new factors into \(g^{|G|}P\). Cancel \(P\) on the right.
+\paragraph{Lean.} \lean{multiply_all_translated} separates the common multiplier by induction. \lean{finite_abelian_order_power} proves the permutation by counts and rewrites the list product. Depends on Group Laws and \lean{Common.FiniteExperiment}. The general nonabelian theorem is outside this proof.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{multiply_all_translated} — \lean{propext}
+\item \lean{finite_abelian_order_power} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

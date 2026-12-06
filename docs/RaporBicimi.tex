@@ -18,5 +18,5 @@
   \else
     \hypersetup{pdftitle={#2}}\section*{#2}%
   \fi
-  \textbf{Envanter kaydı} #1\par}
-\newcommand{\Source}[1]{\textbf{Kaynaklar.} #1\par}
+  \textbf{\ifdefined\CryptoLeanEnglish Inventory record\else Envanter kaydı\fi} #1\par}
+\newcommand{\Source}[1]{\textbf{\ifdefined\CryptoLeanEnglish Sources.\else Kaynaklar.\fi} #1\par}

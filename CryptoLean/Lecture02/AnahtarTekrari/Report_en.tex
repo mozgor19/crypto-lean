@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.07}{XOR when a one-time pad key is reused}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 23 / slide 11. KL §2.2.}
+\paragraph{Statement and assumptions.} If \(c_i=m_i\oplus k\) for two messages encrypted with the same \(n\)-bit key, then \(c_0\oplus c_1=m_0\oplus m_1\).
+\paragraph{Intuition and proof.} 1. Expand the two ciphertexts. 2. Associate and commute the XOR operands so the two copies of the key are together. 3. Their XOR is zero, leaving the XOR of the messages.
+\paragraph{Lean.} \lean{otp_reuse_xor} calls \lean{xorBits_same_mask}, which checks the eight Boolean cases at each bit. Depends on \lean{Common.BitStrings}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{otp_reuse_xor} — \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport
