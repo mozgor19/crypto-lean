@@ -1,0 +1,12 @@
+\ProofSection{L02.07}{OTP anahtar tekrarı}
+\Source{COMP443-2shannon-screen.pdf, PDF s. 23 / slayt 11. KL §2.2.}
+\paragraph{İfade ve varsayımlar.} Aynı \(n\) bitlik \(k\) ile \(c_i=m_i\oplus k\) hesaplanırsa \(c_0\oplus c_1=m_0\oplus m_1\).
+\paragraph{Sezgi ve ispat.} Her konumda aynı anahtar biti iki kez görünür. XOR'un birleşme ve değişme özellikleriyle bu iki bit yan yana getirilir ve birbirini götürür. Geriye iki mesaj bitinin XOR'u kalır.
+\paragraph{Lean.} \lean{otp_reuse_xor}, her konumdaki sekiz Boole durumunu doğrulayan \lean{xorBits_same_mask} lemmasını çağırır. Bağımlılık \lean{Common.BitStrings}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{otp_reuse_xor} — \lean{Quot.sound}
+\end{itemize}

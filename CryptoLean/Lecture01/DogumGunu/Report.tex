@@ -1,0 +1,18 @@
+\ProofSection{L01.06}{Doğum günü çakışmasının tam sayımı}
+\Source{Week1.pdf, PDF s. 1–2 soru 6. KL §A.4 ve Lemma A.15.}
+\paragraph{İfade ve varsayımlar.} \(N>0\) farklı sembolden art arda \(q\) bağımsız düzgün seçim yapılsın. Çakışma olasılığı \(1-(N)_{q}/N^q\)'dir. Burada \((N)_0=1\) ve \(q>0\) için \((N)_q=N(N-1)_{q-1}\), doğal sayı kesmeli çıkarımıyla tanımlanır.
+\paragraph{Sezgi ve ispat.} Her dal \(N\) olası ilk seçime ayrılır. Çakışmasız bir dalda, seçilen ilk sembol kalan alfabeden çıkarılır. Böylece toplam ve çakışmasız sayımlar sırasıyla üs ve azalan çarpım bağıntılarını sağlar. Çakışma kümesi çakışmasız kümenin tümleyenidir.
+\paragraph{Lean.} \lean{all_draws_length} ve \lean{distinct_draws_length} dalların liste uzunluklarını hesaplar. \lean{distinct_draws_filter} yerinde silme ile tekrar içermeyen listeleri filtrelemenin eşitliğini kurar. \lean{birthday_exact_counts} tümleyen bağıntısını uygular. Bağımlılık \lean{Common.FiniteExperiment}. Ek A.15'teki iki yönlü analitik sınırlar ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{all_draws_length} — \lean{propext}
+\item \lean{distinct_draws_length} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{distinct_draws_filter} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{birthday_exact_counts} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{flatMap_length_constant} — \lean{propext}
+\item \lean{flatMap_agrees_on_members} — \lean{propext}
+\item \lean{restrict_draws} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

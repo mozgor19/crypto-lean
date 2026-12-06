@@ -1,0 +1,12 @@
+\ProofSection{L01.04}{Yerine koymada harf frekansı}
+\Source{COMP443-1intro-screen.pdf, PDF s. 18–25 / slayt 7–8. KL §1.3.}
+\paragraph{İfade ve varsayımlar.} Karakter şifrelemesi \(E\)'nin sol tersi olsun. \(a\)'nın açık metindeki sayısı \(E(a)\)'nın şifreli metindeki sayısına eşittir.
+\paragraph{Sezgi ve ispat.} Şifreleme konumları korur. Bir konum \(E(a)\) taşıyorsa sol ters o konumdaki açık sembolün \(a\) olduğunu gösterir. Bu koşul \(a\) görüldüğünde de sağlanır. İki sayım aynı konumları sayar.
+\paragraph{Lean.} \lean{substitution_frequency}, harf sayımını \lean{List.countP} ile açar, \lean{List.countP_map} ile açık metne geri taşır ve eşitlik testlerini \lean{List.countP_congr} ile eşler. Bağımlılıklar \lean{Common.FiniteExperiment} ve Yerine Koyma.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{substitution_frequency} — \lean{propext}
+\end{itemize}

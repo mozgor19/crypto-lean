@@ -1,0 +1,22 @@
+\ProofSection{L01.01}{Kaydırma ve Caesar doğruluğu}
+\Source{COMP443-1intro-screen.pdf, PDF s. 9–17 / slayt 5–6. Week1.pdf, s. 2 soru 4. KL §1.2–1.3.}
+\paragraph{İfade ve varsayımlar.}
+Alfabe boyutu \(s>0\), \(0\le m<s\) ve anahtar \(k\in\mathbb Z\) olsun.
+\(E_k(m)=(m+k)\bmod s\) ve \(D_k(c)=(c-k)\bmod s\) için \(D_k(E_k(m))=m\).
+Caesar şifresinde \(s=26\) ve \(k=3\).
+\paragraph{Sezgi ve ispat.}
+Kaydırmayı geri alan işlem zıt yönde aynı uzunlukta kaydırmadır.
+Önce \(((m+k)\bmod s-k)\bmod s=(m+k-k)\bmod s\) modüler özdeşliğini kullanırız.
+Sonra \(m+k-k=m\) olur. \(m\) alfabe aralığında olduğundan temsilci aynen \(m\)'dir.
+\paragraph{Lean.}
+\lean{shift_correct} içteki kalanı \lean{Int.sub_emod} ve \lean{Int.emod_emod} ile kaldırır.
+\lean{shift_correct_on_alphabet}, \lean{Int.emod_eq_of_lt} ile aralıktaki sonucu verir.
+Bağımlılık \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{shift_correct} — \lean{propext}
+\item \lean{shift_correct_on_alphabet} — \lean{propext}
+\end{itemize}

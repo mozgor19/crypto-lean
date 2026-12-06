@@ -1,0 +1,17 @@
+\ProofSection{L02.04}{Tek kullanımlık ped}
+\Source{COMP443-2shannon-screen.pdf, PDF s. 16–18 / slayt 8. Week2.pdf, s. 2 soru 4. KL §2.2, Teorem 2.10.}
+\paragraph{İfade ve varsayımlar.} \(m,k,c\) eşit uzunlukta bit dizileridir. \(c=m\oplus k\). Aynı anahtar çözmeyi verir ve verilmiş \(m,c\) için tek anahtar \(m\oplus c\)'dir. Tüm anahtarların bağımsız ve düzgün seçildiği tek mesaj deneyinde her \(c\), her \(m\) için \(2^{-n}\) olasılığa sahiptir.
+\paragraph{Sezgi ve ispat.} Bir bit iki kez aynı bitle XOR edilirse ilk değer geri gelir. Anahtarı çözmek için mesajı şifreli metinle XOR ederiz. Bu, her ciphertext için bir ve yalnız bir anahtar seçer. Alternatif olarak \(k\mapsto m_1\oplus(m_0\oplus k)\) her çıktıyı koruyarak iki mesaj deneyini bire bir eşler.
+\paragraph{Lean.} Bit düzeyinde Boole durumları ve \lean{funext} ile ispatlanan \lean{xorBits_solve} ve \lean{xorBits_cancel_right} kullanılır. \lean{otp_uniform_key_coupling} ileri ve ters eşlemeyi, \lean{otp_ciphertext_count} düzgün liste deneyindeki birim sayıyı doğrular. Bağımlılıklar \lean{Common.BitStrings} ve \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{otp_correct} — \lean{Quot.sound}
+\item \lean{otp_unique_key} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_reindex_ciphertext} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_reindex_inverse} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_uniform_key_coupling} — \lean{propext}, \lean{Quot.sound}
+\item \lean{otp_ciphertext_count} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

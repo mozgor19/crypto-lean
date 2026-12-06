@@ -1,0 +1,12 @@
+\ProofSection{L04.01}{Kanonik MAC doğrulaması}
+\Source{COMP443-4mac-screen.pdf, PDF s. 5–8 / slayt 5–6. KL Önerme 4.4.}
+\paragraph{İfade ve varsayımlar.} Sabit anahtar altında bir \(m\) için yalnızca \(t=\operatorname{Tag}(m)\) doğrulamadan geçsin. Doğrulanmış \((m,t)\) çiftinin oracle geçmişinde bulunmaması, \(m\)'nin sorgulanmamış olmasına eşdeğerdir.
+\paragraph{Sezgi ve ispat.} Bir \(m\) sorgusu belirlenmiş tek \((m,t)\) çiftini geçmişe ekler. Bir çift geçmişteyse ilk bileşeni bir sorgudur. Dolayısıyla iki tazelik testi her geçerli çıktı için aynı sonucu verir.
+\paragraph{Lean.} \lean{canonical_mac_fresh_message} \lean{subst} ile kanonik etiketi yerleştirir ve iki yönde \lean{List.mem_map} kullanır. Bağımlılık \lean{Std}. Eşitlik bir transkript özelliğidir. PPT güvenliği bunun üzerine kurulur.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{canonical_mac_fresh_message} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

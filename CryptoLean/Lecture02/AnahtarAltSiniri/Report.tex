@@ -1,0 +1,13 @@
+\ProofSection{L02.05}{Kusursuz gizlilikte anahtar uzayı alt sınırı}
+\Source{COMP443-2shannon-screen.pdf, PDF s. 19–20 / slayt 9. KL Teorem 2.11. Sample-Final-sol.pdf, s. 4 soru 2.}
+\paragraph{İfade ve varsayımlar.} Sonlu mesaj uzayı tekrarsız listelenir. Anahtar deneyinden çekilen her anahtar \(K\)'dadır. Doğru şifrelemede tam gizlilik, yani şifreli metin sayılarının mesajdan bağımsızlığı, \(|M|\le |K|\) verir. Yürütme modeli her anahtar için deterministik şifreleme ve çözmedir.
+\paragraph{Sezgi ve ispat.} Gerçekleşen bir \(c\) sabitlenir. Gizlilikten her mesaj için \(c\)'yi üreten bir anahtar bulunur. Her mesaj için bir böyle anahtar seçilir. Aynı anahtar iki mesaja atanırsa \(D_k(c)\) iki farklı değere eşit olur. Böylece seçim bir enjeksiyon verir ve anahtar listesi en az mesaj listesi kadar uzundur.
+\paragraph{Lean.} \lean{perfect_secrecy_key_space_lower_bound} pozitif sayımı kullanarak her mesaj için tanığı elde eder. \lean{key_space_lower_bound} tanıkları \lean{Classical.choose} ile seçer ve \lean{nodup_subset_length} ile istenen eşitsizliği verir. Bağımlılık \lean{Common.FiniteExperiment}. Ayrı şifreleme rastgeleliği bu modülün teorem ifadesinde bulunmaz.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{perfect_secrecy_key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}

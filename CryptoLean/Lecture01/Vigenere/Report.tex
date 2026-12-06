@@ -1,0 +1,12 @@
+\ProofSection{L01.03}{Vigenère doğruluğu}
+\Source{COMP443-1intro-screen.pdf, PDF s. 22–25 / slayt 8. KL §1.3.}
+\paragraph{İfade ve varsayımlar.} Her konumdaki \(m_i\) değeri \(0\le m_i<s\) sağlasın. \(i\)'nci konuma \(k_{i\bmod t}\) ekleyip mod \(s\) alınır. Aynı değeri çıkaran çözme işlemi mesajı geri verir. Ders şifresinde \(t>0\). Lean konum dizisini \(\mathbb N\to\mathbb Z\) ile tanımlar ve her sonlu ön ek için aynı eşitliği verir.
+\paragraph{Sezgi ve ispat.} Bir \(i\) seçilir. Şifreleme ve çözmede aynı \(i\bmod t\) indeksi hesaplanır. Kaydırma doğruluğu o konumu geri verir. Her \(i\) için sonuç alındığından diziler eşittir.
+\paragraph{Lean.} \lean{vigenere_correct}, \lean{funext} ile konumu sabitler ve \lean{shift_correct_on_alphabet} uygular. Bağımlılık Lecture 01 Kaydırma.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{vigenere_correct} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

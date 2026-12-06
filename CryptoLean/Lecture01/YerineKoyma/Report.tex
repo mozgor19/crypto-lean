@@ -1,0 +1,13 @@
+\ProofSection{L01.02}{Yerine koyma şifresinde doğruluk}
+\Source{COMP443-1intro-screen.pdf, PDF s. 18–21 / slayt 7. Week1.pdf, s. 2 soru 4. KL §1.2–1.3.}
+\paragraph{İfade ve varsayımlar.} \(D(E(x))=x\) karakter eşitliği her \(x\) için geçerliyse bir listeye \(E\) ve ardından \(D\) uygulanınca mesaj aynen elde edilir. Ayrıca \(E(x)=E(y)\iff x=y\).
+\paragraph{Sezgi ve ispat.} Boş liste aynen kalır. İlk sembol sol tersle geri alınır ve kuyruk tümevarım varsayımıyla geri gelir. Şifreli sembollerin eşitliğine \(D\) uygulanırsa iki açık sembol eşit çıkar. Açık sembollerin eşitliği de \(E\) altında korunur.
+\paragraph{Lean.} \lean{substitution_correct} liste üzerinde tümevarım yapar. \lean{substitution_preserves_equality} iki yönde \lean{congrArg} kullanır. Bağımlılık \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{substitution_correct} — \lean{propext}
+\item \lean{substitution_preserves_equality} — aksiyom yok
+\end{itemize}

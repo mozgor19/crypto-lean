@@ -1,0 +1,13 @@
+\ProofSection{L06.05}{Feistel turunun tersi}
+\Source{COMP443-6owf-screen.pdf, PDF s. 15 / slayt 11. KL §8.6.}
+\paragraph{İfade ve varsayımlar.} Her \(F:\{0,1\}^n\to\{0,1\}^n\) için \(T(L,R)=(R,L\oplus F(R))\) bir permütasyondur. Sol ve sağ tersi \(T^{-1}(U,V)=(V\oplus F(U),U)\).
+\paragraph{Sezgi ve ispat.} Tur çıkışının ilk parçası eski \(R\)'yi verir. İkinci parçada aynı \(F(R)\) maskesi bir daha XOR edilerek eski \(L\) bulunur. Ters yönde de iki maske birbirini götürür.
+\paragraph{Lean.} \lean{feistel_left_inverse} ve \lean{feistel_right_inverse} çiftlerin bileşenlerini açar ve \lean{xorBits_cancel_right} ile sadeleştirir. Bağımlılık \lean{Common.BitStrings}. Üç ve dört turun PRP güvenlik iddiaları ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{feistel_left_inverse} — \lean{propext}, \lean{Quot.sound}
+\item \lean{feistel_right_inverse} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}

@@ -1,0 +1,12 @@
+\ProofSection{L09.01}{Diffie--Hellman anahtar uyuşması}
+\Source{COMP443-9publickey-screen.pdf, PDF s. 7–10 / slayt 4–6. Week9.pdf, s. 1–2. KL §11.3 ve Teorem 11.3 bağlamı.}
+\paragraph{İfade ve varsayımlar.} \(G\) bir grup, \(g\in G\) ve \(a,b\in\mathbb N\) olsun. \((g^a)^b=(g^b)^a\).
+\paragraph{Sezgi ve ispat.} Üsleri iç içe uygulamak üslerin çarpımını verir. Üsler doğal sayı olduğundan \(ab=ba\). Böylece iki uç aynı grup elemanını hesaplar.
+\paragraph{Lean.} \lean{power_mul} üste tümevarımla elde edilir. \lean{diffie_hellman_agreement} bu lemmayı iki tarafa uygulayıp \lean{Nat.mul_comm} ile eşitliği kapatır. Bağımlılık \lean{Common.Group}. Pasif DDH güvenlik indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \lean{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{diffie_hellman_agreement} — aksiyom yok
+\end{itemize}

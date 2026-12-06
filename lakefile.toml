@@ -1,0 +1,6 @@
+name = "cryptoLean"
+version = "0.1.0"
+defaultTargets = ["CryptoLean"]
+
+[[lean_lib]]
+name = "CryptoLean"
