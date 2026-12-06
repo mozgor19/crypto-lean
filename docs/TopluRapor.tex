@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{ragged2e}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\contentsname}{İçindekiler}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\ProofSection}[2]{\section{#2}\textbf{Envanter kaydı} #1\par}
+\newcommand{\Source}[1]{\textbf{Kaynaklar.} #1\par}
+\title{COMP 443 Lean formalizasyonları}
+\author{Bağımsız çalışma materyali, OpenAI Codex desteğiyle}
+\date{}
+\begin{document}
+\maketitle
+\RaggedRight\sloppy
+KL, Jonathan Katz ve Yehuda Lindell'in \emph{Introduction to Modern Cryptography}
+kitabının 2025 EPUB sürümünü gösterir. PDF sayfaları birden başlar. Slayt numarası
+dosyadaki basılı numaradır. Envanterdeki kapsam ve eksik kaynaklar
+\texttt{docs/Envanter.md} ve \texttt{docs/Kaynaklar.md} belgelerinde izlenir.
+
+Bu derleme, Lean'de doğrulanmış modülleri içerir. Her modülde formel ifadenin
+kapsamı, dayandığı matematik ve bağımlılıklar açıklanır.
+\tableofcontents
+
+\input{build/RaporGirdileri.tex}
+\end{document}

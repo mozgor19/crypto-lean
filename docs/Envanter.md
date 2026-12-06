@@ -2,7 +2,7 @@
 
 Kaynak eşlemesi [Kaynaklar.md](Kaynaklar.md) dosyasındadır. PDF numarası fiziksel sayfayı gösterir. KL 2025 EPUB için kalıcı bölüm/teorem numarası kullanılır. Satırlar kaynak sırasındadır. Kitaptaki alt lemmalar ana sonuçla aynı satırda yer alabilir. Açık anahtar slayt seti, Week 9–11 konularını kapsayan tek dosyadır.
 
-**K** kitapta ispat veya hesap, **S** slaytta/örnek çözümünde ispat, **Ö** ispat özeti, **Y** yerel materyalde ispat saptanmadı, **A** açık güvenlik varsayımı, **H** çözümü verilmeyen alıştırma. Kod ve rapor durumları [İlerleme.md](Ilerleme.md) dosyasındadır.
+**K** kitapta ispat veya hesap, **S** slaytta/örnek çözümünde ispat, **Ö** ispat özeti, **Y** yerel materyalde ispat saptanmadı, **A** açık güvenlik varsayımı, **H** çözümü verilmeyen alıştırma. Kod ve rapor durumları [PROGRESS.md](../PROGRESS.md) dosyasındadır.
 
 ## Lecture 01 — Giriş
 
@@ -47,8 +47,8 @@ Kaynak eşlemesi [Kaynaklar.md](Kaynaklar.md) dosyasındadır. PDF numarası fiz
 | L03.08 | Rastgele girdili PRF maskesi ⇒ CPA güvenliği | PDF 35–36 / slayt 21–22; KL Teorem 3.29, K |
 | L03.09 | ECB eşit blok örüntüsünü korur; CBC ve rastgele CTR için CPA güvenliği; OFB güvenliği | PDF 38–40 / slayt 24–26; KL §3.6, Teorem 3.32 ve 3.33 K, OFB Y |
 | L03.10 | PRF maskeli şifrenin CCA oyununda bit değiştirme ile ayırt edilmesi; modların değişim etkileri | PDF 43 / slayt 28; KL §5.1, S ve K; Week4 s. 2 soru 8–10 ve KL 3.29–3.30 alıştırmaları H |
-| L03.11 | Belirli zayıf şifreleme ve anahtar kendisiyle şifreleme örnekleri | Week3 s. 2 soru 7 H; Sample-Midterm-sol s. 7–8 S |
-| L03.12 | Küçük mesaj uzayında üçten ikiye EAV indirgemesi; iki mesajdan üçe dönüşüm | Sample-Midterm-sol s. 5–6 soru 2 S, KL §3.2 |
+| L03.11 | Belirli zayıf şifreleme ve anahtar kendisiyle şifreleme örnekleri | Week3 s. 2 soru 7 H; Sample-Midterm-sol s. 5–7 S |
+| L03.12 | Küçük mesaj uzayında üçten ikiye EAV indirgemesi; iki mesajdan üçe dönüşüm | Sample-Midterm-sol s. 4 soru 2 S, KL §3.2 |
 
 ## Lecture 04 — MAC, özetleme ve CCA
 
@@ -84,7 +84,7 @@ Bağımsız konu eşlemesi doğrulanmadı. Week5'in kanıtları mevcut Lecture 0
 | L06.07 | PRG ⇒ OWF ve yeterli genişlemeli EAV şifreleme ⇒ OWF | PDF 17–18 / slayt 13–14; KL Önerme 8.27–28, K |
 | L06.08 | Güvenli MAC ⇒ OWF | PDF 17 / slayt 13; KL §8.7 ilgili alıştırma, H |
 | L06.09 | Hesaplamalı ayırt edilemezliğin verimli dönüşüm ve çoklu örnek altında korunması; hibrit zincir | PDF 11–13,19–20 / slayt 9,15–16; KL §8.8 ve Teorem 8.31, K |
-| L06.10 | Sınavdaki PRG/PRF varyantlarının indirgemeleri ve karşı örnekleri | Sample-Midterm-sol s. 3–4 soru 1; Sample-Midterm-sol-1d s. 1, S |
+| L06.10 | Sınavdaki PRG/PRF varyantlarının indirgemeleri ve karşı örnekleri | Sample-Midterm-sol s. 2–3 soru 1; Sample-Midterm-sol-1d s. 1, S |
 
 ## Lecture 07–08 — Sayı teorisi (Week7-8 üzerinden)
 
@@ -105,10 +105,10 @@ Bağımsız konu eşlemesi doğrulanmadı. Week5'in kanıtları mevcut Lecture 0
 
 | Kimlik | Matematiksel sonuç | Kaynak ve ispat |
 | --- | --- | --- |
-| L09.01 | DH doğruluğu ve DDH altında pasif güvenlik; aktif güvenlik ayrımı | PDF 7–10 / slayt 6–7; Week9 s. 2; KL Teorem 11.3, K |
-| L09.02 | Açık anahtarda EAV ⇒ CPA, deterministik şema güvensizliği, tekten çokluya ve uzunluğa genişletme | PDF 11–13 / slayt 8–10; KL 12.3, 12.4, 12.6–12.7, K |
-| L09.03 | Hibrit KEM/DEM güvenliği CPA ve CCA için uygun varsayımlarla | PDF 14–15 / slayt 11; Week10 s. 2 soru 6; KL 12.12, 12.14, K |
-| L09.04 | Ders kitabı RSA doğruluğu, deterministik gizlilik başarısızlığı ve slaytlardaki sayı teorisi karşı örnekleri | PDF 16–23 / slayt 12; KL §9.2, §12.5, Ö/K |
+| L09.01 | DH doğruluğu ve DDH altında pasif güvenlik; aktif güvenlik ayrımı | PDF 7–10 / slayt 4–6; Week9 s. 2; KL Teorem 11.3, K |
+| L09.02 | Açık anahtarda EAV ⇒ CPA, deterministik şema güvensizliği, tekten çokluya ve uzunluğa genişletme | PDF 11–13 / slayt 7–9; KL 12.3, 12.4, 12.6–12.7, K |
+| L09.03 | Hibrit KEM/DEM güvenliği CPA ve CCA için uygun varsayımlarla | PDF 14–15 / slayt 10; Week10 s. 2 soru 6; KL 12.12, 12.14, K |
+| L09.04 | Ders kitabı RSA doğruluğu, deterministik gizlilik başarısızlığı ve slaytlardaki sayı teorisi karşı örnekleri | PDF 16–23 / slayt 11–12; KL §9.2, §12.5, Ö/K |
 | L09.05 | Düzgün sonlu grup elemanının bir sabitle çarpılması dağılımı korur | PDF 24 / slayt 13; KL Lemma 12.15, S/K |
 | L09.06 | ElGamal doğruluğu ve DDH altında CPA güvenliği | PDF 25–26 / slayt 14–15; Week10 s. 2 soru 8; KL Teorem 12.18, S/K |
 | L09.07 | TDP + hard-core bit ⇒ tek bit güvenli açık anahtar şifreleme | PDF 29–30 / slayt 17–18; KL Teorem 15.3, 15.5, K; Sample-Final-sol s. 5 atıf |
@@ -127,7 +127,7 @@ Week10 ve Week11 için yukarıdaki Lecture 09 satırları geçerlidir. Dönemsel
 
 | Kimlik | Matematiksel sonuç | Kaynak ve ispat |
 | --- | --- | --- |
-| L13.01 | Sonlu girişte tembel örnekleme ile baştan düzgün fonksiyon seçmenin aynı transcript dağılımını vermesi | PDF 6–16 / slayt 6; KL §6.5, Ö |
+| L13.01 | Sonlu girişte tembel örnekleme ile baştan düzgün fonksiyon seçmenin aynı transcript dağılımını vermesi | PDF 6–16 / slayt 5; KL §6.5, Ö |
 | L13.02 | ROM içinde OWF, çakışma direnci ve gizli önekli PRF | PDF 26–27 / slayt 10; KL §6.4–6.5, kısmi Ö; birleşik üç iddia için tam ispat saptanmadı |
 | L13.03 | RSA tabanlı ROM KEM/şifreleme ve oracle sorgu olayı indirgemesi | PDF 28–29 / slayt 11; KL Teorem 12.35, 12.38 ve İddia 12.39, K; 12.35 ROM gerektirmeyen §12.5.3 sonucudur |
 | L13.04 | Hashed ElGamal, CDH ve gap-CDH altında ROM CPA/CCA sonuçları | Week12 s. 1; KL 12.20–12.22, 12.24; 12.20 standart modelde, 12.22 ispatı 12.38'e atıf niteliğinde |
