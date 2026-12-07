@@ -20,6 +20,7 @@ const terminalWords = {
   output:["Terminal çıktısı","Terminal output"], pdfReady:["PDF’yi aç","Open PDF"], download:["PDF’yi indir","Download PDF"],
   done:["Lean denetimi tamamlandı.","Lean finished checking the proof."],
   guideFile:["LeanKilavuzu.txt","LeanGuide.txt"], inventoryFile:["Envanter.txt","Inventory.txt"],
+  topicsFile:["HaftalikKonular.txt","WeeklyTopics.txt"],
   mathFile:["MatematikselIspat.txt","MathematicalProof.txt"], walkthroughFile:["LeanAdimlari.txt","LeanWalkthrough.txt"],
   masterFile:["TopluRapor.pdf","CollectedReport.pdf"],
 };
@@ -220,6 +221,7 @@ function initVirtualLibrary() {
   add(virtualRoot,{kind:"file",names:virtualNames("inventoryFile"),extension:"txt",page:"inventory",
     text:lang=>inventory.map(row=>row.id+"  "+row[lang]+"\n"+row[lang==="tr"?"source":"sourceEn"]).join("\n\n")});
   add(virtualRoot,{kind:"file",names:virtualNames("guideFile"),extension:"txt",text:guideText,page:"guide"});
+  add(virtualRoot,{kind:"file",names:virtualNames("topicsFile"),extension:"txt",text:weeklyText,page:"topics"});
   add(virtualRoot,{kind:"file",names:virtualNames("masterFile"),extension:"pdf",master:true,aliases:Object.values(masters)});
 }
 function isDirectory(node) {return node && node.kind !== "file";}
@@ -258,6 +260,11 @@ function pageTarget() {
   if (state.page==="group" && byGroup.has(state.id)) return resolvePath("/"+folder(state.id));
   if (state.page==="inventory") return target("/"+tt("inventoryFile"));
   if (state.page==="guide") return target("/"+tt("guideFile"));
+  if (state.page==="topics") {
+    const item=target("/"+tt("topicsFile"));
+    if (state.id && weeks[state.id]) return {...item,node:{...item.node,text:lang=>weeklyText(lang,state.id)}};
+    return item;
+  }
   return target("/"+tt("masterFile"));
 }
 function nodeUrl({node,lang}) {

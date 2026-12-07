@@ -11,7 +11,6 @@ const learning = {
     "⊢ işaretinin üzerindeki satırlar yerel bağlamdır. Örneğin n : Nat, n’nin doğal sayı olduğunu; h : n = 3, bu eşitliği kullanabileceğini söyler. ⊢ işaretinden sonrası ispatlaman gereken ifadedir.",
     "Lines above ⊢ give the local context. For example, n : Nat says that n is a natural number, and h : n = 3 gives an equality you can use. The expression after ⊢ is what you need to prove.",
   ],
-  exampleTitle:["Örnek hedef","Example goal"],
   how:[
     "Aşağıdaki hedefte rw [h] ile n yerine 3 yazılır. Geriye 3 + 1 = 4 kalır ve Lean iki tarafı hesaplayıp eşitliği kapatır. Kitaplıktaki kaydırma ispatında aynı fikir, modüler aritmetik lemmalarıyla uygulanır.",
     "For this goal, rw [h] replaces n with 3. The remaining equality is 3 + 1 = 4, and Lean closes it by computing both sides. The shift-cipher proof in this library uses the same idea with modular arithmetic lemmas.",
@@ -28,10 +27,19 @@ const learning = {
     "Read the mathematical proof first, then select a declaration in Lean steps. Selecting a step shows its source line and recorded goals. Run step invokes Lean again in WSL. Check declaration shows the selected theorem’s type, and Check module shows diagnostics and axiom output for the file.",
   ],
   resources:["Öğrenme kaynakları","Learning resources"], worked:["Adım adım örnek","Worked example"],
-  symbols:["Simgeler","Symbols"], statement:["İfade ve varsayımlar","Statement and assumptions"],
-  mathematics:["Matematiksel ispat","Mathematical proof"], leanNotes:["Matematikten Lean’e","From mathematics to Lean"],
-  actions:["Adım listesi","Step list"], goals:["Hedefi oku","Read the goal"],
-  fresh:["Yeniden çalıştırılan Lean çıktısı","Fresh Lean output"], recorded:["Derlemede kaydedilen hedefler","Goals recorded at build time"],
+  statement:["İfade ve varsayımlar","Statement and assumptions"],
+  mathematics:["Matematiksel ispat","Mathematical proof"],
+  idea:["İspatın fikri","Proof idea"],
+  focus:["Bu adım ne yapıyor?","What does this step do?"],
+  declared:["Lean’deki teorem ifadesi","The theorem statement in Lean"],
+  local:["Değişkenler ve varsayımlar","Variables and assumptions"],
+  stepCode:["Bu adımın kodu","Code for this step"],
+  statusContext:["Hedefin ifadesi korundu. Değişkenleri ve varsayımları açarak bağlama bakabilirsin.","The target expression stayed the same. Expand variables and assumptions to inspect the context."],
+  contextLabels:["Bağlama eklenenler","Added to the context"],
+  background:["Konunun arka planı","Topic background"],
+  wholeModule:["Modülün Lean özeti","Lean overview for this module"], leanNotes:["Matematikten Lean’e","From mathematics to Lean"],
+  actions:["Adım listesi","Step list"],
+  fresh:["Yeniden çalıştırılan Lean çıktısı","Fresh Lean output"],
   runStep:["Adımı çalıştır","Run step"], check:["Bildirimi denetle","Check declaration"],
   checkModule:["Modülü denetle","Check module"], working:["Lean çalışıyor…","Lean is running…"],
   term:[
@@ -48,10 +56,6 @@ const learning = {
   reflexivity:[
     "Son dönüşümden sonra eşitliğin iki tarafı aynı ifadeye dönüştü. Lean hedefi özdeşlikle (rfl) kapattı.",
     "After the last rewrite, both sides were definitionally equal. Lean closed the goal by reflexivity (rfl).",
-  ],
-  noGoalDetail:[
-    "Bu adımın odaklandığı hedef kapandı.",
-    "This step closes the goal in focus.",
   ],
 };
 const learn = (key,lang=state.lang)=>learning[key][lang==="tr" ? 0 : 1];
@@ -178,23 +182,7 @@ function tacticText(step,lang=state.lang,theorem="") {
   return tacticExplanations[verb]?.[lang==="tr" ? 0 : 1] ?? learn("fallback",lang);
 }
 
-function mathematicalSteps(section) {
-  if (/^\d+\.\s/.test(section)) {
-    return section.split(/(?:^|\s)\d+\.\s+(?=[A-ZÇĞİÖŞÜ])/).filter(Boolean);
-  }
-  // Mask inline and display math while finding prose sentence boundaries.
-  const masked=section.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g,math=>"□".repeat(math.length));
-  const boundaries=[...masked.matchAll(/[.!?]\s+(?=[A-ZÇĞİÖŞÜ\\])/g)]
-    .filter(match=>!masked.slice(0,match.index+1).match(/(?:\b(?:s|vb|örn|vs|bkz|e\.g|i\.e|Dr|Mr|no)|\b[A-Z])\.$/i));
-  let start=0;
-  const steps=boundaries.map(match=>{
-    const step=section.slice(start,match.index+1).trim();
-    start=match.index+match[0].length;
-    return step;
-  });
-  steps.push(section.slice(start).trim());
-  return steps.filter(Boolean);
-}
+
 function mathProsePlain(text) {
   const symbols={bmod:" mod ",leq:" ≤ ",le:" ≤ ",geq:" ≥ ",ge:" ≥ ",oplus:" ⊕ ",
     in:" ∈ ",neq:" ≠ ",ne:" ≠ ",cdot:" · ",times:" × ",to:" → ",mapsto:" ↦ ",
@@ -207,8 +195,9 @@ function mathProsePlain(text) {
 }
 function proofText(proof,lang,walkthrough) {
   const page=proof.locale[lang];
-  const parts=[page.title,proof.key,learn("statement",lang),mathProsePlain(page.sections[0]),
-    learn("mathematics",lang),mathematicalSteps(page.sections[1]).map((step,i)=>(i+1)+". "+mathProsePlain(step)).join("\n\n")];
+  const [idea,...steps]=page.lesson;
+  const parts=[page.title,proof.key,learn("statement",lang),mathProsePlain(page.sections[0]),learn("idea",lang),mathProsePlain(idea),
+    learn("mathematics",lang),steps.map((step,i)=>(i+1)+". "+mathProsePlain(step)).join("\n\n")];
   const example=workedExample(proof,lang);
   if (example) parts.push(learn("worked",lang),...example.map(mathProsePlain));
   if (walkthrough) {
@@ -266,14 +255,12 @@ const workedExamples = {
      String.raw`In the general proof, \lean{unfold} substitutes the definitions of both functions. The first group of rewrites removes the inner remainder and cancels the key. The second theorem uses \lean{Int.emod_eq_of_lt} to derive \(m\bmod s=m\) from \(0\le m<s\).`],
   ],
   Shannon:[
-    [String.raw`Her mesaj ve anahtar için bir tablo hücresine \(E_k(m)\) yaz. Doğruluk, sabit bir anahtar sütununda iki farklı mesajın aynı şifreli metni veremeyeceğini söyler. \(|M|=|C|\) olduğu için bu sütun her şifreli metni bir kez içerir.`,
-     String.raw`Bir \(c\) sabitle. Boş olmayan dağılımdan ağırlığı pozitif bir anahtar al. Önceki adım sayesinde bu anahtar altında \(c\) gerçekleşir. Kusursuz gizlilik, \(c\)'nin diğer her mesaj için de pozitif olasılıkla gerçekleşmesini zorunlu kılar.`,
-     String.raw`Her mesaj için \(c\)'yi veren bir anahtar seç. Aynı anahtar iki farklı mesaja seçilse o sütunda \(c\) tekrar ederdi. Dolayısıyla seçim bire birdir. \(|M|=|K|\) olduğundan seçilen anahtarlar bütün anahtarları kapsar. İkinci bir anahtar aynı mesaj için \(c\)'yi verseydi, bu anahtar başka bir mesaj için seçilmiş olurdu ve sütunda yine tekrar doğardı.`,
-     String.raw`Böylece her mesaj satırında \(c\)'nin olasılığı, o satırda \(c\)'yi üreten tek anahtarın ağırlığıdır. Gizlilik bu olasılıkları eşitler; tüm anahtarlar seçilmiş olduğundan ağırlıkları eşittir. Ters yönde her \(m,c\) için tek, eşit ağırlıklı anahtar varsa \(c\)'nin olasılığı \(m\)'den bağımsızdır.`],
-    [String.raw`Put \(E_k(m)\) in the table cell for message \(m\) and key \(k\). Correctness forbids repeated ciphertexts in a fixed key column. Since \(|M|=|C|\), every ciphertext occurs exactly once in that column.`,
-     String.raw`Fix \(c\) and take a positive-weight key from the nonempty distribution. The previous step gives a message producing \(c\) under that key. Perfect secrecy forces \(c\) to have positive probability for every other message as well.`,
-     String.raw`Choose one key per message that produces \(c\). Two messages cannot choose the same key because this would repeat \(c\) in a column. With \(|M|=|K|\), these choices exhaust the keys. A second key for the same message would already have been chosen by another message, again repeating \(c\) in a column.`,
-     String.raw`In each row the probability of \(c\) is the weight of its one producing key. Secrecy equates those probabilities, and the choices exhaust the keys, so the weights are equal. Conversely, if each \(m,c\) has a unique equally weighted key, the probability of \(c\) is independent of \(m\).`],
+    [String.raw`\(M=K=C=\{0,1\}\) ve \(E_k(m)=m\oplus k\) olsun. Mesaj 0 iken anahtar 0 çıktıyı 0, anahtar 1 çıktıyı 1 yapar. Mesaj 1 iken bu sütunların çıktıları yer değiştirir.`,
+     String.raw`Sabit \(c=0\) için mesaj 0’ın tek anahtarı 0, mesaj 1’in tek anahtarı 1’dir. Anahtar ağırlıkları \(1/2,1/2\) ise iki mesaj da \(c=0\)'ı \(1/2\) olasılıkla verir. Aynı hesap \(c=1\) için de geçer.`,
+     String.raw`Ağırlıkları \(3/4,1/4\) yaparsak \(P(C=0\mid M=0)=3/4\) ve \(P(C=0\mid M=1)=1/4\) olur. Her hücrenin tek anahtarı oluşu sürer, ama ağırlıklar eşit olmadığında gizlilik kaybolur.`],
+    [String.raw`Let \(M=K=C=\{0,1\}\) and \(E_k(m)=m\oplus k\). In message row 0, keys 0 and 1 give outputs 0 and 1. In message row 1, those outputs swap columns.`,
+     String.raw`For fixed \(c=0\), the unique key for message 0 is 0, while the unique key for message 1 is 1. With key weights \(1/2,1/2\), both messages produce \(c=0\) half the time. The same calculation holds for \(c=1\).`,
+     String.raw`Change the weights to \(3/4,1/4\). Then \(P(C=0\mid M=0)=3/4\) and \(P(C=0\mid M=1)=1/4\). Each message and ciphertext still has a unique matching key, but unequal weights break secrecy.`],
   ],
   MerkleDamgard:[
     [String.raw`Son sıkıştırma girdilerini \((s,\operatorname{len}(M))\) ve \((s',\operatorname{len}(M'))\) olarak yaz. Özetler eşit olduğu için, bu çiftler farklıysa sıkıştırmanın çakışması elimizde.`,
@@ -358,23 +345,60 @@ function workedExample(proof,lang=state.lang) {
 
 function proofExplanation(proof) {
   const page=proof.locale[state.lang];
-  const list=steps=>"<ol class=\"math-steps\">"+steps.map(step=>"<li>"+prose(step)+"</li>").join("")+"</ol>";
+  const [idea,...steps]=page.lesson;
+  const list=items=>'<ol class="math-steps">'+items.map(step=>"<li>"+prose(step)+"</li>").join("")+"</ol>";
   const example=workedExample(proof);
-  return "<section><h2>"+learn("statement")+"</h2><p>"+prose(page.sections[0])+"</p></section>"+
-    "<section><h2>"+learn("mathematics")+"</h2>"+list(mathematicalSteps(page.sections[1]))+"</section>"+
-    (example ? "<section><h2>"+learn("worked")+"</h2>"+list(example)+"</section>" : "")+
-    "<section><h2>"+learn("leanNotes")+"</h2><p>"+prose(page.sections[2])+'</p><button type="button" class="button-secondary" id="read-lean">'+t("steps")+
-    '</button> <a class="guide-link" href="'+route("guide")+'">'+learn("guide")+"</a></section>";
+  const keys=proof.key.match(/[LW]\\d{2}\\.\\d{2}/g) ?? [];
+  const related=Object.entries(weeks).filter(([,week])=>week.topics.some(topic=>topic.refs.some(ref=>keys.includes(ref))));
+  return '<section class="proof-statement"><h2>'+learn("statement")+'</h2><p>'+prose(page.sections[0])+'</p></section>'+
+    '<section><h2>'+learn("idea")+'</h2><p>'+prose(idea)+'</p></section>'+
+    '<section><h2>'+learn("mathematics")+'</h2>'+list(steps)+'</section>'+
+    (example ? '<details class="worked-detail"><summary>'+learn("worked")+'</summary>'+list(example)+'</details>' : "")+
+    '<section><h2>'+learn("leanNotes")+'</h2><p>'+prose(page.sections[2])+'</p><button type="button" class="button-secondary" id="read-lean">'+t("steps")+
+    '</button> <a class="guide-link" href="'+route("guide")+'">'+learn("guide")+'</a></section>'+
+    (related.length ? '<section class="proof-topic-links"><h2>'+learn("background")+'</h2><ul>'+related.map(([id,week])=>
+      '<li><a href="'+route("topics",id)+'">'+studyWeekLabel(id)+' · '+esc(week[state.lang])+'</a></li>').join("")+'</ul></section>' : "");
 }
 
+function goalParts(value) {
+  if (!value || value==="no goals") return {target:"",context:""};
+  const target=[], context=[];
+  let inTarget=false;
+  for (const line of value.split("\n")) {
+    if (!line.trim() || line.startsWith("case ")) inTarget=false;
+    if (line.startsWith("case ")) target.push(line);
+    if (line.startsWith("⊢ ")) inTarget=true;
+    if (inTarget) target.push(line);
+    else if (line.trim()) context.push(line);
+  }
+  return target.length ? {target:target.join("\n"),context:context.join("\n")} : {target:value,context:""};
+}
 function goalOutput(step) {
-  const format=value=>{
-    if (value==="no goals" || !value) return esc(t("noGoals"));
-    return value.split("\n").map(line=>line.trimStart().startsWith("⊢") ?
-      '<span class="goal-target">'+esc(line)+"</span>" : esc(line)).join("\n");
+  const before=goalParts(step.before), after=goalParts(step.after);
+  const targets=[before.target,after.target];
+  let prefix=0, suffix=0;
+  const sharedLength=Math.min(...targets.map(value=>value.length));
+  if (sharedLength && before.target!==after.target) {
+    while (prefix<sharedLength && before.target[prefix]===after.target[prefix]) prefix++;
+    while (suffix<sharedLength-prefix && before.target.at(-suffix-1)===after.target.at(-suffix-1)) suffix++;
+  }
+  const panel=(label,{target,context})=>{
+    const end=target.length-suffix;
+    const snippet=(prefix || suffix) && end>prefix ? esc(target.slice(0,prefix))+
+      '<mark>'+esc(target.slice(prefix,end))+'</mark>'+esc(target.slice(end)) : esc(target || t("noGoals"));
+    return '<section><h3>'+label+'</h3><pre class="goal-target">'+snippet+'</pre>'+
+      (context ? '<details class="goal-context"><summary>'+learn("local")+'</summary><pre>'+esc(context)+'</pre></details>' : "")+'</section>';
   };
-  return '<div class="step-goals"><section><h3>'+t("before")+"</h3><pre>"+format(step.before)+
-    "</pre></section><section><h3>"+t("after")+"</h3><pre>"+format(step.after)+"</pre></section></div>";
+  return '<div class="step-goals">'+panel(t("before"),before)+panel(t("after"),after)+'</div>';
+}
+function goalChange(step) {
+  const before=goalParts(step.before), after=goalParts(step.after);
+  if (!before.target || before.target!==after.target) return "";
+  const previous=new Set(before.context.split("\n"));
+  const names=after.context.split("\n").filter(line=>!previous.has(line))
+    .map(line=>line.match(/^(\S+(?: \S+)*) : /)?.[1]).filter(Boolean);
+  return '<p class="goal-change">'+(names.length ? learn("contextLabels")+" · <code>"+esc([...new Set(names)].join(", "))+"</code>"
+    : learn("statusContext"))+'</p>';
 }
 
 function proofRunner(container,proof,theorem) {
@@ -382,7 +406,9 @@ function proofRunner(container,proof,theorem) {
   for (const button of buttons) button.addEventListener("click",async()=>{
     const mode=button.dataset.runLean;
     const rewrite=mode==="rewrite" ? Number(button.dataset.rewriteIndex) : null;
-    const output=button.closest(".rewrite-item")?.querySelector(".lean-output") ?? container.querySelector(".lean-output");
+    const output=mode==="declaration" ? container.querySelector("[data-declaration-output]") :
+      button.closest(".rewrite-item")?.querySelector(".lean-output") ?? container.querySelector("[data-step-output]") ?? container.querySelector(".lean-output");
+    const preview=mode==="step" ? container.querySelector(".step-preview") : null;
     for (const control of buttons) control.disabled=true;
     output.hidden=false;
     output.textContent=learn("working");
@@ -390,6 +416,7 @@ function proofRunner(container,proof,theorem) {
       const result=await localRequest("lean",{id:proof.id,lang:state.lang,
         declaration:mode==="module" ? null : theorem.name,step:["step","rewrite"].includes(mode) ? state.step : null});
       if (result.step) {
+        if (preview) preview.hidden=true;
         output.innerHTML="<h3>"+learn("fresh")+"</h3>"+goalOutput(rewrite===null ? result.step : result.step.rewrites[rewrite]);
       } else {
         output.innerHTML="<h3>"+learn("fresh")+"</h3><pre>"+esc(result.output || tt(result.ok ? "done" : "localError"))+"</pre>";
@@ -404,12 +431,12 @@ function proofRunner(container,proof,theorem) {
 
 function rewriteDetails(step,theorem) {
   if (!step.rewrites?.length) return "";
-  return '<div class="rewrite-details"><h3>'+learn("rewrites")+'</h3><ol>'+step.rewrites.map((item,i)=>
+  return '<details class="rewrite-details"><summary>'+learn("rewrites")+' ('+step.rewrites.length+')</summary><ol>'+step.rewrites.map((item,i)=>
     '<li class="rewrite-item"><code>'+esc(item.code)+'</code><p>'+prose(tacticText(item,state.lang,theorem.name))+
     '</p><details><summary>'+learn("rewriteGoals")+'</summary>'+goalOutput(item)+
     '<button class="small-button" type="button" data-run-lean="rewrite" data-rewrite-index="'+i+'">'+learn("runRewrite")+
     '</button><div class="lean-output" aria-live="polite" hidden></div></details></li>').join("")+'</ol>'+
-    (step.reflexive ? '<p class="rewrite-conclusion">'+learn("reflexivity")+'</p>' : '')+'</div>';
+    (step.reflexive ? '<p class="rewrite-conclusion">'+learn("reflexivity")+'</p>' : '')+'</details>';
 }
 
 function renderLeanSteps(body,proof) {
@@ -417,24 +444,30 @@ function renderLeanSteps(body,proof) {
   const current=theorem.steps[state.step];
   const count=theorem.steps.length;
   const overview=rsaDeclarations[theorem.name]?.[state.lang==="tr" ? 0 : 1];
-  const buttons='<button type="button" data-run-lean="declaration" class="small-button">'+learn("check")+"</button> ";
-  body.innerHTML='<p class="muted">'+prose(proof.locale[state.lang].sections[2])+'</p><div class="step-controls">'+
-    '<select class="select" id="theorem" aria-label="'+t("chooseTheorem")+'">'+proof.theorems.map((item,i)=>
+  const statement=theorem.code.split(":=",1)[0].trimEnd();
+  body.innerHTML='<div class="lean-workbench"><div class="lean-toolbar">'+
+    '<label for="theorem">'+t("chooseTheorem")+'</label><select class="select" id="theorem">'+proof.theorems.map((item,i)=>
       '<option value="'+i+'" '+(i===state.theorem?"selected":"")+'>'+esc(item.name)+"</option>").join("")+
-    "</select>"+buttons+"</div>"+(overview ? '<p class="declaration-overview">'+esc(overview)+'</p>' : '')+
-    '<details class="declaration-code" '+(current?"":"open")+'><summary>'+t("sourceCode")+" · "+esc(theorem.name)+"</summary>"+
-    codePanel(theorem.code, current?.line, theorem.line)+"</details>"+
-    (current ? '<div class="step-controls step-navigation"><button class="small-button" data-step="-1" '+(state.step===0?"disabled":"")+">"+t("previous")+
-      '</button><select class="select" id="lean-step" aria-label="'+learn("actions")+'">'+theorem.steps.map((step,i)=>
-        '<option value="'+i+'" '+(i===state.step?"selected":"")+'>'+(i+1)+" · "+esc(step.code.split("\n")[0].slice(0,76))+"</option>").join("")+
-      '</select><button class="small-button" data-step="1" '+(state.step+1===count?"disabled":"")+">"+t("next")+
+    '</select><a class="guide-link" href="'+route("guide")+'">'+learn("guide")+'</a></div>'+
+    (overview ? '<p class="declaration-overview">'+esc(overview)+'</p>' : '')+
+    '<details class="declaration-code" '+(current?"":"open")+'><summary>'+learn("declared")+'</summary>'+
+    codePanel(statement,0,theorem.line)+'<button type="button" data-run-lean="declaration" class="small-button">'+learn("check")+'</button>'+
+    '<div class="lean-output" data-declaration-output aria-live="polite" hidden></div>'+
+    '<details class="declaration-code"><summary>'+t("sourceCode")+'</summary>'+codePanel(theorem.code,current?.line,theorem.line)+'</details></details>'+
+    '<details class="module-overview"><summary>'+learn("wholeModule")+'</summary><p>'+prose(proof.locale[state.lang].sections[2])+'</p></details>'+
+    (current ? '<section class="lean-focus"><div class="step-controls step-navigation"><button type="button" class="small-button" data-step="-1" '+
+      (state.step===0?"disabled":"")+">"+t("previous")+'</button><select class="select" id="lean-step" aria-label="'+learn("actions")+'">'+theorem.steps.map((step,i)=>
+      '<option value="'+i+'" '+(i===state.step?"selected":"")+'>'+(i+1)+" · "+esc(step.code.split("\n")[0].slice(0,76))+"</option>").join("")+
+      '</select><button type="button" class="small-button" data-step="1" '+(state.step+1===count?"disabled":"")+">"+t("next")+
       '</button></div><p class="step-position">'+(state.step+1)+"/"+count+" · "+t("line")+" "+current.line+
-      '</p><pre class="step-tactic">'+esc(current.code)+'</pre><p>'+prose(tacticText(current,state.lang,theorem.name))+
-      (current.after==="no goals" && !current.reflexive ? " "+learn("noGoalDetail") : "")+'</p><div class="step-controls"><button class="button-primary" type="button" data-run-lean="step">'+
-      learn("runStep")+'</button><a class="guide-link" href="'+route("guide")+'">'+learn("readState")+"</a></div>" :
+      '</p><h2>'+learn("focus")+'</h2><p class="step-explanation">'+prose(tacticText(current,state.lang,theorem.name))+
+      (current.reflexive ? " "+learn("reflexivity") : "")+'</p>'+
+      '<details class="step-source"><summary>'+learn("stepCode")+'</summary><pre class="step-tactic">'+esc(current.code)+'</pre></details>'+
+      '<div class="step-preview">'+goalChange(current)+goalOutput(current)+'</div>'+
+      '<div class="step-controls"><button class="button-primary" type="button" data-run-lean="step">'+learn("runStep")+'</button></div></section>' :
       '<p class="muted">'+learn("term")+"</p>")+
-    '<div class="lean-output" aria-live="polite" hidden></div>'+
-    (current ? '<details class="recorded-goals" open><summary>'+learn("recorded")+"</summary>"+goalOutput(current)+"</details>"+rewriteDetails(current,theorem) : "");
+    '<div class="lean-output" data-step-output aria-live="polite" hidden></div>'+
+    (current ? rewriteDetails(current,theorem) : "")+'</div>';
   showMath(body);
   $("#theorem").addEventListener("change",event=>{
     state.theorem=Number(event.target.value);

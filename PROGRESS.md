@@ -69,3 +69,23 @@ kurallar ait oldukları satırda gösterilir. Yeniden yazma sonunda Lean
 eşitliği refleksiviteyle kapatırsa bunun açıklaması aynı satırdadır.
 Modüler RSA sayfasında dört bildirimin rolü, yeniden yazma kuralları ve
 sayısal örnek iki dilde açıklandı.
+
+## Haftalık çalışma konuları ve ispat incelemesi
+
+Week 1–14 için yerel 13 föyün ilk PDF sayfasındaki “Learn These Topics
+Really Well” sütunu sırayla denetlendi. Week 7 ve 8 aynı PDF’yi kullanır.
+[49 iki dilli çalışma notu](site/content/weekly_topics.tsv) gerekli
+kavramları, ispat fikirlerini ve ilgili envanter kimliklerini içerir.
+Baskı ve bölüm eşlemeleri [kaynak kaydında](docs/Kaynaklar.md) bulunur.
+Kavramsal notlar ve envanterdeki kısmi veya açık Lean kapsamı sitede
+ayrı ayrı okunabilir. Envanterde 19 doğrulanmış, 38 kısmi, 32 açık ve
+bir varsayım kaydı var.
+
+[60 modülün tamamı](site/content/proof_lessons.tsv) için ispat fikri ve
+matematiksel adımlar iki dilde yeniden yazıldı. Lean görünümü seçilen
+bildirimi, tek adımı ve değişen hedef ifadesini öne alır. Kaynak kodu,
+yerel bağlam ve alt dönüşümler açılabilir. Kod ve çalışma notları AI
+desteğiyle düzenlendi. WSL’de Lean 4.19.0 ile `lake build` başarılı oldu.
+Chromium’da her iki dilde 60 ispat sayfası, 130 bildirim ve 13 haftalık
+föy sayfası, ayrıca RSA’nın canlı çalıştırma akışı, haftalık PDF ve
+mobilde sabit terminal doğrulandı.

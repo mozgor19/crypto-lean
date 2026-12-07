@@ -242,3 +242,90 @@
   border-left: 2px solid var(--green);
   padding-left: 10px;
 }
+
+.topic-lessons {
+  display: grid;
+  gap: 13px;
+  max-width: 850px;
+}
+.topic-lessons article > p:last-child { margin-bottom: 0; }
+.topic-refs, .topic-scope { color: var(--muted); font-size: .83rem; }
+.topic-refs summary, .proof-topic-links a, .worked-detail summary { cursor: pointer; color: var(--green); }
+.topic-refs ul, .proof-topic-links ul { margin-bottom: 0; padding-left: 18px; }
+.topic-refs li + li { margin-top: 6px; }
+.topic-refs a { text-underline-offset: 3px; text-decoration: underline; }
+.topic-refs .status { margin-left: 3px; }
+.proof-statement {
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.proof-statement p:last-child { margin-bottom: 0; }
+.math-steps { gap: 12px; }
+.math-steps li { line-height: 1.68; padding-bottom: 8px; }
+.worked-detail {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.worked-detail summary { font-weight: 630; }
+.proof-layout:has(.lean-workbench) { grid-template-columns: minmax(0, 1fr); }
+.lean-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: center;
+}
+.lean-toolbar label { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); }
+.lean-toolbar select { font-family: var(--mono); }
+.lean-workbench summary { color: var(--green); cursor: pointer; }
+.lean-workbench .declaration-code { margin: 9px 0; }
+.declaration-code .small-button { margin-top: 8px; }
+.module-overview { margin: 8px 0; }
+.module-overview p { margin: 7px 0; }
+.step-source, .module-overview, .declaration-code { font-size: .86rem; }
+.lean-focus {
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--deep);
+  margin-top: 15px;
+  padding: clamp(12px, 2.4vw, 19px) !important;
+}
+.lean-focus .step-navigation { margin: 0 0 10px; }
+.lean-focus .step-position { margin: 0 0 7px; }
+.lean-focus .step-explanation { margin-bottom: 9px; }
+.step-preview { margin-top: 11px; }
+.step-preview .goal-change {
+  color: var(--muted);
+  font-size: .82rem;
+  margin: 0;
+}
+.step-preview .step-goals { margin-top: 6px; }
+.lean-workbench .step-goals section {
+  padding: 10px !important;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.goal-context { margin-top: 6px; font-size: .75rem; }
+.goal-context pre { margin-top: 5px; color: var(--muted); }
+.goal-target mark { background: var(--green-dark); color: var(--text); }
+.lean-keyword { color: #cfb9f5; font-weight: 650; }
+.lean-tactic { color: #b6e88b; }
+.lean-number { color: var(--gold); }
+.lean-comment { color: #9cae97; }
+button.button-primary:hover:not(:disabled) { color: #18230f; }
+.lean-workbench .rewrite-details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.lean-workbench .rewrite-details > summary { font-weight: 630; }
+@media (max-width: 560px) {
+  .top-inner { padding: 5px 10px; justify-content: space-between; }
+  .top-nav { order: 2; width: 100%; flex-wrap: wrap; }
+  .top-nav a { font-size: .75rem; }
+  .terminal-actions { flex-wrap: nowrap; }
+  .terminal-form { padding-block: 5px; }
+}

@@ -78,7 +78,9 @@ function search(query) {
   ].join(" "), query)).map(p => ({label:title(p), key:p.key, url:route("proof",p.id)}));
   const matchingInventory = inventory.filter(row => includes([row.id,row.tr,row.en,row.source].join(" "), query))
     .map(row => ({label:row[state.lang],key:row.id,url:route("inventory",row.id)}));
-  return [...matchingProofs, ...matchingInventory];
+  const matchingTopics = Object.entries(weeks).flatMap(([id,week])=>week.topics.filter(topic=>
+    includes(Object.values(topic.title).join(" "),query)).map(topic=>({label:topic.title[state.lang],key:studyWeekLabel(id),url:route("topics",id)})));
+  return [...matchingProofs, ...matchingInventory, ...matchingTopics];
 }
 
 function parseLocation() {
@@ -104,9 +106,9 @@ function renderFrame() {
   $("#brand-link").href = route();
   $("#skip").textContent = t("skip");
   $("#top-nav").setAttribute("aria-label", t("nav"));
-  $("#top-nav").innerHTML = ["library","inventory","guide"].map(key => {
-    const on = key === (["inventory","guide"].includes(state.page) ? state.page : "library");
-    const text = key === "guide" ? learn("guide") : t(key);
+  $("#top-nav").innerHTML = ["library","topics","inventory","guide"].map(key => {
+    const on = key === (["topics","inventory","guide"].includes(state.page) ? state.page : "library");
+    const text = key === "guide" ? learn("guide") : key === "topics" ? studyWord("nav") : t(key);
     return `<a href="${route(key === "library" ? "home" : key)}" ${on ? 'class="active" aria-current="page"' : ""}>${text}</a>`;
   }).join("");
   $("#languages").innerHTML = ["tr","en"].map(lang =>
@@ -210,8 +212,30 @@ function reader(proof) {
 }
 
 function codePanel(source, selected=0, firstLine=1) {
+  let comment = false;
+  const color = line => {
+    const tokens = /\/-|-\/|--.*$|#[a-z]+|[\p{L}_][\p{L}\p{N}_']*|\d[\d_]*/gu;
+    let result = "", offset = 0;
+    const span = (value, className) => `<span class="${className}">${esc(value)}</span>`;
+    for (const match of line.matchAll(tokens)) {
+      const token = match[0];
+      const between = line.slice(offset, match.index);
+      result += comment ? span(between,"lean-comment") : esc(between);
+      if (token === "/-") comment = true;
+      if (comment || token.startsWith("--")) result += span(token,"lean-comment");
+      else if (/^(?:import|namespace|section|end|variable|private|theorem|lemma|def|example|by|with|match|where|fun|let|have|show|in)$/.test(token) || token.startsWith("#")) {
+        result += span(token,"lean-keyword");
+      } else if (Object.hasOwn(tacticExplanations,token)) result += span(token,"lean-tactic");
+      else if (/^\d/.test(token)) result += span(token,"lean-number");
+      else result += esc(token);
+      if (token === "-/") comment = false;
+      offset = match.index + token.length;
+    }
+    const tail = line.slice(offset);
+    return result + (comment ? span(tail,"lean-comment") : esc(tail));
+  };
   return `<pre class="code-panel" tabindex="0"><code>${source.trimEnd().split("\n").map((line,i) =>
-    `<span class="code-row${i+firstLine===selected?" selected":""}"><span class="line-no" aria-hidden="true">${i+firstLine}</span>${esc(line)}</span>`
+    `<span class="code-row${i+firstLine===selected?" selected":""}"><span class="line-no" aria-hidden="true">${i+firstLine}</span><span class="code-text">${color(line)}</span></span>`
   ).join("")}</code></pre>`;
 }
 function renderReading(proof) {
@@ -243,7 +267,14 @@ function renderReading(proof) {
 
 function bindReader(proof) {
   for (const tab of document.querySelectorAll("[data-tab]")) {
-    tab.addEventListener("click", () => {state.tab = tab.dataset.tab; renderReading(proof);tab.focus();});
+    tab.addEventListener("click", () => {
+      state.tab = tab.dataset.tab;
+      renderReading(proof);
+      tab.focus({preventScroll:true});
+      if (terminalState.open && terminalState.pinned && matchMedia("(max-width: 560px)").matches) {
+        $("#reading-body").scrollIntoView({block:"start",behavior:"instant"});
+      }
+    });
     tab.addEventListener("keydown", event => {
       if (!["ArrowLeft","ArrowRight"].includes(event.key)) return;
       const tabs = Array.from(document.querySelectorAll("[data-tab]"));
@@ -309,9 +340,10 @@ function render() {
   else if (state.page === "search") view.innerHTML=searchView();
   else if (state.page === "inventory") {view.innerHTML=inventoryView();bindInventory();}
   else if (state.page === "guide") view.innerHTML=guideView();
+  else if (state.page === "topics") {view.innerHTML=topicsView(state.id);showMath(view);}
   else if (state.page === "home") view.innerHTML=home();
   else view.innerHTML=missing();
-  document.title = `${proof && state.page==="proof" ? title(proof) : state.page==="inventory" ? t("inventory") : state.page==="guide" ? learn("guide") : "COMP 443"} · CryptoLean`;
+  document.title = `${proof && state.page==="proof" ? title(proof) : state.page==="inventory" ? t("inventory") : state.page==="guide" ? learn("guide") : state.page==="topics" ? studyWord("title") : "COMP 443"} · CryptoLean`;
   if (!$("#terminal-form")) bindTerminal();
   refreshTerminalChrome();
 }
@@ -342,3 +374,11 @@ window.addEventListener("hashchange",()=>{
   }
 });
 render();
+
+const topbar = $(".topbar");
+if (globalThis.ResizeObserver) {
+  const headerObserver = new ResizeObserver(()=>{
+    document.documentElement.style.setProperty("--topbar-height",Math.ceil(topbar.getBoundingClientRect().height)+"px");
+  });
+  headerObserver.observe(topbar);
+}

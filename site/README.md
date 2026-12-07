@@ -40,7 +40,10 @@ göre ispat raporu, klasör ağacı, envanter, Lean kılavuzu veya toplu PDF se�
 Terminal komutları kütüphanenin dosya ağacını kullanır.
 
 Her ispat sayfasında ifade, varsayımlar, sıralı matematiksel gerekçe ve Lean
-açıklaması var. **Adımı çalıştır**, seçilen taktiğin öncesi ve sonrasındaki
+açıklaması var. **Konular** bölümü Week 1–14 föylerindeki “Learn These Topics
+Really Well” hedeflerini iki dilde açıklar ve ilgili Lean durumuyla envantere
+bağlar. **Lean adımları** seçilen taktiğin açıklamasını ve hedeflerini doğrudan
+gösterir. Kaynak kodu ve yerel varsayımlar açılabilir. **Adımı çalıştır**, seçilen taktiğin öncesi ve sonrasındaki
 hedefleri görmek için modülü asıl bağlamıyla yeniden işler.
 **Bildirimi denetle**, seçili bildirimin tipini ve aksiyomlarını gösterir.
 Terim ispatları da bu yolla denetlenebilir. **Modülü denetle** Lean
@@ -86,7 +89,10 @@ proof report, directory tree, inventory, Lean guide, or collected PDF based
 on the current page. Terminal commands operate on the library file tree.
 
 Every proof page includes the statement, assumptions, ordered mathematical
-reasoning, and a Lean explanation. **Run step** re-elaborates the module in
+reasoning, and a Lean explanation. **Topics** covers the Week 1–14 worksheet
+objectives under “Learn These Topics Really Well” and links to their related
+Lean statuses. **Lean steps** shows the selected tactic’s explanation and
+targets first. Source code and local assumptions can be expanded. **Run step** re-elaborates the module in
 its original context and displays the selected tactic’s goals before and after.
 **Check declaration** shows the selected declaration’s type and axioms,
 including for term proofs. **Check module** shows the output for the whole file.

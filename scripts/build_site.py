@@ -39,6 +39,21 @@ GROUPS = {
     "14": ("Bilineer eşlemeler", "Bilinear maps", "14 / PAIR"),
 }
 MASTERS = {"tr": "TopluRapor.pdf", "en": "CollectedReport_en.pdf"}
+WEEKS = {
+    "01": ("Week1.pdf", "Olasılık ve özel anahtarlı şifreleme", "Probability and private-key encryption"),
+    "02": ("Week2.pdf", "Kusursuz gizlilik", "Perfect secrecy"),
+    "03": ("Week3.pdf", "Hesaplamalı gizlilik", "Computational secrecy"),
+    "04": ("Week4.pdf", "Sözderastgelelik ve CPA", "Pseudorandomness and CPA"),
+    "05": ("Week5.pdf", "MAC, CCA ve özet fonksiyonları", "MACs, CCA, and hash functions"),
+    "06": ("Week6.pdf", "Tek yönlülük ve indirgemeler", "One-wayness and reductions"),
+    "07-08": ("Week7-8.pdf", "Sayı teorisi ve gruplar", "Number theory and groups"),
+    "09": ("Week9.pdf", "Anahtar yönetimi ve değişimi", "Key management and exchange"),
+    "10": ("Week10.pdf", "Açık anahtarlı şifreleme", "Public-key encryption"),
+    "11": ("Week11.pdf", "İmzalar ve açık anahtar altyapısı", "Signatures and PKI"),
+    "12": ("Week12.pdf", "Rastgele oracle modeli", "The random-oracle model"),
+    "13": ("Week13.pdf", "Goldwasser–Micali, Rabin ve Paillier", "Goldwasser–Micali, Rabin, and Paillier"),
+    "14": ("Week14.pdf", "Eliptik eğriler ve bilineer eşlemeler", "Elliptic curves and bilinear maps"),
+}
 
 
 def trace_steps(source, entries):
@@ -203,6 +218,22 @@ def inventory(proofs):
     return result
 
 
+def weekly_topics(rows):
+    weeks = {week: {"file": file, "tr": tr, "en": en, "topics": []}
+             for week, (file, tr, en) in WEEKS.items()}
+    ids = {row["id"] for row in rows}
+    for key, (references, title_tr, title_en, note_tr, note_en) in read_table("weekly_topics.tsv").items():
+        week, _, _ = key.partition(".")
+        links = references.split()
+        if not set(links) <= ids or not all((title_tr, title_en, note_tr, note_en)):
+            raise ValueError(f"Invalid weekly topic: {key}")
+        weeks[week]["topics"].append({"id": key, "refs": links, "title": {"tr": title_tr, "en": title_en},
+                                     "note": {"tr": note_tr, "en": note_en}})
+    if any(not week["topics"] for week in weeks.values()):
+        raise ValueError("Every worksheet needs a study guide.")
+    return weeks
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--skip-trace", action="store_true", help="Build without the optional Lean goal traces")
@@ -211,15 +242,22 @@ def main():
     if not proofs:
         raise SystemExit("No formalized proofs were found.")
     traces = gather_traces(proofs, options.skip_trace)
+    lessons = read_table("proof_lessons.tsv")
+    if set(lessons) != {path.parent.name for path in proofs}:
+        raise ValueError("Every proof module needs a bilingual walkthrough.")
     result = []
     for proof in proofs:
         slug = proof.parent.relative_to(ROOT / "CryptoLean").as_posix()
         rel = proof.relative_to(ROOT).as_posix()
         entry = {"id": slug, "name": proof.parent.name, "group": slug.split("/")[0][-2:],
                  "source": {}, "locale": {}, "tex": {}}
-        for language in LANGUAGES:
+        for i, language in enumerate(LANGUAGES):
             report = proof.with_name(f"Report_{language}.tex")
             key, content, axioms = read_report(report)
+            lesson = lessons[entry["name"]][i].split(" || ")
+            if len(lesson) < 3 or not all(lesson):
+                raise ValueError(f"Expected an introduction and multiple proof steps for {slug} ({language})")
+            content["lesson"] = lesson
             entry["key"] = key
             entry["locale"][language] = content
             entry["tex"][language] = report.read_text()
@@ -245,7 +283,7 @@ def main():
     math_scripts = ('<script defer src="katex/katex.min.js"></script>\n'
                     '  <script defer src="katex/auto-render.min.js"></script>') if KATEX else ""
     html = html.replace("<!-- MATH_STYLE -->", math_style).replace("<!-- MATH_SCRIPTS -->", math_scripts)
-    assets = ("style.css", "app.js", "learning.js", "terminal.js")
+    assets = ("style.css", "app.js", "learning.js", "terminal.js", "topics.js")
     for asset in assets:
         shutil.copyfile(SITE / asset, OUTPUT / asset)
     for pdf in MASTERS.values():
@@ -257,7 +295,7 @@ def main():
             shutil.copyfile(KATEX / "dist" / asset, dest / Path(asset).name)
         shutil.copytree(KATEX / "dist" / "fonts", dest / "fonts", dirs_exist_ok=True)
         shutil.copyfile(KATEX / "LICENSE", dest / "LICENSE")
-    data = {"proofs": result, "inventory": rows, "groups": GROUPS, "masters": MASTERS,
+    data = {"proofs": result, "inventory": rows, "weeks": weekly_topics(rows), "groups": GROUPS, "masters": MASTERS,
             "math": bool(KATEX)}
     write_if_changed(OUTPUT / "catalog.js", "globalThis.CRYPTO_LEAN = " + json.dumps(data, ensure_ascii=False) + ";\n")
     for asset in (*assets, "catalog.js"):
