@@ -48,11 +48,11 @@ TR/EN site 60 ispat sayfasını ve 90 envanter kaydını içerir. Lean 4.19.0 he
 
 Sağ terminal, sayfa gezinirken oturumunu korur. TR/EN takma yollar, Tab
 tamamlama, komut geçmişi, boru hatları ve anında PDF üretimi eklendi.
-Sayfa başına matematiksel ispat adımları, on çift dilli çözümlü örnek ve
+Sayfa başına matematiksel ispat adımları, on bir çift dilli çözümlü örnek ve
 Lean kılavuzu eklendi. 130 bildirimin her biri canlı Lean ile
-denetlenebilir. 56 modül için ayıklanan 1515 taktik kaydı, yerel sunucu
-üzerinden özgün ispat bağlamında yeniden çalıştırılabilir. Mevcut toplu
-raporlar ayrı sekmede açılır.
+denetlenebilir. 56 modülde 931 taktik ve taktiklerin altında 281 tekil
+yeniden yazma, yerel sunucu üzerinden özgün ispat bağlamında yeniden
+çalıştırılabilir. Mevcut toplu raporlar ayrı sekmede açılır.
 
 Site değişiklikleri WSL2’de Lean 4.19.0, Chromium/Playwright ve ReportLab
 4.5.1 ile sınandı. 130 bildirimin tamamı ayrı ayrı `#check` ve
@@ -63,3 +63,9 @@ betiklerini kapsar.
 Dar ekranda sabit terminalin ispat bağlantılarını örtmesi giderildi.
 360, 390 ve 800 piksel genişlikte, terminal açıkken ilk ve sonraki ispat
 bağlantıları Chromium ile sınandı.
+
+Lean’in sözdizimi kayıtları adım listesinden ayıklandı. `rw` altındaki
+kurallar ait oldukları satırda gösterilir. Yeniden yazma sonunda Lean
+eşitliği refleksiviteyle kapatırsa bunun açıklaması aynı satırdadır.
+Modüler RSA sayfasında dört bildirimin rolü, yeniden yazma kuralları ve
+sayısal örnek iki dilde açıklandı.

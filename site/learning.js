@@ -42,9 +42,16 @@ const learning = {
     "Lean bu kodu bildirimin içindeki yerel bağlamda değerlendirir. Önce ve sonra kutularında değişen ifadeyi ve kalan hedefleri izle.",
     "Lean evaluates this code in the declaration’s local context. Compare the changed expressions and remaining goals in the before and after panes.",
   ],
+  rewrites:["Bu satırdaki eşitlik dönüşümleri","Equality rewrites in this line"],
+  rewriteGoals:["Bu dönüşümün hedeflerini göster","Show goals for this rewrite"],
+  runRewrite:["Dönüşümü yeniden çalıştır","Rerun this rewrite"],
+  reflexivity:[
+    "Son dönüşümden sonra eşitliğin iki tarafı aynı ifadeye dönüştü. Lean hedefi özdeşlikle (rfl) kapattı.",
+    "After the last rewrite, both sides were definitionally equal. Lean closed the goal by reflexivity (rfl).",
+  ],
   noGoalDetail:[
-    "Bu adımın sonunda açık hedef kalmadı.",
-    "This step leaves no open goals.",
+    "Bu adımın odaklandığı hedef kapandı.",
+    "This step closes the goal in focus.",
   ],
 };
 const learn = (key,lang=state.lang)=>learning[key][lang==="tr" ? 0 : 1];
@@ -78,17 +85,95 @@ const tacticExplanations = {
   contradiction:["Mevcut hipotezler arasındaki çelişkiyle hedefi kapatır.","Close the goal using a contradiction among the available hypotheses."],
   assumption:["Hedefe uyan bir hipotezi yerel bağlamda arar.","Look for a local hypothesis that matches the goal."],
 };
-function tacticText(step,lang=state.lang) {
+
+const rsaExplanations = [
+  ["induction a", "Üs üzerinden tümevarım yapıyoruz. Üs 0 iken iki kuvvet de 1’dir. Bir sonraki üs için Lean, önceki üste ait kalan eşitliğini ih adıyla verir.",
+    "Induct on the exponent. At exponent 0, both powers are 1. In the successor case, Lean names the equality for the previous exponent ih."],
+  ["rfl", "Başlangıç durumunda x⁰ ve y⁰ ikisi de 1’e hesaplanır. Hedef, 1’in m ile bölümünden kalanın kendisine eşit olduğunu söyler.",
+    "In the base case, x⁰ and y⁰ both reduce to 1. The goal says that the remainder of 1 modulo m equals itself."],
+  ["rw [Nat.pow_succ, Nat.pow_succ", "Bir sonraki üs durumunda iki kuvveti de çarpıma aç. Çarpanları ayrı ayrı mod m’ye indir. Önceki üs için ih, tabanlar için same ile soldaki iki kalanı sağdakilere dönüştür.",
+    "In the successor case, expand both powers as products. Reduce each factor modulo m. Use ih for the powers with the previous exponent and same for the bases to turn the two factors on the left into those on the right."],
+  ["Nat.pow_succ", "Bir sonraki üssü çarpım olarak açar. Söz konusu taban z ise z^(a+1) yerine z^a · z yazılır.",
+    "Expand the successor power as a product. For a base z, replace z^(a+1) with z^a · z."],
+  ["Nat.mul_mod (x ^ a) x", "Soldaki çarpımın kalanını hesaplamak için önce x^a ve x’in kalanlarını al. Çarp ve sonucu bir kez daha mod m’ye indir.",
+    "To take the remainder of the left product, take the remainders of x^a and x first. Multiply them and reduce the result modulo m again."],
+  ["Nat.mul_mod (y ^ a) y", "Aynı çarpım kuralını sağdaki y^a · y ifadesine uygula. Artık iki tarafta da karşılaştırılabilecek ayrı çarpanlar var.",
+    "Apply the same product rule to y^a · y on the right. Both sides now have separate factors to compare."],
+  ["Nat.mul_mod value", "Çarpanları ayrı ayrı mod m’ye indir. Böylece dönemden gelen çarpanın kalanı hperiod ile değiştirilebilir.",
+    "Reduce each factor modulo m so that hperiod can replace the remainder of the factor supplied by the period."],
+  ["ih", "Tümevarım hipotezi x^a ve y^a’nın mod m’de aynı kalana sahip olduğunu söyler. Soldaki x^a mod m yerine y^a mod m yazılır.",
+    "The induction hypothesis says that x^a and y^a have the same remainder modulo m. Replace x^a mod m on the left with y^a mod m."],
+  ["same", "Başlangıç varsayımı x mod m = y mod m ile soldaki son farklı çarpanı değiştir. Sonuçta eşitliğin her iki tarafında aynı çarpım kalır.",
+    "Use the initial assumption x mod m = y mod m to replace the last differing factor on the left. Both sides now contain the same product."],
+  ["have hpow", "Şifreli metnin tabanı value^e mod m ile value^e aynı kalana sahip. Önceki üslü kongrüans lemması, her ikisinin d. kuvvetinin de mod m’de aynı kaldığını verir.",
+    "The ciphertext base value^e mod m and value^e have the same remainder. The preceding congruence lemma shows that their dth powers still agree modulo m."],
+  ["rw [hpow", "İçteki mod işlemini hpow ile kaldır ve iç içe üsleri e · d olarak birleştir. Üs bağıntısını yerleştirip ifadeyi value ile dönem çarpanının çarpımına ayır.",
+    "Use hpow to remove the inner remainder, then combine the nested exponents into e · d. Substitute the exponent relation and factor the expression into value times the period contribution."],
+  ["hpow", "hpow, mod m altında içteki kalanı kaldırmaya izin verir. Böylece (value^e mod m)^d yerine (value^e)^d kullanabiliriz.",
+    "Use hpow to remove the inner remainder under the outer modulo m. This replaces (value^e mod m)^d with (value^e)^d."],
+  ["← Nat.pow_mul", "İç içe iki kuvveti tek kuvvette birleştir. (value^e)^d, value^(e · d) olur.",
+    "Combine the two nested powers. (value^e)^d becomes value^(e · d)."],
+  ["inverse", "Verilen anahtar üssü bağıntısıyla e · d yerine 1 + q · order yaz.",
+    "Use the given exponent relation to replace e · d with 1 + q · order."],
+  ["Nat.pow_add", "Üslerin toplamını çarpıma ayır. value^(1+q · order) ifadesi value^1 · value^(q · order) olur.",
+    "Split the sum in the exponent into a product. The expression value^(1+q · order) becomes value^1 · value^(q · order)."],
+  ["Nat.pow_one", "İlk çarpan value^1 sadeleşerek value olur.",
+    "The first factor value^1 simplifies to value."],
+  ["Nat.pow_mul'", "Üs çarpımını iç içe kuvvet olarak yaz. Böylece value^order görünür ve dönem varsayımı uygulanabilir.",
+    "Write the product in the exponent as nested powers. This exposes value^order so that the period assumption can be applied."],
+  ["have hperiod", "Dönem varsayımı value^order ile 1’in mod m’de eşit olduğunu söyler. Bu eşitlik q. kuvvete taşınır.",
+    "The period assumption equates value^order and 1 modulo m. Lift this equality to the qth powers."],
+  ["hperiod", "Dönem çarpanı (value^order)^q yerine mod m’de aynı kalanı veren 1^q yaz.",
+    "Replace the period contribution (value^order)^q with 1^q, which has the same remainder modulo m."],
+  ["Nat.one_pow", "1’in her doğal sayı kuvveti 1’dir.",
+    "Every natural-number power of 1 is 1."],
+  ["Nat.mod_eq_of_lt modulus", "Modül 1’den büyük olduğu için 1’in mod m’deki kalanı 1’dir.",
+    "The modulus is greater than 1, so the remainder of 1 modulo m is 1."],
+  ["simp [Nat.mod_eq_of_lt reduced]", "1 ile çarpım kaybolur. value < m olduğundan value zaten mod m’deki kendi kalanı ve eşitlik kapanır.",
+    "Multiplication by 1 disappears. Since value < m, value is already its own remainder modulo m, which closes the equality."],
+  ["by_cases h : a % p = 0", "Mod p’deki mesaj kalanı sıfırsa pozitif e ve d üsleri onu sıfır tutar. Kalan sıfır değilse dönem, Fermat varsayımından gelir.",
+    "If the message remainder modulo p is zero, the positive powers e and d keep it zero. Otherwise the Fermat hypothesis supplies the period."],
+  ["have atP", "Şifre çözmenin mod p’de doğru kalanı verdiğini yerel lemma ile ispatla.",
+    "Use the local lemma to show that decryption has the right remainder modulo p."],
+  ["have atQ", "Aynı yerel lemma ile şifre çözmenin mod q’da doğru kalanı verdiğini ispatla.",
+    "Use the same local lemma to show that decryption has the right remainder modulo q."],
+  ["have result := (crt_same_remainder", "Mod p ve mod q eşitliklerini birleştir. p ve q aralarında asal olduğu için iki sayı mod p · q’da aynı kalana sahiptir.",
+    "Combine the equalities modulo p and modulo q. Since p and q are coprime, the two numbers have the same remainder modulo p · q."],
+];
+
+const rsaDeclarations = {
+  modular_power_congr:[
+    "Modüler üs alma aynı kalanı korur. Burada m modül, a üs, same ise x ve y’nin aynı kalana sahip olduğu varsayımıdır.",
+    "Exponentiation respects equal remainders. Here m is the modulus, a is the exponent, and same says that x and y have the same remainder.",
+  ],
+  rsa_modular_correct:[
+    "Bu teorem tek bir modülde çözmeyi ispatlar. Lean kodunda value mesaj, m modül ve order mesaj kuvvetinin 1 verdiği dönemdir.",
+    "This theorem proves decryption for a single modulus. In the Lean code, value is the message, m is the modulus, and order is a period at which the message power has remainder 1.",
+  ],
+  rsa_local_remainder:[
+    "Şifreli metin mod n ile hesaplanmış olsa da p, n’yi böldüğü için çözme işlemini mod p’de inceleyebiliriz. Sıfır kalanı ve Fermat varsayımının devreye girdiği sıfır olmayan kalanı ayrı ele alırız.",
+    "The ciphertext was computed modulo n. Because p divides n, we can study its decryption modulo p. The zero remainder and the nonzero remainder covered by the Fermat hypothesis are handled separately.",
+  ],
+  rsa_all_residues_crt:[
+    "Çözme sonucunu ve ilk mesajı mod p ile mod q’da karşılaştır. İki ayrı eşitlik ve p ile q’nun aralarında asal oluşu, mod p · q’da eşitliği verir.",
+    "Compare the decrypted result and the original message modulo p and modulo q. The two equalities and coprimality of p and q give equality modulo p · q.",
+  ],
+};
+
+function tacticText(step,lang=state.lang,theorem="") {
   const code=step.code.trim();
-  if (code==="]") return lang==="tr" ?
-    "Yeniden yazma listesi burada biter. Kalan eşitlik tanımsal olarak doğruysa Lean hedefi kapatır." :
-    "The rewrite list ends here. Lean closes the remaining equality if its two sides are definitionally equal.";
   if (/^(?:\||case\b)/.test(code)) return lang==="tr" ?
     "Belirtilen dala odaklanır. Bu dalın yerel değişkenleri ve varsa tümevarım hipotezi hedefin üzerinde görünür." :
     "Focus on the named branch. Its local variables and any induction hypothesis appear above the goal.";
-  if (step.kind==="null") return lang==="tr" ?
-    "Bu, yeniden yazma listesindeki tek bir kuralın sonucudur. Hedefte değişen alt ifadeyi karşılaştır." :
-    "This is the result of one rule in the rewrite list. Compare the subexpression that changes in the goal.";
+  const rsa = theorem.startsWith("rsa_") || theorem==="modular_power_congr";
+  const descriptions = rsa
+    ? rsaExplanations.find(([prefix])=>code.startsWith(prefix))
+    : undefined;
+  if (descriptions) return descriptions[lang==="tr" ? 1 : 2];
+  if (step.kind==="null") {
+    return lang==="tr" ? "Bu kural hedefteki eşit ifadenin yerine diğerini yazar. Aşağıdaki hedeflerde değişen kısmı görebilirsin." :
+      "This rule replaces an expression in the goal with its equal. Compare the changed part of the target below.";
+  }
   const verb=code.match(/^(?:·\s*)?([A-Za-z_]+)/)?.[1];
   return tacticExplanations[verb]?.[lang==="tr" ? 0 : 1] ?? learn("fallback",lang);
 }
@@ -132,8 +217,13 @@ function proofText(proof,lang,walkthrough) {
       parts.push(theorem.name,theorem.code);
       if (!theorem.steps.length) parts.push(learn("term",lang));
       for (const [i,step] of theorem.steps.entries()) {
-        parts.push((i+1)+". "+step.code,tacticText(step,lang),
+        parts.push((i+1)+". "+step.code,tacticText(step,lang,theorem.name),
           strings[lang].before+"\n"+step.before, strings[lang].after+"\n"+step.after);
+        for (const [j,rewrite] of (step.rewrites ?? []).entries()) {
+          parts.push((i+1)+"."+(j+1)+" "+rewrite.code,tacticText(rewrite,lang,theorem.name),
+            strings[lang].before+"\n"+rewrite.before,strings[lang].after+"\n"+rewrite.after);
+        }
+        if (step.reflexive) parts.push(learn("reflexivity",lang));
       }
     }
   }
@@ -242,6 +332,17 @@ const workedExamples = {
      String.raw`Expand the cube in the second argument. Each factor \(e(g,h^3)\) contributes three copies of \(v\). Two groups of three give \(v^6\).`,
      String.raw`For general \(a,b\), the first induction gives \(a\) factors \(e(g,h^b)\), and the second gives \(b\) copies of \(v\) in each factor. An exponent of zero gives the identity in that argument. The total exponent is \(ab\).`],
   ],
+
+  RsaDogruluk:[
+    [String.raw`İlk lemma şu soruyu cevaplar. \(x\) ve \(y\) mod \(m\)'de aynı kalana sahipse, \(a\). kuvvetleri de aynı kalana mı sahiptir? Örneğin \(8\bmod5=3\bmod5=3\) ve \(8^2\bmod5=3^2\bmod5=4\).`,
+     String.raw`Tümevarımın sonraki adımında \(x^{a+1}=x^a x\) ve \(y^{a+1}=y^a y\) olarak açılır. Çarpımda önce her çarpanı mod \(m\)'ye indir. \(x^a\bmod m\) yerine \(y^a\bmod m\) yazmak için tümevarım hipotezini, \(x\bmod m\) yerine \(y\bmod m\) yazmak için başlangıç varsayımını kullan. İki taraf aynı olur.`,
+     String.raw`RSA’da aynı lemma \((v^e\bmod N)^d\) ile \(v^{ed}\)'nin mod \(N\)'de aynı kaldığını verir. \(ed=1+qt\) olduğundan \(v^{ed}=v(v^t)^q\). Dönem varsayımı \(v^t\bmod N=1\), ikinci çarpanı mod \(N\)'de 1 yapar.`,
+     String.raw`\(N=55\), \(e=3\), \(d=27\), \(v=15\) örneğinde şifreli metin \(15^3\bmod55=20\)'dir. Çözme sonucu mod 5’te 0, mod 11’de \(9^{27}\bmod11=4\) verir. Bu iki kalanı taşıyan \(0\le v<55\) aralığındaki tek sayı 15’tir.`],
+    [String.raw`The first lemma asks whether equal remainders of \(x\) and \(y\) modulo \(m\) stay equal when both bases are raised to the same power \(a\). For example, \(8\bmod5=3\bmod5=3\) and \(8^2\bmod5=3^2\bmod5=4\).`,
+     String.raw`In the successor case, expand \(x^{a+1}=x^a x\) and \(y^{a+1}=y^a y\). Reduce each factor modulo \(m\) first. Use the induction hypothesis to replace \(x^a\bmod m\) with \(y^a\bmod m\), and the original assumption to replace \(x\bmod m\) with \(y\bmod m\). The two sides then agree.`,
+     String.raw`In RSA the same lemma equates the remainders of \((v^e\bmod N)^d\) and \(v^{ed}\). Since \(ed=1+qt\), write \(v^{ed}=v(v^t)^q\). The period hypothesis \(v^t\bmod N=1\) makes the second factor equal to 1 modulo \(N\).`,
+     String.raw`For \(N=55\), \(e=3\), \(d=27\), and \(v=15\), the ciphertext is \(15^3\bmod55=20\). Decryption gives 0 modulo 5 and \(9^{27}\bmod11=4\). The unique value in \(0\le v<55\) with those remainders is 15.`],
+  ],
   OracleTabloSayimi:[
     [String.raw`Yanıt kümesi \(\{0,1\}\) ve giriş sayısı üç olsun. İkinci girişin yanıtı \(1\) biliniyorsa ilk ve son giriş serbesttir. Olası tablolar \((0,1,0),(0,1,1),(1,1,0),(1,1,1)\) olur.`,
      String.raw`Genel tabloda her sabit giriş bir seçim, her serbest giriş \(N\) seçim verir. Çarpım kuralıyla \(f\) serbest giriş için \(N^f\) tablo vardır. Lean aynı çarpımı liste üzerinde tümevarımla kurar.`,
@@ -277,18 +378,19 @@ function goalOutput(step) {
 }
 
 function proofRunner(container,proof,theorem) {
-  const output=container.querySelector(".lean-output");
   const buttons=[...container.querySelectorAll("[data-run-lean]")];
   for (const button of buttons) button.addEventListener("click",async()=>{
+    const mode=button.dataset.runLean;
+    const rewrite=mode==="rewrite" ? Number(button.dataset.rewriteIndex) : null;
+    const output=button.closest(".rewrite-item")?.querySelector(".lean-output") ?? container.querySelector(".lean-output");
     for (const control of buttons) control.disabled=true;
     output.hidden=false;
     output.textContent=learn("working");
-    const mode=button.dataset.runLean;
     try {
       const result=await localRequest("lean",{id:proof.id,lang:state.lang,
-        declaration:mode==="module" ? null : theorem.name,step:mode==="step" ? state.step : null});
+        declaration:mode==="module" ? null : theorem.name,step:["step","rewrite"].includes(mode) ? state.step : null});
       if (result.step) {
-        output.innerHTML="<h3>"+learn("fresh")+"</h3>"+goalOutput(result.step);
+        output.innerHTML="<h3>"+learn("fresh")+"</h3>"+goalOutput(rewrite===null ? result.step : result.step.rewrites[rewrite]);
       } else {
         output.innerHTML="<h3>"+learn("fresh")+"</h3><pre>"+esc(result.output || tt(result.ok ? "done" : "localError"))+"</pre>";
       }
@@ -300,15 +402,26 @@ function proofRunner(container,proof,theorem) {
   });
 }
 
+function rewriteDetails(step,theorem) {
+  if (!step.rewrites?.length) return "";
+  return '<div class="rewrite-details"><h3>'+learn("rewrites")+'</h3><ol>'+step.rewrites.map((item,i)=>
+    '<li class="rewrite-item"><code>'+esc(item.code)+'</code><p>'+prose(tacticText(item,state.lang,theorem.name))+
+    '</p><details><summary>'+learn("rewriteGoals")+'</summary>'+goalOutput(item)+
+    '<button class="small-button" type="button" data-run-lean="rewrite" data-rewrite-index="'+i+'">'+learn("runRewrite")+
+    '</button><div class="lean-output" aria-live="polite" hidden></div></details></li>').join("")+'</ol>'+
+    (step.reflexive ? '<p class="rewrite-conclusion">'+learn("reflexivity")+'</p>' : '')+'</div>';
+}
+
 function renderLeanSteps(body,proof) {
   const theorem=proof.theorems[state.theorem];
   const current=theorem.steps[state.step];
   const count=theorem.steps.length;
+  const overview=rsaDeclarations[theorem.name]?.[state.lang==="tr" ? 0 : 1];
   const buttons='<button type="button" data-run-lean="declaration" class="small-button">'+learn("check")+"</button> ";
   body.innerHTML='<p class="muted">'+prose(proof.locale[state.lang].sections[2])+'</p><div class="step-controls">'+
     '<select class="select" id="theorem" aria-label="'+t("chooseTheorem")+'">'+proof.theorems.map((item,i)=>
       '<option value="'+i+'" '+(i===state.theorem?"selected":"")+'>'+esc(item.name)+"</option>").join("")+
-    "</select>"+buttons+"</div>"+
+    "</select>"+buttons+"</div>"+(overview ? '<p class="declaration-overview">'+esc(overview)+'</p>' : '')+
     '<details class="declaration-code" '+(current?"":"open")+'><summary>'+t("sourceCode")+" · "+esc(theorem.name)+"</summary>"+
     codePanel(theorem.code, current?.line, theorem.line)+"</details>"+
     (current ? '<div class="step-controls step-navigation"><button class="small-button" data-step="-1" '+(state.step===0?"disabled":"")+">"+t("previous")+
@@ -316,12 +429,12 @@ function renderLeanSteps(body,proof) {
         '<option value="'+i+'" '+(i===state.step?"selected":"")+'>'+(i+1)+" · "+esc(step.code.split("\n")[0].slice(0,76))+"</option>").join("")+
       '</select><button class="small-button" data-step="1" '+(state.step+1===count?"disabled":"")+">"+t("next")+
       '</button></div><p class="step-position">'+(state.step+1)+"/"+count+" · "+t("line")+" "+current.line+
-      '</p><pre class="step-tactic">'+esc(current.code)+'</pre><p>'+esc(tacticText(current))+
-      (current.after==="no goals" ? " "+learn("noGoalDetail") : "")+'</p><div class="step-controls"><button class="button-primary" type="button" data-run-lean="step">'+
+      '</p><pre class="step-tactic">'+esc(current.code)+'</pre><p>'+prose(tacticText(current,state.lang,theorem.name))+
+      (current.after==="no goals" && !current.reflexive ? " "+learn("noGoalDetail") : "")+'</p><div class="step-controls"><button class="button-primary" type="button" data-run-lean="step">'+
       learn("runStep")+'</button><a class="guide-link" href="'+route("guide")+'">'+learn("readState")+"</a></div>" :
       '<p class="muted">'+learn("term")+"</p>")+
     '<div class="lean-output" aria-live="polite" hidden></div>'+
-    (current ? '<details class="recorded-goals" open><summary>'+learn("recorded")+"</summary>"+goalOutput(current)+"</details>" : "");
+    (current ? '<details class="recorded-goals" open><summary>'+learn("recorded")+"</summary>"+goalOutput(current)+"</details>"+rewriteDetails(current,theorem) : "");
   showMath(body);
   $("#theorem").addEventListener("change",event=>{
     state.theorem=Number(event.target.value);

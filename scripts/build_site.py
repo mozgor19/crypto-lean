@@ -58,12 +58,15 @@ def trace_steps(source, entries):
         declarations.append({"name": match[1], "line": start, "endLine": stop,
                              "code": "\n".join(lines[start - 1:stop]), "steps": []})
     seen = set()
+    branches = {}
+    rewrite = None
+    rewrite_range = None
     for entry in entries:
         if entry.get("command"):
             continue
         kind = entry["kind"]
         if kind.startswith("Lean.Parser.Tactic.tacticSeq") or kind in {
-            "by", "Lean.Parser.Term.byTactic", "Lean.cdotTk", "«<;>»", "Lean.calcSteps",
+            "by", "Lean.Parser.Term.byTactic", "Lean.cdot", "Lean.cdotTk", "«<;>»", "Lean.calcSteps",
         }:
             continue
         start, stop = entry["line"], entry["endLine"]
@@ -76,13 +79,38 @@ def trace_steps(source, entries):
         if not tactic or tactic == "by" or (tactic.startswith("by\n")):
             continue
         before, after = entry["before"].strip(), entry["after"].strip()
+        position = (start, entry["column"])
+        finish = (stop, entry["endColumn"])
         fingerprint = (start, entry["column"], tactic, before, after)
         if fingerprint in seen:
             continue
         seen.add(fingerprint)
         owner = next((d for d in reversed(declarations) if d["line"] <= start <= d["endLine"]), None)
-        if owner is not None:
-            owner["steps"].append({"line": start, "code": tactic, "kind": kind, "before": before, "after": after})
+        if owner is None:
+            continue
+        step = {"line": start, "code": tactic, "kind": kind, "before": before, "after": after}
+        if kind == "Lean.Parser.Tactic.rwSeq":
+            step["rewrites"] = []
+            rewrite, rewrite_range = step, (position, finish)
+        elif kind in {"null", "«]»"}:
+            if rewrite_range and rewrite_range[0] < position and finish <= rewrite_range[1]:
+                if kind == "null":
+                    step["code"] = tactic.removesuffix(",").rstrip()
+                    rewrite["rewrites"].append(step)
+                elif before != "no goals" and after == "no goals":
+                    rewrite["reflexive"] = True
+            continue
+        elif kind in {"Lean.Parser.Tactic.induction", "Lean.Parser.Tactic.cases"}:
+            # Lean can report both the whole branch block and the split into open goals.
+            branch = branches.get(position)
+            if branch is not None:
+                if branch["after"] == "no goals" and after != "no goals":
+                    branch.update(before=before, after=after)
+                continue
+            if any(line.lstrip().startswith("|") for line in tactic.splitlines()[1:]):
+                step["code"] = tactic.splitlines()[0]
+            branches[position] = step
+        owner["steps"].append(step)
     return declarations
 
 

@@ -230,3 +230,15 @@
   .top-nav { order: 2; width: 100%; }
   .top-nav a { padding: 4px 6px; }
 }
+
+.rewrite-details { margin-top: 18px; }
+.declaration-overview { margin: 12px 0 0; }
+.rewrite-details h3 { font-size: 1rem; margin-bottom: 10px; }
+.rewrite-details ol { display: grid; gap: 8px; }
+.rewrite-item::marker { color: var(--green); }
+.rewrite-item > p { margin: 3px 0; }
+.rewrite-item summary { color: var(--muted); cursor: pointer; font-size: .84rem; }
+.rewrite-conclusion {
+  border-left: 2px solid var(--green);
+  padding-left: 10px;
+}
