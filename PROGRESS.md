@@ -59,3 +59,7 @@ Site değişiklikleri WSL2’de Lean 4.19.0, Chromium/Playwright ve ReportLab
 `#print axioms` ile yeniden denetlendi. AI katkısı terminal ve sunucu
 uygulamasını, iki dilli örnek ve kılavuz metinlerini ve doğrulama
 betiklerini kapsar.
+
+Dar ekranda sabit terminalin ispat bağlantılarını örtmesi giderildi.
+360, 390 ve 800 piksel genişlikte, terminal açıkken ilk ve sonraki ispat
+bağlantıları Chromium ile sınandı.

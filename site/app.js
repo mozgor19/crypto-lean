@@ -335,6 +335,10 @@ document.addEventListener("keydown",event=>{
 $("#skip").addEventListener("click",event=>{event.preventDefault();$("#main-content").focus();});
 window.addEventListener("hashchange",()=>{
   render();
-  if (!(state.page==="inventory" && state.id)) window.scrollTo({top:0,behavior:"instant"});
+  if (!(state.page==="inventory" && state.id)) {
+    const options = {top:0,behavior:"instant"};
+    window.scrollTo(options);
+    $(".layout").scrollTo(options);
+  }
 });
 render();

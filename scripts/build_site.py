@@ -216,9 +216,9 @@ def main():
     math_style = '<link rel="stylesheet" href="katex/katex.min.css">' if KATEX else ""
     math_scripts = ('<script defer src="katex/katex.min.js"></script>\n'
                     '  <script defer src="katex/auto-render.min.js"></script>') if KATEX else ""
-    write_if_changed(OUTPUT / "index.html", html.replace("<!-- MATH_STYLE -->", math_style)
-                     .replace("<!-- MATH_SCRIPTS -->", math_scripts))
-    for asset in ("style.css", "app.js", "learning.js", "terminal.js"):
+    html = html.replace("<!-- MATH_STYLE -->", math_style).replace("<!-- MATH_SCRIPTS -->", math_scripts)
+    assets = ("style.css", "app.js", "learning.js", "terminal.js")
+    for asset in assets:
         shutil.copyfile(SITE / asset, OUTPUT / asset)
     for pdf in MASTERS.values():
         shutil.copyfile(ROOT / "docs" / pdf, OUTPUT / pdf)
@@ -232,6 +232,10 @@ def main():
     data = {"proofs": result, "inventory": rows, "groups": GROUPS, "masters": MASTERS,
             "math": bool(KATEX)}
     write_if_changed(OUTPUT / "catalog.js", "globalThis.CRYPTO_LEAN = " + json.dumps(data, ensure_ascii=False) + ";\n")
+    for asset in (*assets, "catalog.js"):
+        version = hashlib.sha256((OUTPUT / asset).read_bytes()).hexdigest()[:12]
+        html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
+    write_if_changed(OUTPUT / "index.html", html)
     print(f"{len(result)} proofs, {len(rows)} inventory records, {sum(bool(p['theorems'] and any(t['steps'] for t in p['theorems'])) for p in result)} with Lean traces. {OUTPUT / 'index.html'}")
 
 

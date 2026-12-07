@@ -15,7 +15,7 @@ Bu açılış biçiminde derlemede kaydedilen hedefler ve mevcut PDF’ler kulla
 
 Masaüstünde terminal sağda açılır. **Sabitlemeyi kaldır** terminali sayfanın
 akışına alır. **Kapat** gizler ve **Terminal** yeniden açar. Küçük ekranda
-terminali **Terminal** düğmesiyle açabilirsin. Sayfa gezinirken terminalin
+terminal sağ alta sabitlenir ve ispat alanı üstünde bağımsız kayar. Sayfa gezinirken terminalin
 çalışma klasörü ve oturum geçmişi korunur. Tab komut ve yol tamamlar.
 `lang tr` ve `lang en` sayfayı, yardımı ve görünen yolları birlikte değiştirir.
 Her iki dilin yol takma adları geçerlidir.
@@ -60,8 +60,8 @@ built site by opening `build/site/index.html` directly and use its recorded
 goals and existing PDFs.
 
 On desktop the terminal opens on the right. **Unpin** places it in the page flow.
-**Close** hides it and **Terminal** reopens it. On small displays open the panel
-with **Terminal**. Page navigation preserves the working directory and session
+**Close** hides it and **Terminal** reopens it. On small displays the panel docks
+at the bottom right and the proof area scrolls above it. Page navigation preserves the working directory and session
 history. Use Tab to complete commands and paths. `lang tr` and `lang en`
 change the page, help, and displayed paths together. Path aliases in either
 language work in both interfaces.

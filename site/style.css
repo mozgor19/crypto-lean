@@ -196,9 +196,26 @@
   .terminal-docked .rings { scale: .75; }
 }
 @media (max-width: 999px) {
+  .terminal-docked {
+    --compact-terminal-height: min(40dvh, 350px);
+    --reader-height: calc(100dvh - var(--topbar-height) - var(--compact-terminal-height));
+  }
+  .terminal-docked .layout {
+    min-height: 0;
+    max-height: var(--reader-height);
+    overflow-y: auto;
+    scroll-padding-top: 12px;
+  }
+  .terminal-docked .sidebar {
+    top: 0;
+    max-height: var(--reader-height);
+  }
   .terminal-docked .terminal {
-    width: min(425px, calc(100% - 12px));
-    box-shadow: -12px 0 36px #0009;
+    top: auto;
+    width: min(560px, 100%);
+    height: var(--compact-terminal-height);
+    border-top: 1px solid #556c43;
+    box-shadow: 0 -8px 22px #0005;
   }
 }
 @media (max-width: 600px) {
