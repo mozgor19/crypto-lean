@@ -10,6 +10,11 @@ private partial def collect (tree : InfoTree) (ctx? : Option ContextInfo := none
   | .node info children =>
     let mut result := steps
     if let some ctx := ctx? then
+      if let .ofCommandInfo command := info then
+        if let (some start, some stop) := (command.stx.getPos? true, command.stx.getTailPos? true) then
+          result := result.push <| Json.mkObj [
+            ("command", toJson true), ("line", toJson (ctx.fileMap.toPosition start).line),
+            ("endLine", toJson (ctx.fileMap.toPosition stop).line)]
       if let .ofTacticInfo tactic := info then
         if let (some start, some stop) := (tactic.stx.getPos? true, tactic.stx.getTailPos? true) then
           let pos := ctx.fileMap.toPosition start
@@ -19,6 +24,7 @@ private partial def collect (tree : InfoTree) (ctx? : Option ContextInfo := none
           result := result.push <| Json.mkObj [
             ("line", toJson pos.line), ("column", toJson pos.column),
             ("endLine", toJson finish.line), ("endColumn", toJson finish.column),
+            ("kind", toJson tactic.stx.getKind.toString),
             ("before", toJson before.pretty), ("after", toJson after.pretty)]
     for child in children do
       result ← collect child (info.updateContext? ctx?) result

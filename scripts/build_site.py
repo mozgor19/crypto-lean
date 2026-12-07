@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import unicodedata
 
 from localization import LANGUAGES, ROOT, SECTION, SOURCE, read_table, sources_en, write_if_changed
 
@@ -43,12 +44,28 @@ MASTERS = {"tr": "TopluRapor.pdf", "en": "CollectedReport_en.pdf"}
 def trace_steps(source, entries):
     """Map Lean's source ranges to named declarations and keep distinct user-facing states."""
     lines = source.splitlines()
-    declarations = [
-        {"name": match[1], "line": source.count("\n", 0, match.start()) + 1, "steps": []}
-        for match in THEOREM.finditer(source)
-    ]
+    commands = {}
+    for entry in entries:
+        if entry.get("command"):
+            line = entry["line"]
+            commands[line] = max(commands.get(line, line), entry["endLine"])
+    declarations = []
+    for match in THEOREM.finditer(source):
+        start = source.count("\n", 0, match.start()) + 1
+        stop = next((last for first, last in commands.items() if first <= start <= last), None)
+        if stop is None:
+            stop = next((i for i in range(start, len(lines)) if lines[i] and not lines[i][0].isspace()), len(lines))
+        declarations.append({"name": match[1], "line": start, "endLine": stop,
+                             "code": "\n".join(lines[start - 1:stop]), "steps": []})
     seen = set()
     for entry in entries:
+        if entry.get("command"):
+            continue
+        kind = entry["kind"]
+        if kind.startswith("Lean.Parser.Tactic.tacticSeq") or kind in {
+            "by", "Lean.Parser.Term.byTactic", "Lean.cdotTk", "«<;>»", "Lean.calcSteps",
+        }:
+            continue
         start, stop = entry["line"], entry["endLine"]
         if not 1 <= start <= stop <= len(lines):
             continue
@@ -63,10 +80,15 @@ def trace_steps(source, entries):
         if fingerprint in seen:
             continue
         seen.add(fingerprint)
-        owner = next((d for d in reversed(declarations) if d["line"] <= start), None)
+        owner = next((d for d in reversed(declarations) if d["line"] <= start <= d["endLine"]), None)
         if owner is not None:
-            owner["steps"].append({"line": start, "code": tactic, "before": before, "after": after})
+            owner["steps"].append({"line": start, "code": tactic, "kind": kind, "before": before, "after": after})
     return declarations
+
+
+def folder_alias(title):
+    ascii_title = unicodedata.normalize("NFKD", title.replace("’", "").replace("'", ""))
+    return "-".join(re.findall(r"[a-z0-9]+", ascii_title.lower().encode("ascii", "ignore").decode()))
 
 
 def gather_traces(proofs, skip):
@@ -179,12 +201,16 @@ def main():
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dest)
         entry["axioms"] = axioms
+        entry["aliases"] = {"tr": entry["name"], "en": folder_alias(entry["locale"]["en"]["title"])}
         source = proof.read_text()
         entry["canonical"] = source
         entry["theorems"] = trace_steps(source, traces.get(rel, []))
         entry["imports"] = re.findall(r"^import (.+)$", source, re.M)
         result.append(entry)
     result.sort(key=lambda p: (p["group"], p["key"], p["name"]))
+    aliases = [(p["group"], p["aliases"]["en"]) for p in result]
+    if len(aliases) != len(set(aliases)) or any(not alias for _, alias in aliases):
+        raise ValueError("Expected unique English proof folders in each lecture.")
     rows = inventory(result)
     html = (SITE / "index.html").read_text()
     math_style = '<link rel="stylesheet" href="katex/katex.min.css">' if KATEX else ""
@@ -192,7 +218,7 @@ def main():
                     '  <script defer src="katex/auto-render.min.js"></script>') if KATEX else ""
     write_if_changed(OUTPUT / "index.html", html.replace("<!-- MATH_STYLE -->", math_style)
                      .replace("<!-- MATH_SCRIPTS -->", math_scripts))
-    for asset in ("style.css", "app.js"):
+    for asset in ("style.css", "app.js", "learning.js", "terminal.js"):
         shutil.copyfile(SITE / asset, OUTPUT / asset)
     for pdf in MASTERS.values():
         shutil.copyfile(ROOT / "docs" / pdf, OUTPUT / pdf)

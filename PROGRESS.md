@@ -45,3 +45,17 @@ Doğrulama, kütüphanenin `lake build` ile derlenmesini, her modülün ayrıca 
 ## Yerel web kütüphanesi
 
 TR/EN site 60 ispat sayfasını ve 90 envanter kaydını içerir. Lean 4.19.0 hedef çıktısı 56 modülde adım görünümünü besler. Terim ispatları için kaynak kodu bulunur. Site yerelde çalışır. Başlatma ve derleme bilgileri [site/README.md](site/README.md) içinde.
+
+Sağ terminal, sayfa gezinirken oturumunu korur. TR/EN takma yollar, Tab
+tamamlama, komut geçmişi, boru hatları ve anında PDF üretimi eklendi.
+Sayfa başına matematiksel ispat adımları, on çift dilli çözümlü örnek ve
+Lean kılavuzu eklendi. 130 bildirimin her biri canlı Lean ile
+denetlenebilir. 56 modül için ayıklanan 1515 taktik kaydı, yerel sunucu
+üzerinden özgün ispat bağlamında yeniden çalıştırılabilir. Mevcut toplu
+raporlar ayrı sekmede açılır.
+
+Site değişiklikleri WSL2’de Lean 4.19.0, Chromium/Playwright ve ReportLab
+4.5.1 ile sınandı. 130 bildirimin tamamı ayrı ayrı `#check` ve
+`#print axioms` ile yeniden denetlendi. AI katkısı terminal ve sunucu
+uygulamasını, iki dilli örnek ve kılavuz metinlerini ve doğrulama
+betiklerini kapsar.

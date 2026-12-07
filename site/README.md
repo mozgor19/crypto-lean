@@ -1,38 +1,116 @@
 # CryptoLean
 
-COMP 443 için çevrimdışı çalışabilen TR/EN ispat kütüphanesi. Normal arama
-teorem adlarını, konuları ve envanter kimliklerini tarar. Gelişmiş aramada
-kütüphane terminali açılır. Örneğin sırasıyla `ls`, `cd Lecture02`,
-`ls`, `cd Shannon` ve `cat Proof_en.lean` çalıştırılabilir. Ayrıca `open`,
-`find`, `pwd`, `inventory`, `lang`, `clear` ve `help` desteklenir.
+## Türkçe
 
-## WSL’de çalıştırma
+WSL’de repo kökünden çalıştır.
 
-Repo kökünden `python3 scripts/serve_site.py` çalıştır. Varsayılan adres
-`http://127.0.0.1:8765/`. Yerel hazırlık tamamlandığında `build/site/index.html`
-dosyası da doğrudan açılabilir. Sunucu yalnızca üretilen site dosyalarını
-sunucu kökü yapar. Terminal komutları kütüphane içinde çalışır.
+~~~sh
+python3 scripts/serve_site.py
+~~~
 
-```sh
+Adres [127.0.0.1:8765](http://127.0.0.1:8765/). Sunucu Lean 4.19.0 ile
+ispat adımlarını yeniden çalıştırır ve istek üzerine PDF üretir. Derlenmiş
+siteyi doğrudan `build/site/index.html` üzerinden de okuyabilirsin.
+Bu açılış biçiminde derlemede kaydedilen hedefler ve mevcut PDF’ler kullanılabilir.
+
+Masaüstünde terminal sağda açılır. **Sabitlemeyi kaldır** terminali sayfanın
+akışına alır. **Kapat** gizler ve **Terminal** yeniden açar. Küçük ekranda
+terminali **Terminal** düğmesiyle açabilirsin. Sayfa gezinirken terminalin
+çalışma klasörü ve oturum geçmişi korunur. Tab komut ve yol tamamlar.
+`lang tr` ve `lang en` sayfayı, yardımı ve görünen yolları birlikte değiştirir.
+Her iki dilin yol takma adları geçerlidir.
+
+~~~text
+help
+man pdf
+cd /Ders01/Kaydirma
+cat Proof.lean | grep -n theorem
+lean . shift_correct
+pdf Report.tex
+pdf MatematikselIspat.txt
+pdf LeanAdimlari.txt
+pdf -- cat Proof.lean | grep -n theorem
+pdf @page
+~~~
+
+`pdf Report.tex` ispatın derlenmiş LaTeX raporunu açar.
+`pdf MatematikselIspat.txt`, `pdf LeanAdimlari.txt` ve
+`pdf -- <komut>` yeni metin PDF’leri üretir. `pdf @page`, açık sayfaya
+göre ispat raporu, klasör ağacı, envanter, Lean kılavuzu veya toplu PDF seçer.
+Terminal komutları kütüphanenin dosya ağacını kullanır.
+
+Her ispat sayfasında ifade, varsayımlar, sıralı matematiksel gerekçe ve Lean
+açıklaması var. **Adımı çalıştır**, seçilen taktiğin öncesi ve sonrasındaki
+hedefleri görmek için modülü asıl bağlamıyla yeniden işler.
+**Bildirimi denetle**, seçili bildirimin tipini ve aksiyomlarını gösterir.
+Terim ispatları da bu yolla denetlenebilir. **Modülü denetle** Lean
+dosyasının tüm çıktısını getirir.
+
+## English
+
+Run from the repository root in WSL.
+
+~~~sh
+python3 scripts/serve_site.py
+~~~
+
+Open [127.0.0.1:8765](http://127.0.0.1:8765/). The server reruns proof
+steps with Lean 4.19.0 and generates PDFs on demand. You can also read the
+built site by opening `build/site/index.html` directly and use its recorded
+goals and existing PDFs.
+
+On desktop the terminal opens on the right. **Unpin** places it in the page flow.
+**Close** hides it and **Terminal** reopens it. On small displays open the panel
+with **Terminal**. Page navigation preserves the working directory and session
+history. Use Tab to complete commands and paths. `lang tr` and `lang en`
+change the page, help, and displayed paths together. Path aliases in either
+language work in both interfaces.
+
+~~~text
+help
+man pdf
+cd /Lecture01/shift-and-caesar-cipher-correctness
+cat Proof.lean | grep -n theorem
+lean . shift_correct
+pdf Report.tex
+pdf MathematicalProof.txt
+pdf LeanWalkthrough.txt
+pdf -- cat Proof.lean | grep -n theorem
+pdf @page
+~~~
+
+`pdf Report.tex` opens the compiled LaTeX report.
+`pdf MathematicalProof.txt`, `pdf LeanWalkthrough.txt`, and
+`pdf -- <command>` generate new text PDFs. `pdf @page` selects a
+proof report, directory tree, inventory, Lean guide, or collected PDF based
+on the current page. Terminal commands operate on the library file tree.
+
+Every proof page includes the statement, assumptions, ordered mathematical
+reasoning, and a Lean explanation. **Run step** re-elaborates the module in
+its original context and displays the selected tactic’s goals before and after.
+**Check declaration** shows the selected declaration’s type and axioms,
+including for term proofs. **Check module** shows the output for the whole file.
+
+## Derleme / Build
+
+~~~sh
 npm ci --prefix site
 python3 scripts/verify.py
 python3 scripts/build_site.py
-```
+~~~
 
-İlk komut formülleri çevrimdışı render etmek için sabitlenmiş KaTeX paketini
-kurar. Daha önce `.tools/site-deps` içinde kurulduysa o sürüm de kullanılabilir.
-KaTeX bulunmazsa formüller LaTeX metni olarak görünür. Derlenmiş site çalışma
-anında ağ bağımlılığı taşımaz.
+Formüller için yerel KaTeX 0.16.22, yeni PDF’ler için WSL Python ortamında
+ReportLab 4.5.1 ve DejaVu yazı tipleri kullanıldı. ReportLab gerekiyorsa
+WSL’de `python3 -m pip install --target .tools/site-pdf reportlab==4.5.1`
+ile proje altına kurulabilir. Bu kurulumla sunucuyu
+`PYTHONPATH=.tools/site-pdf python3 scripts/serve_site.py` şeklinde başlat.
 
-Her ispat klasörünün `Proof.lean` dosyası Lake'in kullandığı esas modüldür.
-`Proof_tr.lean` ve `Proof_en.lean` aynı Lean kodunun dil sürümleridir.
-`Report_tr.tex` ve `Report_en.tex` kendi klasöründen pdfLaTeX ile derlenebilir.
-Doğrulama işlemi iki dilin PDF’lerini, ispat indeksini ve toplu raporları üretir.
+Formula rendering uses local KaTeX 0.16.22. On-demand PDFs were tested with
+ReportLab 4.5.1 and DejaVu fonts in WSL. If needed, run
+`python3 -m pip install --target .tools/site-pdf reportlab==4.5.1` in WSL
+and launch with `PYTHONPATH=.tools/site-pdf python3 scripts/serve_site.py`.
 
-Adım görünümü, sitedeki kodun tarayıcıda yürütülmesi yerine, `ProofTrace.lean`
-aracının Lean’deki gerçek elaboration çıktılarından aldığı hedefleri oynatır.
-Taktik kullanmayan terim ispatları için bildirim ve kaynak kodu gösterilir.
-İngilizce editoryal metinler `content/proofs_en.tsv` ve
-`content/inventory_en.tsv` dosyalarındadır. `content/coverage.tsv` envanterde
-tam karşılandığı kabul edilen kayıtları içerir. Bir kaydın doğrulanmış bir
-alt ispatı bulunması onu tek başına tam kapsamlı yapmaz.
+İngilizce rapor metinleri / English report text are in `content/proofs_en.tsv`.
+Envanter çevirileri / Inventory translations are in `content/inventory_en.tsv`.
+Tam kapsamlı envanter satırları / Fully covered inventory entries are in
+`content/coverage.tsv`.
