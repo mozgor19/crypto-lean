@@ -10,7 +10,7 @@ Son doğrulamada 60 Lean modülü, 120 bağımsız TR/EN ispat PDF’si ve iki t
 - Genel Koç öğrenci AI politikası ve Lecture 01 kopya kuralı bulundu. Döneme özel tam izlence ve varsa COMP 443 AI maddesi doğrulanamadı. Üretilen metin ve kod bağımsız çalışma materyali olarak kaydediliyor.
 - WSL2 içinde Lean 4.19.0 ve Lake 5.0.0 kuruldu. Resmî Linux sürümü proje içindeki yok sayılan `.tools/lean-4.19.0-linux` dizininde. Arşiv SHA-256 değeri `6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe`. İlk /tmp kurulumu geçici ortam temizliğinde kaybolduğu için kalıcı proje dizinine alındı.
 - TeX Live 2023/Debian'daki LuaLaTeX font yükleyicisi eksik. Yerel pdfLaTeX ve Latin Modern ile Türkçe PDF üretimi kullanılıyor.
-- `sources/`, `.lake/`, `.tools/` ve `build/` Git dışında. Git yalnız bu çalışma ağacında kullanıldı. Uzak depoya gönderim yapılmadı.
+- `sources/`, `.lake/`, `.tools/` ve `build/` çalışma dalında Git dışında. Git yalnız bu çalışma ağacında kullanıldı. Yayın dalında WSL’de üretilen site dosyaları bulunur.
 
 ## Formalizasyon ve doğrulama
 
@@ -89,3 +89,12 @@ desteğiyle düzenlendi. WSL’de Lean 4.19.0 ile `lake build` başarılı oldu.
 Chromium’da her iki dilde 60 ispat sayfası, 130 bildirim ve 13 haftalık
 föy sayfası, ayrıca RSA’nın canlı çalıştırma akışı, haftalık PDF ve
 mobilde sabit terminal doğrulandı.
+
+## GitHub Pages yayını
+
+[CryptoLean](https://mozgor19.github.io/crypto-lean/) HTTPS üzerinden
+yayında. GitHub Pages, `gh-pages` dalının kökünden yayın yapar. İlk yayın
+`4565a85`, `1dd44ec` sürümünün WSL’de üretilen statik dosyalarını içerir.
+İspat sayfaları, derlemede kaydedilen Lean hedefleri ve mevcut PDF’ler
+yayındadır. Canlı Lean ve isteğe bağlı yeni PDF için yerel sunucu kullanılır.
+Site güncellendiğinde `build/site/` içeriği yeniden yayın dalına gönderilir.
