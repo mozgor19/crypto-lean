@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.04–L03.05}{Equality tests for deterministic encryption}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 28–34 / slide 17–20. Week3.pdf and Week4.pdf, p. 2. KL Theorem 3.20 and §3.4.2.}
+\paragraph{Statement and assumptions.} Let encryption under a fixed key be deterministic and correct. For two distinct messages \(m_0,m_1\), comparing \(E_k(m_0)\) with \(E_k(m_b)\) determines \(b\) exactly.
+\paragraph{Intuition and proof.} 1. Correctness lets us apply decryption to a ciphertext equality. 2. Determinism gives equality when the plaintexts agree. 3. In the two-message EAV game the reference ciphertext is in the challenge pair. In CPA it is available from the encryption oracle.
+\paragraph{Lean.} \lean{enc_injective_of_correct} applies \lean{congrArg} to decryption. The two game lemmas verify the Boolean comparisons for a fixed key. Depends on \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{enc_injective_of_correct} — no axioms
+\item \lean{deterministic_multiple_eav} — \lean{propext}
+\item \lean{deterministic_cpa_guess} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

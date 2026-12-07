@@ -1,0 +1,23 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.04}{Tek ve iki mesaj gizliliğinin ayrılığı}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 28–30 / slayt 17. Week3.pdf, s. 2 soru 4. KL Önerme 3.19 ve Teorem 3.20.}
+\paragraph{İfade ve varsayımlar.} İki farklı bit dizisi \(m_0,m_1\) ve tam düzgün OTP anahtar uzayı verilsin. Tek şifreli metin dağılımı iki mesaj için aynıdır. Aynı anahtarla üretilen iki şifreli metin karşılaştırılırsa \((m_0,m_0)\) ve \((m_0,m_1)\) kesin ayrılır.
+\paragraph{Sezgi ve ispat.} Tek şifreli metin için her çıktı olasılığı \(2^{-n}\)'dir. Birinci çiftte iki şifreli metin eşittir. İkinci çiftin şifreli metinleri eşit olsaydı aynı anahtarla çözme iki farklı mesajı eşitlerdi.
+\paragraph{Lean.} \lean{otp_one_vs_two} iki nokta sayımını OTP lemmasıyla birler. İkinci bölümde \lean{deterministic_cpa_guess} eşitlik testini iki deterministik şifreli metne uygular. Bağımlılıklar Lecture 02 OTP ve Lecture 03 Deterministik Şifreleme.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{otp_one_vs_two} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

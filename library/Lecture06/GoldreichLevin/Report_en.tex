@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.01}{Inversion from a perfect Goldreich–Levin predictor}
+\Source{COMP443-6owf-screen.pdf, PDF p. 7 / slide 6. KL §8.3.1, Proposition 8.12.}
+\paragraph{Statement and assumptions.} If a predictor given \(f(x)\) and \(r\) always returns the binary inner product \(\langle x,r\rangle\), then \(f\) has a left inverse.
+\paragraph{Intuition and proof.} 1. For each index \(i\), use the mask with a single one at \(i\). 2. The inner product with this mask is \(x_i\). 3. Assemble all predicted bits to recover \(x\).
+\paragraph{Lean.} \lean{inner_unit_mask} counts the parity of a duplicate-free index list. \lean{perfect_inner_predictor_inverts} defines the inverse pointwise and uses function extensionality. Depends on \lean{Common.BitStrings} and \lean{Common.FiniteExperiment}. The noisy-predictor theorem remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{inner_unit_mask} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{perfect_inner_predictor_inverts} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

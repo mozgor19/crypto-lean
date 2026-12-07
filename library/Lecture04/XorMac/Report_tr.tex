@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.03, L04.11}{XOR ile blok birleştiren MAC'te çakışma}
+\Source{COMP443-4mac-screen.pdf, PDF s. 9–11 / slayt 7. Week5.pdf, s. 2 soru 5. KL §4.3.2.}
+\paragraph{İfade ve varsayımlar.} Etiketi \(T(a\oplus b)\) olan ikili birleştirme için her farklı \(a,b\), \((a,a)\) ve \((b,b)\) mesajlarında aynı etiketi verir. Ayrıca iki bloğun permütasyonu etiketi korur.
+\paragraph{Sezgi ve ispat.} Eşit bitler XOR ile sıfır olur. Böylece iki köşegen mesaj önce aynı sıfır bloğuna indirgenir. Yer değiştirme de XOR'un değişme özelliğinden gelir. Bu eşitlikler içteki \(T\)'nin seçimine bağlı değildir.
+\paragraph{Lean.} \lean{xor_mac_diagonal_collision} noktasal Boole durumlarını ayırır ve çiftler farklılığını ilk bileşenden çıkarır. \lean{xor_mac_reorder} \lean{Bool.xor_comm} kullanır. Bağımlılık \lean{Common.BitStrings}. Değişken uzunluklu MAC güvenlik ispatı ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{xor_mac_diagonal_collision} — \lean{Quot.sound}
+\item \lean{xor_mac_reorder} — \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

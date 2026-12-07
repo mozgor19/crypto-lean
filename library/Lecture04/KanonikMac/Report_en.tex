@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.01}{Canonical MAC verification}
+\Source{COMP443-4mac-screen.pdf, PDF p. 5–8 / slide 5–6. KL Proposition 4.4.}
+\paragraph{Statement and assumptions.} For a deterministic MAC under a fixed key, suppose only \(t=\operatorname{Tag}(m)\) verifies for message \(m\). A valid pair \((m,t)\) is absent from the oracle history exactly when \(m\) was not queried.
+\paragraph{Intuition and proof.} 1. The oracle returns the unique matching pair on every query of \(m\). 2. If the pair is in the history, its first component is a queried message. 3. The two freshness tests therefore coincide for valid tags.
+\paragraph{Lean.} \lean{canonical_mac_fresh_message} substitutes the canonical tag and uses \lean{List.mem_map} in both directions. Depends on \lean{Std}. The result concerns freshness of transcripts.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{canonical_mac_fresh_message} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

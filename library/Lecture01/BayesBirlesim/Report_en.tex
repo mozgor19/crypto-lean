@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.05}{Bayes’ rule and the union bound}
+\Source{Week1.pdf, PDF p. 1–2. COMP443-1intro-screen.pdf, PDF p. 49 / slide 17 background reading. KL A.7–A.8.}
+\paragraph{Statement and assumptions.} In a finite, uniformly indexed sample space let \(a,b\) be the event counts and \(j,j'\) the intersection counts in the two orders. For \(a,b>0\), \(j/b=(j'/a)(a/b)\). The union count is at most \(a+b\).
+\paragraph{Intuition and proof.} 1. Conditioning divides the intersection count by the count of the event being conditioned on. 2. Intersection is commutative, so \(j=j'\), and the cross products agree. 3. At each sample point the indicator of a union is bounded by the sum of the two indicators.
+\paragraph{Lean.} \lean{bayes_cross_product} proves positivity of the denominator and the cross-product identity. \lean{union_bound} calls the count bound proved by induction and Boolean cases. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{bayes_cross_product} — \lean{propext}, \lean{Quot.sound}
+\item \lean{union_bound} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

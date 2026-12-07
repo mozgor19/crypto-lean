@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L08.02}{Grup mertebesiyle ters üsler}
+\Source{Week7-8.pdf, PDF s. 1–2. KL Sonuç 9.17 ve 9.22, §9.2. Ayrı Lecture 08 slaytı bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(g^\ell=1\) ve \(ed=1+q\ell\) ise \((g^e)^d=(g^d)^e=g\).
+\paragraph{Sezgi ve ispat.} \((g^\ell)^q=1\). Üsleri birleştirince ilk ifade \(g^{1+q\ell}=g\) olur. Çarpımın değişmesi ikinci ifadeyi verir.
+\paragraph{Lean.} \lean{power_multiple_of_order} \(q\) üzerinde tümevarım yapar. \lean{rsa_group_power_inverse} \lean{power_add}, \lean{power_mul} ve doğal sayı çarpımının değişmesini kullanır. Bağımlılık \lean{Common.Group}. Uygun üslerin üretilmesi ve RSA zorluk ilişkileri ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{power_multiple_of_order} — \lean{propext}
+\item \lean{rsa_group_power_inverse} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

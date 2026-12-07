@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.08}{Encrypt-then-authenticate doğruluğu ve taze çift}
+\Source{COMP443-4mac-screen.pdf, PDF s. 21–26 / slayt 14–17. Week5.pdf, s. 2 soru 10. KL İnşa 5.6, Teorem 5.7.}
+\paragraph{İfade ve varsayımlar.} Sabit anahtarlarda doğru \(D(E(m))=m\) ve kanonik etiket \(T\) verilsin. Doğru \((c,T(c))\) çözülür. Kanonik etiket taşımayan paket reddedilir. Daha önce yayımlanmamış geçerli bir paket için \(c\) de önceki çıktılar arasında olamaz.
+\paragraph{Sezgi ve ispat.} Şifreleme etiketi doğrudan \(c\)'den üretir. Doğrulama bu etiketi yeniden hesaplar, eşitse \(D\)'yi çağırır. Önceden çıkan bir \(c\) aynı kanonik etiketi taşımak zorundadır ve yeni paketin tazeliğiyle çelişir.
+\paragraph{Lean.} \lean{etm_correct} ve \lean{etm_reject_unverified} koşullu çözmeyi sadeleştirir. \lean{etm_new_valid_ciphertext} kanonik MAC tazelik sonucunu kullanır. Bağımlılık Lecture 04 Kanonik MAC. Genel güçlü MAC için PPT CCA indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{etm_correct} — \lean{propext}
+\item \lean{etm_reject_unverified} — \lean{propext}
+\item \lean{etm_new_valid_ciphertext} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.06}{Merkle--Damgård çakışmasının sıkıştırmaya taşınması}
+\Source{COMP443-4mac-screen.pdf, PDF s. 20 / slayt 13. Week5.pdf, s. 2 soru 12. KL Teorem 6.4.}
+\paragraph{İfade ve varsayımlar.} Sabit başlangıç durumu \(s_0\), sıkıştırma \(h:S\times B\to S\) ve geçerli uzunluklarda bire bir uzunluk kodlaması verilsin. Son bloğu kodlanmış uzunluk olan iki ayrı blok dizisinin özetleri eşitse \(h\) için de iki farklı girdi aynı çıktıyı verir.
+\paragraph{Sezgi ve ispat.} Son adımda sıkıştırmanın iki girdisine bakılır. Farklılarsa çakışma bulundu. Eşitlerse uzunluk blokları ve önceki durumlar eşittir. Uzunluk kodlaması iki veri dizisinin eşit boyutlu olduğunu verir. Sonraki adımlarda aynı karşılaştırma birer blok geri gidilerek yapılır. Bütün girdiler eşit olsaydı blok dizileri aynı olurdu.
+\paragraph{Lean.} \lean{merkle_damgard_collision} son adımı \lean{List.foldl_append} ile açar. \lean{compress_equal_length_collision} ters çevrilmiş listelerde tümevarım yapar. Bağımlılık \lean{Std}. Bit dolgulama kodlayıcısı ve PPT hesabı ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{compress_equal_length_collision} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{merkle_damgard_collision} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

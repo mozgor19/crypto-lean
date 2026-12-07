@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.09}{A telescoping bound across hybrids}
+\Source{COMP443-6owf-screen.pdf, PDF p. 11–13, 19–20 / slide 9, 15–16. KL §8.8, Theorem 8.31.}
+\paragraph{Statement and assumptions.} For acceptance counts \(s_0,\ldots,s_n\) with a common denominator, if every adjacent difference lies between \(-B\) and \(B\), then \(-nB\le s_n-s_0\le nB\).
+\paragraph{Intuition and proof.} 1. At length zero the endpoints coincide. 2. Write \(s_{n+1}-s_0=(s_{n+1}-s_n)+(s_n-s_0)\). 3. Add the one-step bounds to the induction bounds in both directions.
+\paragraph{Lean.} \lean{hybrid_chain_bound} inducts on the step count, expands the product with \lean{Int.add_mul}, and solves the inequalities with \lean{omega}. Depends on \lean{Std}. Efficient sampling and the full multi-sample reduction are open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{hybrid_chain_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

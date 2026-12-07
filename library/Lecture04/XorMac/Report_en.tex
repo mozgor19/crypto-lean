@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.03, L04.11}{Collisions in a MAC that XORs blocks}
+\Source{COMP443-4mac-screen.pdf, PDF p. 9–11 / slide 7. Week5.pdf, p. 2 question 5. KL §4.3.2.}
+\paragraph{Statement and assumptions.} For a tag \(T(a\oplus b)\), any distinct blocks \(a,b\) give equal tags on \((a,a)\) and \((b,b)\). Swapping two blocks also preserves the tag.
+\paragraph{Intuition and proof.} 1. A block XORed with itself is zero in every bit. 2. Both diagonal messages therefore have the same combined block. 3. The swap identity follows from commutativity of XOR, independently of the inner tag.
+\paragraph{Lean.} The diagonal proof checks Boolean cases and extracts pair inequality from the first component. \lean{xor_mac_reorder} uses \lean{Bool.xor_comm}. Depends on \lean{Common.BitStrings}. Variable-length MAC security remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{xor_mac_diagonal_collision} — \lean{Quot.sound}
+\item \lean{xor_mac_reorder} — \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

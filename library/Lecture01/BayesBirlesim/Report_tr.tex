@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.05}{Bayes kuralı ve birleşim sınırı}
+\Source{Week1.pdf, PDF s. 1–2. COMP443-1intro-screen.pdf, PDF s. 49 / slayt 17 arka plan okuması. KL A.7–A.8.}
+\paragraph{İfade ve varsayımlar.} Sonlu örnek uzayı, düzgün seçilen konumların bir listesidir. \(a,b\) olay sayıları, \(j,j'\) iki sırayla yazılmış kesişim sayıları ve \(N\) toplam sayı olsun. \(a,b>0\) ise \(j/b=(j'/a)(a/b)\). Birleşimin sayısı en çok \(a+b\)'dir.
+\paragraph{Sezgi ve ispat.} Koşullandırma, kesişimi verilen olayın sayısına böler. Kesişim değişmeli olduğu için \(j=j'\) ve paydalar çapraz çarpımla sadeleşir. Birleşim sayımında her örnek sıfır veya bir, ayrı olayların toplamında sıfır, bir veya iki katkı yapar. Bu noktasal üst sınır tüm örneklerde toplanır.
+\paragraph{Lean.} \lean{bayes_cross_product} payda pozitifliğini ve \(j(ab)=(j'a)b\) eşitliğini doğrular. \lean{union_bound}, sonlu örnekler üzerinde tümevarım ve dört Boole durumuyla ispatlanan \lean{count_union_le} lemmasını çağırır. Bağımlılık \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{bayes_cross_product} — \lean{propext}, \lean{Quot.sound}
+\item \lean{union_bound} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L04.06}{Transferring Merkle–Damgård collisions}
+\Source{COMP443-4mac-screen.pdf, PDF p. 20 / slide 13. Week5.pdf, p. 2 question 12. KL Theorem 6.4.}
+\paragraph{Statement and assumptions.} Let \(h:S\times B\to S\) be a compression function with a fixed initial state and an injective encoding of relevant lengths. A collision between distinct block lists extended by their length block yields a collision in \(h\).
+\paragraph{Intuition and proof.} 1. Compare the two final compression inputs. 2. Distinct inputs with equal hash give the collision immediately. 3. If the inputs agree, the length blocks and preceding states agree. Work backwards through equally long block lists until a differing compression input is found.
+\paragraph{Lean.} \lean{merkle_damgard_collision} opens the last step with \lean{List.foldl_append}. \lean{compress_equal_length_collision} inducts over the reversed lists. Depends on \lean{Std}. Concrete bit padding and a PPT cost bound are outside this theorem.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{compress_equal_length_collision} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{merkle_damgard_collision} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

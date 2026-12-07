@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.07}{Independent and collision-free output distributions}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 22–25, 37 / slide 12–14, 23. KL Proposition 3.26 and Appendix A.16.}
+\paragraph{Statement and assumptions.} Draw \(q\) outputs independently from an alphabet of size \(N\) and assume the probability of no collision is positive. For a fixed \(q\) distinct queries, conditioning on no collisions changes any test probability by at most the collision probability.
+\paragraph{Intuition and proof.} 1. Let \(G,B\) count kept and dropped samples and \(g,b\) their accepted samples. 2. The cross-product difference between the two probabilities has numerator \(Gb-Bg\). 3. Since \(0\le g\le G\) and \(0\le b\le B\), its absolute value is at most \(GB\).
+\paragraph{Lean.} \lean{conditioning_advantage_count} splits the count with filters. \lean{independent_vs_distinct_draws} applies the birthday enumeration. Depends on Lecture 01 Birthday. The adaptive-oracle and full PPT conclusions remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{conditioning_advantage_count} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{independent_vs_distinct_draws} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

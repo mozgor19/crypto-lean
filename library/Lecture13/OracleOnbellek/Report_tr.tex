@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L13.01}{Rastgele oracle önbelleğinin transkript değişmezi}
+\Source{COMP443-13randomoracle-screen.pdf, PDF s. 6–16 / slayt 5. Week12.pdf, s. 1–2. KL §6.5.}
+\paragraph{İfade ve varsayımlar.} Tüm oracle yanıtlarını belirleyen sabit tablo verilmiş olsun. Başlangıç önbelleği tablodaki kayıtlarla uyumluysa, önbellekli oracle ve tablodan doğrudan okuyan oracle her sonlu uyarlamalı programda aynı sorgu ve yanıt listesini üretir.
+\paragraph{Sezgi ve ispat.} Önbellek isabeti tablonun değerini döndürür. İsabetsizlikte aynı değer tablo üzerinden okunur ve önbelleğe eklenir. İki durumda da önbellek uyumluluğu sürer. Sonraki sorgu aynı yanıta bağlı olduğundan tümevarımla bütün liste eşittir.
+\paragraph{Lean.} \lean{memo_query_correct} iki önbellek dalını denetler. \lean{memo_oracle_transcript} uyarlamalı \lean{QueryProgram} ağacında tümevarım yapar. Bağımlılık \lean{Std}. Yeni girdiler için yanıtı o anda rastgele çekme ile baştan tam tablo örneklemenin olasılıksal eşdeğerliği ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{memo_query_correct} — \lean{propext}
+\item \lean{memo_oracle_transcript} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

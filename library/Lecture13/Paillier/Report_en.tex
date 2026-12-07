@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W13.01}{Paillier’s power identity and additive homomorphism}
+\Source{Week13.pdf, PDF p. 1–2. KL §15.2, Claim 15.8 and Paillier construction. The local Lecture 13 slide deck covers the random-oracle model.}
+\paragraph{Statement and assumptions.} For \(N>1\), \((1+N)^a\equiv 1+aN\pmod{N^2}\). With \(E(m;r)=(1+N)^m r^N\bmod N^2\), the product \(E(m;r)E(m';r')\) is \(E(m+m';rr')\) modulo \(N^2\).
+\paragraph{Intuition and proof.} 1. At exponent zero the identity is immediate. 2. Multiplying by \(1+N\) increments the linear coefficient and leaves higher terms divisible by \(N^2\). 3. In the ciphertext product, add the message exponents and combine the random factors.
+\paragraph{Lean.} The binomial lemma constructs the multiple of \(N^2\) by induction. The ciphertext identity uses \lean{Nat.pow_add}, \lean{Nat.mul_pow} and modular multiplication. Depends on \lean{Std}. Decryption, the group isomorphism, and DCR security remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{paillier_binomial_expansion} — \lean{propext}, \lean{Quot.sound}
+\item \lean{paillier_power_mod_square} — \lean{propext}, \lean{Quot.sound}
+\item \lean{paillier_additive_ciphertexts} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

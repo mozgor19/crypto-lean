@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.08}{Beklenti doğrusallığı ve sapma sınırı}
+\Source{Week1.pdf, PDF s. 1. COMP443-1intro-screen.pdf, PDF s. 49 / slayt 17 arka plan okuması. KL A.9–A.11.}
+\paragraph{İfade ve varsayımlar.} Boş olmayan sonlu deneyde konumlar düzgün seçilsin. Doğal değerli \(X,Y\) için \(\mathbb E(X+Y)=\mathbb E(X)+\mathbb E(Y)\). \(v>0\) ise \(v\Pr[X\ge v]\le\mathbb E(X)\). Tamsayı \(Z,\mu\) ve pozitif doğal \(r\) için \(r^2\Pr[|Z-\mu|\ge r]\le \mathbb E[(Z-\mu)^2]\).
+\paragraph{Sezgi ve ispat.} Beklenti toplamlarında eşit payda vardır. Her konumda toplamın iki katkısı ayrılır. Markov için \(X\ge v\) olayındaki her konum beklenen toplamın payına en az \(v\) ekler; diğer katkılar negatif olamaz. Sapma olayı, karesel sapmanın \(r^2\)'yi geçen olayına içerilir.
+\paragraph{Lean.} \lean{expectation_add} ve \lean{markov_numerator} liste tümevarımı yapar. \lean{squared_deviation_bound} olay monotonluğunu ve Markov'u birleştirir. Bağımlılık \lean{Common.FiniteExperiment}. \(\mu=\mathbb E[Z]\) tamsayı olduğunda klasik varyans biçimi elde edilir. Genel rasyonel ortalama ve Chernoff sınırı ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{expectation_add} — \lean{propext}, \lean{Quot.sound}
+\item \lean{markov_numerator} — \lean{propext}, \lean{Quot.sound}
+\item \lean{squared_deviation_bound} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

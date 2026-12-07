@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L08.04}{Reductions among discrete log, CDH and DDH}
+\Source{Week7-8.pdf, PDF p. 1–3. Week9.pdf, p. 1. KL §9.3, DLog and Diffie--Hellman problemp. Separate Lecture 08 slides are unavailable.}
+\paragraph{Statement and assumptions.} Suppose a discrete-log routine returns an exponent for the given group element. From \(g^a,g^b\) it computes \(g^{ab}\). An exact CDH routine in turn decides whether a candidate is the correct DH product.
+\paragraph{Intuition and proof.} 1. Let the discrete logarithm output \(a'\), so \(g^{a'}=g^a\). 2. Raise this equality to the power \(b\) and combine exponents. 3. With a CDH routine, compare its output directly to the candidate.
+\paragraph{Lean.} \lean{discrete_log_solves_cdh} rewrites with the group power laws and commutativity of natural multiplication. The DDH lemma simplifies equality of the computed element. Depends on \lean{Common.Group}. Existence and runtime of the routines are hypotheses or external.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{discrete_log_solves_cdh} — no axioms
+\item \lean{cdh_solves_ddh} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

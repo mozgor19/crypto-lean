@@ -1,0 +1,23 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.06}{Shannon karakterizasyonu}
+\Source{COMP443-2shannon-screen.pdf, PDF s. 21–22 / slayt 10. KL §2.4, Teorem 2.12.}
+\paragraph{İfade ve varsayımlar.} Sonlu \(M,K,C\) aynı büyüklüktedir ve şifreleme her anahtar altında doğru ve deterministiktir. Boş olmayan anahtar örnek listesi \(K\) üzerinde bir dağılımı temsil eder. Kusursuz gizlilik ancak ve ancak anahtar ağırlıkları eşitse ve her \(m,c\) için \(E_k(m)=c\) sağlayan tam bir \(k\) varsa sağlanır.
+\paragraph{Sezgi ve ispat.} Sabit geçerli anahtar altında \(E_k\) enjeksiyondur. Eşit sonlu boyutlar nedeniyle her \(c\) ulaşılabilir. Gizlilik bu ulaşılabilirliği tüm mesajlara taşır. Sabit \(c\) için her mesajdan bir anahtar seçilir. Doğruluk bu seçimi enjeksiyon, eşit boyutlar da örtme yapar. Dolayısıyla her lif tek elemanlıdır. Lif sayısı o anahtarın ağırlığı olduğundan gizlilik ağırlıkları eşitler. Ters yönde eşit ağırlıklı tekil lifler eşit şifreli metin dağılımını verir.
+\paragraph{Lean.} \lean{shannon_equal_spaces} içinde \lean{complete_of_nodup_subset_same_length} iki örtücülük adımını tamamlar. \lean{count_map_eq_count_preimage} tekil lif ağırlığını şifreli metin sayımına çevirir. Bağımlılık \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{shannon_equal_spaces} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

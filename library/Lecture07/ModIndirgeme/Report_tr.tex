@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.05}{Bir çarpana göre art arda mod alma}
+\Source{Week7-8.pdf, PDF s. 3 soru 1. KL §9.1.2. Ayrı Lecture 07 slayt dosyası mevcut koleksiyonda bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(p\mid n\) ise \((x\bmod n)\bmod p=x\bmod p\). Ters sıranın eşitliği genel olarak başarısızdır.
+\paragraph{Sezgi ve ispat.} \(x\) ile \(x\bmod n\), \(n\)'nin bir katı kadar farklıdır. Bu fark \(p\)'nin de katıdır. Ters sıra için \(x=p=3,n=6\) seçersek önce mod \(3\) sıfır, doğrudan mod \(6\) ise \(3\) verir.
+\paragraph{Lean.} \lean{reduce_through_multiple} \lean{Int.emod_emod_of_dvd} sonucunu çağırır. \lean{reduce_reverse_counterexample} açık tanıkları verir ve küçük sabitleri \lean{decide} ile hesaplar. Bağımlılık \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{reduce_through_multiple} — \lean{propext}
+\item \lean{reduce_reverse_counterexample} — aksiyom yok
+\end{itemize}
+
+\FinishProofReport

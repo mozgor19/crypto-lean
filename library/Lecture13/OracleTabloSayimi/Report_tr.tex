@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L13.01}{Rastgele oracle tablosunda tamamlama sayısı}
+\Source{COMP443-13randomoracle-screen.pdf, PDF s. 6–16 / slayt 5. Week12.pdf, s. 1–2. KL §6.5.}
+\paragraph{İfade ve varsayımlar.} \(N\) farklı yanıtlı sonlu bir oracle, \(k\) farklı giriş için baştan doldurulsun. Tutarlı bir kısmi atamada \(f\) giriş boşsa o atamayı sağlayan tam tablo sayısı \(N^f\)'dir. Özellikle \(k-f\) sabit yanıtın birlikte olasılığı \(N^{-(k-f)}\)'dir.
+\paragraph{Sezgi ve ispat.} Tablo boşken tek tamamlama vardır. Her sonraki giriş için yanıt zaten belirlenmişse bir seçenek, belirlenmemişse \(N\) seçenek vardır. Bu iki durum, verilen yanıtlarla uyuşan tablonun sayısını \(1\) ya da \(N\) ile çarpar.
+\paragraph{Lean.} \lean{oracle_table_count} tam örnek uzayını liste tümevarımıyla sayar. \lean{oracle_completion_count}, dıştaki dallara \lean{List.countP_flatMap} uygular ve geçerli sabit değer için tekil sayım yapar. Bağımlılık \lean{Common.FiniteExperiment}. Kısmi tablo tutarlılığının uyarlamalı sorgu olayıyla eşlenmesi ve tembel örnekleme ile genel dağılım eşdeğerliği ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{sum_constant} — \lean{propext}
+\item \lean{sum_weighted_event} — \lean{propext}
+\item \lean{oracle_table_count} — \lean{propext}, \lean{Quot.sound}
+\item \lean{oracle_completion_count} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

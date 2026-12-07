@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.04–L03.05}{Deterministik şifrelemede eşitlik testi}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 28–34 / slayt 17–20. Week3.pdf ve Week4.pdf, s. 2. KL Teorem 3.20 ve §3.4.2.}
+\paragraph{İfade ve varsayımlar.} Şifreleme aynı anahtar altında deterministik ve kusursuz doğru olsun. İki farklı mesaj \(m_0,m_1\) seçilebilsin. \(E_k(m_0)\) ile \(E_k(m_b)\) karşılaştırması her \(b\) için \(b\)'yi verir.
+\paragraph{Sezgi ve ispat.} Şifreli metinler eşitse aynı anahtarla çözme sonucunda açık metinler eşittir. Determinizm ters yönü sağlar. İki mesajlı EAV oyununda iki şifreli metin doğrudan karşılaştırılır. CPA oyununda \(E_k(m_0)\) şifreleme sorgusuyla elde edilir. Sonuç her anahtar ve seçim bitinde geçerlidir.
+\paragraph{Lean.} \lean{enc_injective_of_correct} çözmeyi eşitliğin iki yanına uygular. \lean{deterministic_multiple_eav} çiftler üzerinde ve \lean{deterministic_cpa_guess} her Boole bitinde eşitlik testini doğrular. Bağımlılık \lean{Std}. EAV ve CPA deneylerinin bu adımı sabit anahtarla modellenir.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{enc_injective_of_correct} — aksiyom yok
+\item \lean{deterministic_multiple_eav} — \lean{propext}
+\item \lean{deterministic_cpa_guess} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.05}{Inverting a Feistel round}
+\Source{COMP443-6owf-screen.pdf, PDF p. 15 / slide 11. KL §8.6.}
+\paragraph{Statement and assumptions.} For any \(F:\{0,1\}^n\to\{0,1\}^n\), the round \(T(L,R)=(R,L\oplus F(R))\) is a permutation with inverse \(T^{-1}(U,V)=(V\oplus F(U),U)\).
+\paragraph{Intuition and proof.} 1. The first output component gives the old right half. 2. XOR the second component with the same \(F(R)\) to recover the left half. 3. Applying these operations in the other order also cancels both masks.
+\paragraph{Lean.} The two inverse lemmas unfold the pair definitions and use \lean{xorBits_cancel_right}. Depends on \lean{Common.BitStrings}. PRP security for three or four rounds remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{feistel_left_inverse} — \lean{propext}, \lean{Quot.sound}
+\item \lean{feistel_right_inverse} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

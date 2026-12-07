@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.05}{Multiplying a uniform group element by a constant}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 24 / slide 13. KL Lemma 12.15.}
+\paragraph{Statement and assumptions.} For \(g\) uniform in a finite group \(G\), and fixed \(m,c\in G\), \(\Pr[mg=c]=1/|G|\).
+\paragraph{Intuition and proof.} 1. Left-multiply \(mg=c\) by \(m^{-1}\). 2. Thus the unique solution is \(g=m^{-1}c\), which conversely satisfies the original equality. 3. Uniform sampling assigns the same mass to every singleton.
+\paragraph{Lean.} \lean{group_left_translation} proves the equivalence with group laws. \lean{group_left_translation_count} counts the unique preimage in a complete duplicate-free list. Depends on \lean{Common.Group} and \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{group_left_translation} — no axioms
+\item \lean{group_left_translation_count} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

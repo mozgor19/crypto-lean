@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.10}{Propagation of an XOR ciphertext difference}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 43 / slide 28. Week4.pdf, p. 2 question 8–10. KL §5.1 and Chapter 3 exercise 3.29.}
+\paragraph{Statement and assumptions.} If \(c=m\oplus k\), then decrypting \(c\oplus\delta\) with the same mask gives \(m\oplus\delta\). A difference with at least one set bit changes the ciphertext.
+\paragraph{Intuition and proof.} 1. Expand the decryption expression and cancel both copies of the key. 2. At any position where \(\delta_i=1\), XOR complements the ciphertext bit. Therefore the full strings differ.
+\paragraph{Lean.} \lean{mask_ciphertext_delta} checks all bit cases with function extensionality. \lean{mask_ciphertext_changes} reduces string equality to equality at the changed position. Depends on \lean{Common.BitStrings}. This is the algebraic step used in the CCA example.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{mask_ciphertext_delta} — \lean{Quot.sound}
+\item \lean{mask_ciphertext_changes} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

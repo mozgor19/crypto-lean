@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L08.02}{Inverting group exponentiation}
+\Source{Week7-8.pdf, PDF p. 1–2. KL Corollary 9.17 and 9.22, §9.2. Separate Lecture 08 slides are unavailable.}
+\paragraph{Statement and assumptions.} If \(g^\ell=1\) and \(ed=1+q\ell\), then both \((g^e)^d\) and \((g^d)^e\) equal \(g\).
+\paragraph{Intuition and proof.} 1. Raising \(g^\ell\) to \(q\) gives one. 2. Combine the nested exponents, giving \(g^{1+q\ell}=g\). 3. Multiplication of exponents commutes for the opposite order.
+\paragraph{Lean.} \lean{power_multiple_of_order} inducts on \(q\). \lean{rsa_group_power_inverse} combines \lean{power_add}, \lean{power_mul}, and commutativity. Depends on \lean{Common.Group}. Key generation and RSA hardness relationships remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{power_multiple_of_order} — \lean{propext}
+\item \lean{rsa_group_power_inverse} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

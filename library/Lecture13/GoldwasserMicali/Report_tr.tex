@@ -1,0 +1,23 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W13.04}{Goldwasser–Micali XOR homomorfizması}
+\Source{Week13.pdf, PDF s. 1–2. KL §15.4, İnşa 15.28. Bu konuya ait ayrı slayt bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(E(b;r)=r^2u^b\bmod N\) ve \(b,c\) ikili olsun. İki şifreli metnin modüler çarpımı \(b\oplus c\)'nin \(rs\) veya her iki bit bir ise \(rsu\) rastgeleliğiyle şifrelenmesine eşittir.
+\paragraph{Sezgi ve ispat.} Çarpım \((rs)^2u^{b+c}\)'dir. \(b+c\in\{0,1\}\) ise üs doğrudan XOR bitidir. İki bit de birse \(u^2\) karesel çarpana geçer ve bit üssü sıfır kalır.
+\paragraph{Lean.} \lean{gm_xor_homomorphic} dış modüler çarpımı \lean{Nat.mul_mod} ile açar, dört bit durumunu ayırır ve doğal sayı çarpımını düzenler. Bağımlılık \lean{Std}. Karesel kalıntı sınıfları, çözme ve QR güvenlik indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{gm_xor_homomorphic} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

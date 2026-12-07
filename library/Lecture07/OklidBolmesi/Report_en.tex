@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.01}{Euclidean division and Bézout’s identity}
+\Source{Week7-8.pdf, PDF p. 1–3. KL Propositions 9.1–9.2 and Appendix B.1.2. Separate Lecture 07 slides are unavailable in the collection.}
+\paragraph{Statement and assumptions.} For \(b>0\) every integer \(a\) has unique \(q,r\) with \(a=qb+r\) and \(0\le r<b\). For natural \(a,b\), there exist integer coefficients \(x,y\) with \(xa+yb=\gcd(a,b)\).
+\paragraph{Intuition and proof.} 1. Take the integer quotient and remainder. Any alternative representation has the same quotient and remainder by reduction and division. 2. For Bézout, \(a=0\) uses coefficients \(0,1\). Otherwise use the smaller remainder \(r=b\bmod a\). 3. Substitute \(r=b-qa\) in \(xr+ya\) to obtain coefficients \(y-xq,x\).
+\paragraph{Lean.} The division theorem uses integer quotient/remainder lemmas. \lean{bezout_nat} applies \lean{Nat.strongRecOn} and constructs the coefficients. Depends on \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{euclidean_division} — \lean{propext}
+\item \lean{bezout_nat} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

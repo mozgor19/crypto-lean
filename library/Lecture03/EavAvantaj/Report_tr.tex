@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.03}{PRG maskesi için tam avantaj eşitliği}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 26–27 / slayt 15–16. Week3.pdf, s. 1. KL Teorem 3.16.}
+\paragraph{İfade ve varsayımlar.} Her \(n\) için gerçek ve düzgün maske listelerinin boyutu \(R,U\), gerçek EAV başarı sayısı \(s\) olsun. Maskeyi kullanarak bağımsız bit tahmini deneyini çalıştıran testin gerçek ve ideal kabul olasılıkları arasındaki farkın payı \(U|s-R|\), paydası \(2RU\)'dur. Bu testin avantajı ihmal edilebilirse EAV yarım başarıdan sapması da ihmal edilebilirdir.
+\paragraph{Sezgi ve ispat.} İdeal testin başarı sayısı \(U\), gerçek testin sayısı tanımı gereği \(s\). Fark orta paydaya getirilince \(Us-RU\) elde edilir. Mutlak değer çarpanı ayırır. \(U>0\) olduğu için her ters kuvvet sınırında \(U\) sadeleşir.
+\paragraph{Lean.} \lean{eav_mask_gap_exact} sonlu deney eşitliklerini \lean{Int.sub_mul} ve \lean{Int.natAbs_mul} ile birleştirir. \lean{eav_mask_bias_negligible} doğal sayı çarpımında pozitif çarpanı sadeleştirir. Bağımlılıklar Lecture 03 PRG–EAV ve İhmal Edilebilirlik. Testin asimptotik çalışma süresi analizi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{eav_mask_gap_exact} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{eav_mask_bias_negligible} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

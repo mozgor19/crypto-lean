@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.01}{Adding an independent input to a one-way function}
+\Source{COMP443-6owf-screen.pdf, PDF p. 7 / slide 6. Week6.pdf, p. 2 question 9. KL §8.3.1, Theorem 8.11 and surrounding discussion.}
+\paragraph{Statement and assumptions.} For \(g(x,r)=(f(x),r)\), an inverter for \(g\) gives a candidate inverter for \(f\) by projecting its first output. The success count for inversion of \(g\) cannot exceed the count of successful projections in the same finite trials.
+\paragraph{Intuition and proof.} 1. Run the inverter on \((f(x),r)\). 2. Equality of the full output under \(g\) implies equality of the first components. 3. This makes the full success event a subset of the projected success event.
+\paragraph{Lean.} \lean{attach_argument_inversion} applies \lean{Prod.fst} and count monotonicity. Depends on \lean{Common.FiniteExperiment}. The Goldreich–Levin hard-core reduction is a separate open result.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{attach_argument_inversion} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.03}{Sonlu Abel grubunda grup büyüklüğüne üs alma}
+\Source{Week7-8.pdf, PDF s. 1–2. KL Teorem 9.14 ve Sonuç 9.21. Ayrı Lecture 07 slaytı bulunamadı.}
+\paragraph{İfade ve varsayımlar.} \(G\) sonlu ve Abel olsun. \(g\in G\) için \(g^{|G|}=1\).
+\paragraph{Sezgi ve ispat.} Tüm grup elemanlarının çarpımı \(P\) olsun. Her elemanı \(g\) ile soldan çarpmak bir permütasyon verir ve yeni toplu çarpım yine \(P\)'dir. Değişmeli çarpımda bütün \(g\) çarpanlarını bir araya getirince aynı toplam çarpım \(g^{|G|}P\)'dir. \(P\) sağdan sadeleşir.
+\paragraph{Lean.} \lean{multiply_all_translated} liste tümevarımıyla ortak grup çarpanını ayırır. \lean{finite_abelian_order_power} sol çarpımın nokta sayımlarını koruduğunu gösterir, liste permütasyonu altında çarpım değişmezliğini uygular ve sadeleştirir. Bağımlılıklar Lecture 07 Grup Kuralları ve \lean{Common.FiniteExperiment}. KL'deki genel sonlu grup sürümünde Abel hipotezi gerekli değildir. Bu sürüm Abel gruplarını formalize eder.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{multiply_all_translated} — \lean{propext}
+\item \lean{finite_abelian_order_power} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

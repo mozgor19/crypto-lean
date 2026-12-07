@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.04}{The Chinese remainder theorem}
+\Source{Week7-8.pdf, PDF p. 1–2. KL §9.1.5, Theorem 9.24. Separate Lecture 07 slides are unavailable.}
+\paragraph{Statement and assumptions.} For coprime natural moduli \(p,q\), every pair of integer residues has a simultaneous representative. Two integers have the same remainder modulo \(pq\) exactly when their two local remainders agree.
+\paragraph{Intuition and proof.} 1. Take Bézout coefficients with \(ap+bq=1\). 2. Set \(z=x(bq)+y(ap)\) for target representatives \(x,y\). Then \(z-x=(y-x)ap\) and \(z-y=(x-y)bq\). 3. If a difference is divisible by both moduli, expand it using the same Bézout identity to show that \(pq\) divides it.
+\paragraph{Lean.} The existence proof uses \lean{bezout_nat}. \lean{coprime_product_dvd} constructs the divisibility witness and \lean{crt_same_remainder} converts it to equality of residues. Depends on Lecture 07 Euclidean Division and Modular Reduction. The ring isomorphism remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{crt_representative} — \lean{propext}, \lean{Quot.sound}
+\item \lean{coprime_product_dvd} — \lean{propext}, \lean{Quot.sound}
+\item \lean{crt_same_remainder} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

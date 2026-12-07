@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.05}{Key-space lower bound for perfect secrecy}
+\Source{COMP443-2shannon-screen.pdf, PDF p. 19–20 / slide 9. KL Theorem 2.11. Sample-Final-sol.pdf, p. 4 question 2.}
+\paragraph{Statement and assumptions.} For finite message and key spaces, perfect secrecy with exact decryption implies \(|M|\le |K|\). Randomized encryption may sample key and encryption coins together.
+\paragraph{Intuition and proof.} 1. Fix a ciphertext that occurs. 2. Perfect secrecy supplies a key and, if needed, coins producing this ciphertext for every message. 3. Two messages assigned the same key must agree because they both equal the decryption of the fixed ciphertext. 4. Thus messages inject into keys.
+\paragraph{Lean.} The lower-bound lemmas choose witnesses with \lean{Classical.choose}, extract positive counts, and apply \lean{nodup_subset_length}. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{perfect_secrecy_key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{randomized_perfect_secrecy_key_space_lower_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

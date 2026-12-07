@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L02.01–L02.02}{Koşullu olasılık ve kusursuz gizlilik}
+\Source{COMP443-2shannon-screen.pdf, PDF s. 4–9 / slayt 4–6. KL §2.1, Lemma 2.5 ve Ek A.8.}
+\paragraph{İfade ve varsayımlar.} Ortak boyutlu düzgün rastgelelik listelerinde sabit \(c\) için \(h(m)\) şifreli metin \(c\) sayısıdır. Anahtar/rastgelelik örnekleri mesajdan bağımsızdır. Önceki mesaj listesinde \(a\), \(m\)'nin sayısı ve \(L\) liste boyutu olsun. Ardıl ve öncül eşitliği \(a\,h(m)L=a\sum_{x}h(x)\) biçimini alır. Bu özdeşlik her liste için ancak \(h\) sabitse geçerlidir.
+\paragraph{Sezgi ve ispat.} Toplam şifreli metin sayısı mesaj liste konumları üzerinden alınır. Eşitliğin iki koşullandırma yönünde de aynı çapraz çarpım çıkması Bayes bağıntısındandır. İleri yönde iki farklı mesaj içeren listeyi seçince \(2h(m)=h(m)+h(m')\) olur. Geri yönde bütün terimler aynı olduğundan toplam \(Lh(m)\)'dir. Sıfır paydalı olayların çapraz eşitliği \(0=0\)'dır.
+\paragraph{Lean.} \lean{equal_conditionals_iff_unchanged_posterior} çapraz çarpımda çarpanların yerini değiştirir. \lean{posterior_unchanged_iff_constant} iki mesajlık listeyi hesaplar ve ters yönde liste tümevarımı kullanır. Bağımlılık \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{equal_conditionals_iff_unchanged_posterior} — aksiyom yok
+\item \lean{posterior_unchanged_iff_constant} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

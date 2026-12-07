@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.01}{İhmal edilebilirliğin kapanış özellikleri}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF s. 3–9 / slayt 3–4. Week6.pdf, s. 2 soru 2. KL Önerme 3.6.}
+\paragraph{İfade ve varsayımlar.} Ortak pozitif paydalı rasyonel fonksiyonları doğal sayı paylarıyla temsil ediyoruz. \(a\) ve \(b\) ihmal edilebilirse \(a+b\) ihmal edilebilir. \(q(n)\) sonunda bir \(n^p\) ile sınırlıysa \(a(n)q(n)\) ihmal edilebilir.
+\paragraph{Sezgi ve ispat.} Toplam için \(r+1\) kuvvetindeki iki eşiği birlikte geçelim. \(n\ge2\) olunca her fonksiyon en çok \(n^{-r}/2\) kalır. Çarpım için ihmal edilebilirlik \(p+r\) kuvvetinde uygulanır ve büyüme sınırı bir \(n^p\) çarpanı tüketir.
+\paragraph{Lean.} \lean{negligible_add} ortak eşiği \lean{max} ile kurar ve payda çarpılmış iki eşitsizliği toplar. \lean{negligible_mul_poly_bounded} \lean{Nat.pow_add} ve çarpım monotonluğu kullanır. Bağımlılık \lean{Std}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{negligible_add} — \lean{propext}, \lean{Quot.sound}
+\item \lean{negligible_mul_poly_bounded} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

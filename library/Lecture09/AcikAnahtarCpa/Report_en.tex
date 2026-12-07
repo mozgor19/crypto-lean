@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.02}{Simulating a public-key encryption oracle}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 11–13 / slide 7–9. Week10.pdf, p. 2 question 1. KL Proposition 12.3.}
+\paragraph{Statement and assumptions.} Fix a public key and a sequence of oracle coins indexed by query. Giving a CPA strategy the encryption oracle directly and recreating the same indexed function using the public key produce identical message choices and guesses.
+\paragraph{Intuition and proof.} 1. The public key suffices to run the encryption algorithm. 2. With the same query execution, both strategy phases receive the same answers. 3. Both challenges use the same bit and independent challenge coins.
+\paragraph{Lean.} \lean{simulatePublicOracle} binds the public encryption function to both strategy phases. \lean{public_oracle_simulation} is definitional equality. Depends on Lecture 03 CPA–EAV. Stateful query scheduling, the sampling law, and multi-message security remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{public_oracle_simulation} — no axioms
+\end{itemize}
+
+\FinishProofReport

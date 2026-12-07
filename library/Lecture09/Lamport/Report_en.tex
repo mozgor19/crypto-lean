@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.10}{Lamport correctness and a fresh-bit witness}
+\Source{COMP443-9publickey-screen.pdf, PDF p. 38–41 / slide 23–26. KL §14.4, Construction 14.9 and Theorem 14.10.}
+\paragraph{Statement and assumptions.} With public values \(f(x_{i,b})\), sign a message by revealing \(x_{i,m_i}\) at each position. A distinct valid forgery after one signature gives a preimage for at least one position and bit value not revealed by the signature.
+\paragraph{Intuition and proof.} 1. Honest verification applies \(f\) to each revealed value. 2. Distinct messages differ in a position. 3. At that position the new bit is the complement of the old bit. Verification supplies a preimage for its public value.
+\paragraph{Lean.} \lean{lamport_correct} is definitional equality. \lean{lamport_fresh_bit} finds the position by function extensionality and splits on both bits. Depends on \lean{Std}. The full probabilistic reduction and multi-use construction remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{lamport_correct} — no axioms
+\item \lean{lamport_fresh_bit} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

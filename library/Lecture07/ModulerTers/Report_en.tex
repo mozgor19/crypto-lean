@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.01}{Bézout lower bound and modular inverses}
+\Source{Week7-8.pdf, PDF p. 1–3. KL Propositions 9.2, 9.3 and 9.7. Separate Lecture 07 slides are unavailable.}
+\paragraph{Statement and assumptions.} Every positive \(xa+yb\) is at least \(\gcd(a,b)\). For \(m>1\), \(a\) is invertible modulo \(m\) exactly when \(\gcd(a,m)=1\). If \(\gcd(a,c)=1\) and \(c\mid ab\), then \(c\mid b\).
+\paragraph{Intuition and proof.} 1. A common divisor divides every integer linear combination, so the gcd is a lower bound for positive ones. 2. An inverse forces the gcd to divide both \(ax\) and \(ax-1\), and thus one. 3. Conversely, Bézout constructs the inverse. 4. Cancel the coprime factor in the last divisibility relation.
+\paragraph{Lean.} The inverse lemma replaces remainder equality by divisibility and invokes \lean{bezout_nat}. Divisibility cancellation uses \lean{Nat.dvd_gcd_mul_iff_dvd_mul}. Depends on Lecture 07 Euclidean Division.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{bezout_min_positive} — \lean{propext}
+\item \lean{modular_inverse_iff_coprime} — \lean{propext}, \lean{Quot.sound}
+\item \lean{coprime_divisibility_cancel} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

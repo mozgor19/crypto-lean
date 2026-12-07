@@ -1,0 +1,33 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.06}{Birthday collision count and upper bound}
+\Source{Week1.pdf, PDF p. 1–2 question 6. KL §A.4 and Lemma A.15.}
+\paragraph{Statement and assumptions.} For \(q\) independent uniform draws from \(N>0\) distinct values, collision probability is \(1-(N)_q/N^q\), where \((N)_q\) is the falling product. This is at most \(\binom{q}{2}/N\).
+\paragraph{Intuition and proof.} 1. The total number of sequences is \(N^q\). 2. When repeats are forbidden, delete the chosen value before generating the suffix, yielding the falling product. 3. Appending a draw to a good prefix gives \(q\) new collision choices when \(q\le N\). Induction bounds the added count by the number of new pairs times the single-pair probability. For \(q>N\), the upper bound is already at least one.
+\paragraph{Lean.} The length lemmas count both lists. \lean{distinct_draws_filter} equates deletion-based generation with filtering. \lean{birthday_union_bound} uses the recurrence for the falling product. The analytical lower bound remains open. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{all_draws_length} — \lean{propext}
+\item \lean{distinct_draws_length} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{distinct_draws_filter} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{birthday_exact_counts} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\item \lean{falling_product_succ_right} — \lean{propext}
+\item \lean{falling_product_le_power} — \lean{propext}
+\item \lean{birthday_union_bound} — \lean{propext}, \lean{Quot.sound}
+\item \lean{flatMap_length_constant} — \lean{propext}
+\item \lean{flatMap_agrees_on_members} — \lean{propext}
+\item \lean{restrict_draws} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.08}{Linearity of expectation and deviation bounds}
+\Source{Week1.pdf, PDF p. 1. COMP443-1intro-screen.pdf, PDF p. 49 / slide 17 background reading. KL A.9–A.11.}
+\paragraph{Statement and assumptions.} For a nonempty finite experiment, the expectation of a sum of natural-valued variables is the sum of their expectations. For \(v>0\), \(v\Pr[X\ge v]\le \mathbb E[X]\). For integer \(Z,\mu\) and \(r>0\), \(r^2\Pr[|Z-\mu|\ge r]\le\mathbb E[(Z-\mu)^2]\).
+\paragraph{Intuition and proof.} 1. Split each term in the sum for expectation. 2. Each outcome with \(X\ge v\) contributes at least \(v\); other contributions are nonnegative. 3. Apply Markov to the squared deviation and use containment of the deviation event.
+\paragraph{Lean.} The expectation and Markov lemmas induct on lists. \lean{squared_deviation_bound} uses monotone counting and Markov. General rational means and the Chernoff bound remain open. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{expectation_add} — \lean{propext}, \lean{Quot.sound}
+\item \lean{markov_numerator} — \lean{propext}, \lean{Quot.sound}
+\item \lean{squared_deviation_bound} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

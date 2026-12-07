@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.01}{Bézout alt sınırı ve modüler ters}
+\Source{Week7-8.pdf, PDF s. 1–3. KL Önermeler 9.2, 9.3 ve 9.7. Ayrı Lecture 07 slaytı bulunamadı.}
+\paragraph{İfade ve varsayımlar.} Her pozitif \(xa+yb\) birleşimi \(\gcd(a,b)\)'den küçük olamaz. \(m>1\) için \(a\)'nın mod \(m\) tersi tam olarak \(\gcd(a,m)=1\) olduğunda vardır. \(\gcd(a,c)=1\) ve \(c\mid ab\) ise \(c\mid b\).
+\paragraph{Sezgi ve ispat.} Ortak bölen her tamsayı doğrusal birleşimini böler. Pozitif birleşim böleninden küçük olamaz. Ters \(x\) varsa \(\gcd(a,m)\) hem \(ax\)'i hem \(ax-1\)'i böler ve böylece \(1\)'i böler. Tersine Bézout \(xa+ym=1\) ile \(x\)'i verir. Son sonuçta mod \(c\)'de \(a\) sadeleşir.
+\paragraph{Lean.} \lean{bezout_min_positive} bölünebilirlik tanıklarını toplar. \lean{modular_inverse_iff_coprime} kalan eşitliğini bölünebilirlik olarak açar ve ters yönde \lean{bezout_nat} çağırır. \lean{coprime_divisibility_cancel} \lean{Nat.dvd_gcd_mul_iff_dvd_mul} kullanır. Bağımlılık Lecture 07 Öklid Bölmesi.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{bezout_min_positive} — \lean{propext}
+\item \lean{modular_inverse_iff_coprime} — \lean{propext}, \lean{Quot.sound}
+\item \lean{coprime_divisibility_cancel} — \lean{propext}
+\end{itemize}
+
+\FinishProofReport

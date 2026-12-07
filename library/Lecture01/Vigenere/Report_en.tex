@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.03}{Vigenère cipher correctness}
+\Source{COMP443-1intro-screen.pdf, PDF p. 22–25 / slide 8. KL §1.3.}
+\paragraph{Statement and assumptions.} For alphabet size \(s\) and period \(t>0\), position \(i\) uses the shift \(k_{i\bmod t}\). Recover every in-range plaintext symbol by subtracting the corresponding shift modulo \(s\). Lean uses position functions, so the result also applies to each finite prefix.
+\paragraph{Intuition and proof.} 1. Fix a position \(i\). 2. Encryption and decryption pick the same index \(i\bmod t\). 3. Apply correctness of a single shift, then extend the equality to every position.
+\paragraph{Lean.} \lean{vigenere_correct} uses \lean{funext} and calls \lean{shift_correct_on_alphabet}. Depends on Lecture 01 Shift.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{vigenere_correct} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

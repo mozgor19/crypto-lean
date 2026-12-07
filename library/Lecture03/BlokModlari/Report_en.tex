@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.09}{CBC and CTR correctness, and ECB patterns}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 38–40 / slide 24–26. Week4.pdf, p. 1–2. KL §3.6.}
+\paragraph{Statement and assumptions.} For a block encryption with a left inverse, CBC decrypts using the same initial vector. Applying the same CTR mask sequence twice restores the message. In ECB, encrypted blocks are equal exactly when the input blocks are equal.
+\paragraph{Intuition and proof.} 1. CBC’s block inverse gives \(m\oplus c_{\mathrm{prev}}\); XOR the previous ciphertext block to recover \(m\). Both passes use the same state for the next block. 2. CTR traverses identical counter values in both passes. 3. Applying the block inverse proves the reverse implication for ECB equality.
+\paragraph{Lean.} The CBC and CTR lemmas induct on the block list and use \lean{xorBits_cancel_right}. \lean{ecb_block_patterns} uses congruence. Depends on \lean{Common.BitStrings}. CPA security of the modes remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{cbc_correct} — \lean{propext}, \lean{Quot.sound}
+\item \lean{ctr_correct} — \lean{propext}, \lean{Quot.sound}
+\item \lean{ecb_block_patterns} — no axioms
+\end{itemize}
+
+\FinishProofReport

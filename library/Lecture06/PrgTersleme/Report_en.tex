@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.07}{A distinguishing test from a PRG inverter}
+\Source{COMP443-6owf-screen.pdf, PDF p. 17–18 / slide 13–14. KL Proposition 8.27.}
+\paragraph{Statement and assumptions.} Let \(G:S\to Y\), \(A:Y\to S\), and \(D(y)=[G(A(y))=y]\). On generator outputs, acceptance exactly matches inversion success. On uniform \(Y\), acceptance is at most \(|S|/|Y|\).
+\paragraph{Intuition and proof.} 1. Expand the test on \(G(s)\) to get the inversion event. 2. Among accepted outputs, if two outputs share an inverted seed, regenerating from it makes them equal. 3. Inversion therefore injects the accepted outputs into seeds.
+\paragraph{Lean.} The first lemma pulls counts back to seeds. \lean{uniform_output_test_bound} uses element indices, duplicate-freeness, and \lean{nodup_subset_length}. Depends on \lean{Common.FiniteExperiment}. The combined asymptotic PPT argument remains open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{output_test_eq_inversion} — \lean{propext}
+\item \lean{uniform_output_test_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

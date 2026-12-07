@@ -1,0 +1,23 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L09.09}{Özetle ve imzala indirgemesinin durum ayrımı}
+\Source{COMP443-9publickey-screen.pdf, PDF s. 37 / slayt 22. Week11.pdf, s. 2 soru 4. KL Teorem 13.4.}
+\paragraph{İfade ve varsayımlar.} \(m\) daha önce imzalanmamış olsun. Ya \(H(m)\) daha önce imzalanmış hiçbir özete eşit değildir ya da önceki bir \(m'\ne m\) için \(H(m')=H(m)\).
+\paragraph{Sezgi ve ispat.} Geçmiş özet listesinde \(H(m)\)'yi ararız. Üye değilse taze özet bulunmuştur. Üyeyse görüntünün tersinden bir önceki mesaj çıkar. Mesaj tazeliği bu mesajın \(m\)'den ayrı olmasını zorunlu kılar.
+\paragraph{Lean.} \lean{hash_and_sign_cases} üyelikte durum ayrımı yapar ve ikinci dalda \lean{List.mem_map} ile çakışmanın tanığını çıkarır. Bağımlılık \lean{Std}. Sorgu simülasyonu ve PPT avantaj ayrıştırması ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{hash_and_sign_cases} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

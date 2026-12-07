@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.07}{Sabit Caesar kaydırması ve 26 aday}
+\Source{COMP443-1intro-screen.pdf, PDF s. 9–17 / slayt 5–6. Week1.pdf, s. 2 soru 4. KL §1.3.1.}
+\paragraph{İfade ve varsayımlar.} Alfabe \(\{0,\ldots,25\}\). Caesar şifreli sembolünün açıklaması bilinen \(3\) kaydırmasıyla tekil geri alınır. Genel kaydırmada şifreli sembole uygulanan 26 aday anahtarın çözme listesi her alfabe sembolünü kapsar.
+\paragraph{Sezgi ve ispat.} \(D_3(E_3(m))=m\) genel kaydırma doğruluğunun bir örneğidir. \(c\)'nin seçilen bir \(m\)'ye çözülmesi için \(k=(c-m)\bmod26\) alınır. Bu değer aday uzayındadır. Dolayısıyla \((c-k)\bmod26=m\).
+\paragraph{Lean.} \lean{caesar_known_shift} Kaydırma doğruluğunu çağırır. \lean{shift_candidate_count} liste uzunluğunu verir ve \lean{shift_candidate_complete} modüler seçim tanığını açıkça kurar. Bağımlılık Lecture 01 Kaydırma.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{caesar_known_shift} — \lean{propext}
+\item \lean{shift_candidate_count} — \lean{propext}
+\item \lean{shift_candidate_complete} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

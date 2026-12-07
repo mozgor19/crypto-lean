@@ -1,0 +1,26 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L01.07}{Known Caesar shift and the 26 candidates}
+\Source{COMP443-1intro-screen.pdf, PDF p. 9–17 / slide 5–6. Week1.pdf, p. 2 question 4. KL §1.3.1.}
+\paragraph{Statement and assumptions.} On the alphabet \(\{0,\ldots,25\}\), a symbol encrypted with known shift \(3\) decrypts uniquely. For an unknown shift, the list of 26 candidates covers every possible plaintext symbol.
+\paragraph{Intuition and proof.} 1. Apply shift correctness with key \(3\). 2. Given ciphertext \(c\) and any candidate plaintext \(m\), choose \(k=(c-m)\bmod26\). 3. This key is among the 26 enumerated keys and \(D_k(c)=m\).
+\paragraph{Lean.} \lean{caesar_known_shift} uses the modular inverse result for shifts. The two candidate lemmas compute the list length and exhibit the witness key. Depends on Lecture 01 Shift.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{caesar_known_shift} — \lean{propext}
+\item \lean{shift_candidate_count} — \lean{propext}
+\item \lean{shift_candidate_complete} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

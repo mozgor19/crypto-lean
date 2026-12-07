@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W13.05}{The gcd step in Rabin factoring}
+\Source{Week13.pdf, PDF p. 1–2. KL §15.5, Lemma 15.35. No separate slide deck for this topic was located.}
+\paragraph{Statement and assumptions.} Let \(p,q>1\), \(p\mid d\), and \(q\nmid d\). Then \(F=\gcd(pq,d)\) is a divisor of \(pq\) with \(1<F<pq\). In the Rabin proof, \(d\) is the absolute difference of two square roots.
+\paragraph{Intuition and proof.} 1. Since \(p\) divides both inputs, it divides the gcd and the gcd is at least \(p\). 2. If the gcd were \(pq\), then \(q\) would divide \(d\), a contradiction. 3. The gcd always divides \(pq\).
+\paragraph{Lean.} \lean{rabin_difference_factor} uses \lean{Nat.dvd_gcd} and the two gcd divisibility lemmas. Depends on \lean{Std}. Deriving the local assumptions from the roots and the full factoring reduction remain open.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{rabin_difference_factor} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

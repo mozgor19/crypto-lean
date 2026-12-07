@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L07.02}{Grup biriminin ve tersin tekliği}
+\Source{Week7-8.pdf, PDF s. 1–2. Sample-Final-sol.pdf, PDF s. 3 soru 1(c–d). KL Lemma 9.13. Ayrı Lecture 07 slaytı bulunamadı.}
+\paragraph{İfade ve varsayımlar.} Birleşmeli, birimli ve iki yönlü tersleri olan çarpımda sağ birim ve her elemanın sol tersi tektir. \(ac=bc\) eşitliği \(a=b\) verir.
+\paragraph{Sezgi ve ispat.} Birim \(1\) ile olası ikinci birim \(e\) için \(1e=e\) ve \(1e=1\). \(ba=1\) ise \(b=b(aa^{-1})=(ba)a^{-1}=a^{-1}\). Sağ sadeleştirmede eşitliğin iki yanı \(c^{-1}\) ile sağdan çarpılır.
+\paragraph{Lean.} \lean{GroupLaw} grup kurallarını yerel tür sınıfı hipotezleri olarak alır. \lean{group_inverse_unique} birleşmeyi açıkça kullanır ve \lean{group_cancel_right} eşitliğe \lean{congrArg} uygular. Bağımlılık \lean{Common.Group}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{group_identity_unique} — aksiyom yok
+\item \lean{group_inverse_unique} — aksiyom yok
+\item \lean{group_cancel_right} — aksiyom yok
+\end{itemize}
+
+\FinishProofReport

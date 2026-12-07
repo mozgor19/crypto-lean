@@ -1,0 +1,23 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L06.09}{Hibrit zincirinde toplam fark sınırı}
+\Source{COMP443-6owf-screen.pdf, PDF s. 11–13, 19–20 / slayt 9, 15–16. KL §8.8, Teorem 8.31.}
+\paragraph{İfade ve varsayımlar.} Ortak paydalı kabul sayımları \(s_0,\ldots,s_n\) için komşu farklar iki yönde \(B\) ile sınırlıysa uçların farkı \(-nB\le s_n-s_0\le nB\).
+\paragraph{Sezgi ve ispat.} Sıfır adımda uçlar aynı. \(n+1\)'inci adımda \(s_{n+1}-s_0=(s_{n+1}-s_n)+(s_n-s_0)\). Alt ve üst sınırları toplamak her iki yönde de bir \(B\) daha ekler.
+\paragraph{Lean.} \lean{hybrid_chain_bound} geçiş sayısında tümevarım yapar. Zarfların toplamını \lean{Int.add_mul} ile açar ve \lean{omega} iki doğrusal eşitsizliği kapatır. Bağımlılık \lean{Std}. Örneklenebilir dağılımlar için hibrit ayırt edici ve PPT indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{hybrid_chain_bound} — \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport

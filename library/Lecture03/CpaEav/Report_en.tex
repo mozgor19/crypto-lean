@@ -1,0 +1,24 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \newcommand{\CryptoLeanEnglish}{}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{L03.05}{Embedding an EAV strategy in a CPA game}
+\Source{COMP443-3symmetricencryption-screen.pdf, PDF p. 32–34 / slide 19–20. Week4.pdf, p. 1–2. KL §3.4.2.}
+\paragraph{Statement and assumptions.} A CPA strategy that ignores the encryption oracle agrees, trial by trial, with the EAV strategy using the same challenge messages and Boolean guess function.
+\paragraph{Intuition and proof.} 1. Both strategies provide the same message pair. 2. The same challenge bit selects the same message in both. 3. The same guess function receives the same ciphertext, so the success indicators agree.
+\paragraph{Lean.} \lean{eavAsCpa} ignores the oracle argument in both phases of the CPA strategy. \lean{eav_embedding_count} is definitional equality. Depends on \lean{Common.FiniteExperiment}.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Verification and axioms.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+The module passed \texttt{lake build} and standalone elaboration.
+\begin{itemize}
+\item \lean{eav_embedding_count} — no axioms
+\end{itemize}
+
+\FinishProofReport

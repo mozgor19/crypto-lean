@@ -1,0 +1,25 @@
+\ifdefined\CryptoLeanCombined
+\else
+  \documentclass[11pt,a4paper]{article}
+  \InputIfFileExists{docs/RaporBicimi.tex}{}{\input{../../../docs/RaporBicimi.tex}}
+  \newcommand{\FinishProofReport}{\end{document}}
+  \begin{document}
+  \RaggedRight\sloppy
+\fi
+
+\ProofSection{W13.01}{Paillier kuvveti ve toplamsal homomorfizma}
+\Source{Week13.pdf, PDF s. 1–2. KL §15.2, İddia 15.8 ve Paillier inşası. Yerel Lecture 13 slayt dosyası ROM konusundadır.}
+\paragraph{İfade ve varsayımlar.} \(N>1\) ve \(a\ge0\) için \((1+N)^a\equiv 1+aN\pmod{N^2}\). Şifreleme formülünde \(E(m;r)=(1+N)^m r^N\bmod N^2\) olduğundan \(E(m;r)E(m';r')\equiv E(m+m';rr')\pmod{N^2}\).
+\paragraph{Sezgi ve ispat.} İlk eşitlikte \(a=0\) için çarpan birdir. Bir kez daha \(1+N\) ile çarpınca sabit ve doğrusal terimler \(1+(a+1)N\) olur, kalan terimler \(N^2\)'nin katıdır. Şifreli çarpımda iki mesaj üssü toplanır ve rastgelelik çarpanlarının \(N\)'inci kuvvetleri birleşir.
+\paragraph{Lean.} \lean{paillier_binomial_expansion} \(N^2\) katsayısını tümevarımla kurar. \lean{paillier_power_mod_square} bu katsayıyı mod alarak kaldırır. \lean{paillier_additive_ciphertexts}, \lean{Nat.pow_add}, \lean{Nat.mul_pow} ve modüler çarpımı kullanır. Bağımlılık \lean{Std}. Çözme, grup izomorfizmi ve DCR güvenlik indirgemesi ayrıca bekliyor.
+
+% BEGIN GENERATED VERIFICATION
+\paragraph{Doğrulama ve aksiyomlar.} Lean 4.19.0 (6caaee842e94), Lake 5.0.0, WSL2.
+Modül \texttt{lake build} ve bağımsız modül denetiminden geçti.
+\begin{itemize}
+\item \lean{paillier_binomial_expansion} — \lean{propext}, \lean{Quot.sound}
+\item \lean{paillier_power_mod_square} — \lean{propext}, \lean{Quot.sound}
+\item \lean{paillier_additive_ciphertexts} — \lean{propext}, \lean{Quot.sound}
+\end{itemize}
+
+\FinishProofReport
